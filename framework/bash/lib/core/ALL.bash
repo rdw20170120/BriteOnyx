@@ -15,6 +15,7 @@ requireBriteOnyx
 # NO: assembleXdg
 # NO: baseOf
 # NO: called
+# NO: defined
 # NO: dirOf
 # NO: execute
 # NO: executed
@@ -35,7 +36,6 @@ requireBriteOnyx
 # TODO: checkShoptOption
 # TODO: configureShellForInteracting
 # TODO: configureShellForScripting
-# TODO: forbidVariable
 # TODO: maybeDisableSetLongOption
 # TODO: maybeDisableSetShortOption
 # TODO: maybeDisableShoptOption
@@ -45,6 +45,9 @@ requireBriteOnyx
 # TODO: reportSetLongOption
 # TODO: reportSetShortOption
 # TODO: reportShoptOption
-# TODO: requireValue
-# TODO: requireValueIn
-# TODO: requireVariable
+
+import core/forbidVariable
+import core/functionIsDefined
+import core/requireValue
+import core/requireValueIn
+import core/requireVariable

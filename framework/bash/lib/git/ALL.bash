@@ -5,4 +5,4 @@
 sourced "$0" "${BASH_SOURCE[0]}"
 requireBriteOnyx
 
-# TODO: gitStatusIsClean
+import git/gitStatusIsClean

@@ -4,11 +4,11 @@
 
 sourced "$0" "${BASH_SOURCE[0]}"
 requireBriteOnyx
-logActivity 'Activating this account for this Bash session'
+logActivity 'Activating BriteOnyx for this account in this Bash session'
 
 # shellcheck disable=SC2154
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash
-# shellcheck disable=SC2154,SC2164
-cd "${HOME}"
+import filesystem/changeDirectory
+changeDirectory "${HOME}"
 
-logDone "BriteOnyx framework successfully activated in '${HOME}'"
+logDone "BriteOnyx successfully activated for account '${HOME}'"

@@ -4,7 +4,9 @@
 
 sourced "$0" "${BASH_SOURCE[0]}"
 requireBriteOnyx
-logActivity 'Activating BriteOnyx for this executable Bash script'
+logActivity 'Activating BriteOnyx for this executable script in this Bash session'
+
 # shellcheck disable=SC2154
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash
-logDone "BriteOnyx framework successfully activated for script '$0'"
+
+logDone "BriteOnyx successfully activated for executable script '$0'"

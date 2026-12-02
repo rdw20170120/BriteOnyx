@@ -5,17 +5,15 @@
 sourced "$0" "${BASH_SOURCE[0]}"
 requireBriteOnyx
 
-# TODO: changeDirectory
-# TODO: changeDirectoryIn
-# TODO: forbidPath
-# TODO: getTemporaryFile
-# TODO: maybeCreateDirectoryTree
-# TODO: maybeDeleteDirectoryTree
-# TODO: maybeDeleteFile
-# TODO: requireCommand
-# TODO: requireDirectory
-# TODO: requireDirectoryIn
-# TODO: requireFile
-# TODO: requireFileIn
-# TODO: requireScript
-# TODO: requireUmask
+import filesystem/changeDirectory
+import filesystem/changeDirectoryIn
+import filesystem/forbidPathname
+import filesystem/getTemporaryFile
+import filesystem/maybeCreateDirectoryTree
+import filesystem/maybeDeleteDirectoryTree
+import filesystem/maybeDeleteFile
+import filesystem/requireCommand
+import filesystem/requireDirectory
+import filesystem/requireDirectoryIn
+import filesystem/requireFileIn
+# import filesystem/requireUmask

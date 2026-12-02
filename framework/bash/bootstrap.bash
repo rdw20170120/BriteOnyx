@@ -28,7 +28,33 @@ _checkForLibrary() {
     _Script=${_Dir}/${_Name}
     return 0
 }
-declare -frx _checkForLibrary
+defined "${BASH_SOURCE[0]}" _checkForLibrary
+
+functionIsStable() {
+    # Return whether function $1 is stable,
+    # according to BriteOnyx 'import' convention
+    # $1 = function name
+    requireArguments "${FUNCNAME[0]}" $# 1
+    local _Function=$1
+
+    # NOTE: A function is considered "stable" ONLY if it is defined AND 'readonly'
+    # If a function is NOT 'readonly', then it may be replaced (unstable)
+    # So stable replacements MUST 'declare' with at least the '-fr' flags
+    # shellcheck disable=SC2086
+    if declare -F | grep ${_Function}; then
+        if declare -Fr | grep ${_Function}; then
+            logDebug "Function '${_Function}' is defined and stable"
+            return 0
+        else
+            logDebug "Function '${_Function}' is defined but NOT stable"
+        fi
+    else
+        logDebug "Function '${_Function}' is NOT defined"
+    fi
+
+    return 1
+}
+defined "${BASH_SOURCE[0]}" functionIsStable
 
 import() {
     # Import the Bash library functions associated with name $1
@@ -46,4 +72,4 @@ import() {
         }
     sourceRequiredScript "${_Script}"
 }
-declare -frx import
+defined "${BASH_SOURCE[0]}" import

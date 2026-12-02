@@ -4,13 +4,13 @@
 
 sourced "$0" "${BASH_SOURCE[0]}"
 requireBriteOnyx
+logActivity 'Activating BriteOnyx framework'
 
 # shellcheck disable=SC2154
 sourceRequiredScript "${boFramework}"/bash/bootstrap.bash
 import core
-
 # Export and freeze reference to BriteOnyx framework
 declare -grx boFramework
-
 assembleAll
-logDone "BriteOnyx framework successfully activated in ${boFramework}"
+
+logDone "BriteOnyx successfully activated for framework ${boFramework}"

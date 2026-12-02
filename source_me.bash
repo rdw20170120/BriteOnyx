@@ -10,7 +10,7 @@ if [[ -z "${BASH_SOURCE[0]}" ]]; then
     return 1
 fi
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
-    >&2 echo "FATAL: Aborting, cannot execute, MUST source script '$0'"
+    >&2 echo "ERROR: Aborting, cannot execute, MUST source script '$0'"
     exit 1
 fi
 

@@ -4,14 +4,14 @@
 
 sourced "$0" "${BASH_SOURCE[0]}"
 requireBriteOnyx
-logActivity 'Activating this project for this Bash session'
+logActivity 'Activating BriteOnyx for this project in this Bash session'
 
 declare -grx boProjectHome
 boProjectPath=./bin
 declare -grx boProjectPath
 # shellcheck disable=SC2154
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash
-# shellcheck disable=SC2154,SC2164
-cd "${boProjectHome}"
+import filesystem/changeDirectory
+changeDirectory "${boProjectHome}"
 
-logDone "BriteOnyx framework successfully activated in '${boProjectHome}'"
+logDone "BriteOnyx successfully activated for project '${boProjectHome}'"

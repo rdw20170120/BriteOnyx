@@ -21,11 +21,11 @@ set -euo pipefail
 ###################################################################################################
 # MUST be properly 'source'd, NOT executed
 if [[ -z "${BASH_SOURCE[0]}" ]]; then
-    >&2 echo "FATAL: Aborting, 'BASH_SOURCE' is empty in script '$0'"
+    >&2 echo "ERROR: Aborting, 'BASH_SOURCE' is empty in script '$0'"
     return 1
 fi
 if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
-    >&2 echo "FATAL: Aborting, script '$0' MUST be sourced instead of executed"
+    >&2 echo "ERROR: Aborting, script '$0' MUST be sourced instead of executed"
     return 1
 fi
 
