@@ -3,7 +3,7 @@
 set -euo pipefail
 
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
->&2 echo "Current shell options: $-"
+>&2 echo -e "Current \$-='$-'\nCurrent SHELLOPTS='${SHELLOPTS}'"
 
 # TODO: consider whether this script could be executed instead
 

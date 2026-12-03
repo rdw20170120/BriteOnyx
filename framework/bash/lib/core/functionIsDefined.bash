@@ -13,7 +13,7 @@ functionIsDefined() {
     local _Name=$1
 
     # shellcheck disable=SC2086
-    declare -F | grep ${_Name}
+    declare -F | grep ${_Name} >/dev/null
 }
 defined "${BASH_SOURCE[0]}" functionIsDefined r
 

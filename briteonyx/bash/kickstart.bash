@@ -3,7 +3,7 @@
 # vim: set ft=bash:
 
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
->&2 echo "Current shell options: $-"
+>&2 echo -e "Current \$-='$-'\nCurrent SHELLOPTS='${SHELLOPTS}'"
 
 # For now, hard-code shell option assignments
 # TODO: consider how to uniquely assign each shell option
@@ -46,6 +46,7 @@ fi
 ###################################################################################################
 # MUST be first
 
+>&2 echo -e "Current \$-='$-'\nCurrent SHELLOPTS='${SHELLOPTS}'"
 defined() {
     # Acknowledge that function $2 was defined in script $1, applying optional flag(s) $3
     # $1 = current script (from ${BASH_SOURCE[0]})
@@ -58,14 +59,14 @@ defined() {
     local -r _Function=$2
     if (($# == 3)); then
         # Non-default flag(s) ('r' for readonly and/or 'x' for export)
-        local -r _Flags=f$3
+        local -r _Flags=F$3
     else
         # Default flags
-        local -r _Flags=f
+        local -r _Flags=F
     fi
 
     # shellcheck disable=SC2086
-    declare -${_Flags} ${_Function}
+    >/dev/null declare -${_Flags} ${_Function}
     >&2 echo "DEBUG: Defined ('${_Flags}') function '${_Function}' in script '${_Script}'"
     return 0
 }
@@ -121,6 +122,7 @@ abortOnFail() {
     # Abort execution on failure of previous command
     # $1 = exit status of previous command (from $?)
     # $2 = message to print on fail (optional)
+    # NOTE: Use 'fail' unless you are actually capturing the status of the previous command
     if (($# < 1)) || ((2 < $#)); then
         logError "'${FUNCNAME[0]}' requires 1-2 argument(s) instead of $#"
         # NOTE: This is one of the VERY few exceptions to calling 'exit' directly from a function
@@ -201,10 +203,11 @@ assembleManpath() {
         declare -g boManpathInherited
     }
 
+    # FIX: Ensure ':' are handled properly, probably using an array
     boManpath=
     [[ -n "${boProjectManpath:-}" ]] && boManpath+=${boProjectManpath:-}:
-    [[ -n "${boAccountManpath:-}" ]] && boManpath+=${boAccountManpath:-}:
-    [[ -n "${boSystemManpath:-}" ]] && boManpath+=${boSystemManpath:-}
+    [[ -n "${boAccountManpath:-}" ]] && boManpath+=:${boAccountManpath:-}:
+    [[ -n "${boSystemManpath:-}" ]] && boManpath+=:${boSystemManpath:-}
     [[ -n "${boManpath:-}" ]] && declare -g boManpath=${boManpath}
 
     [[ -n "${boManpath:-}" ]] && {
@@ -239,13 +242,14 @@ assemblePath() {
     # overrides everything else, since
     # the project is the focus of the user's efforts at the moment and
     # the project needs stability by giving its executables precedence.
+    # FIX: Ensure ':' are handled properly, probably using an array
     boPath=
     [[ -n "${boSystemPath:-}" ]] && {
-        # Do not replace PATH at all, if we do NOT have a system portion
+        # Do not replace PATH at all, IF we do NOT have a system portion
         [[ -n "${boProjectPath:-}" ]] && boPath+=${boProjectPath:-}:
-        [[ -n "${boAccountPath:-}" ]] && boPath+=${boAccountPath:-}:
-        [[ -n "${boFrameworkPath:-}" ]] && boPath+=${boFrameworkPath:-}
-        boPath+=${boSystemPath:-}
+        [[ -n "${boAccountPath:-}" ]] && boPath+=:${boAccountPath:-}:
+        [[ -n "${boFrameworkPath:-}" ]] && boPath+=:${boFrameworkPath:-}
+        boPath+=:${boSystemPath:-}
     }
     [[ -n "${boPath:-}" ]] && {
         declare -g boPath
@@ -287,12 +291,12 @@ assembleXdg() {
     boXdgDirsConfig=${boXdgDirsConfig:-/etc/xdg}
     declare -g boXdgDirsConfig
     XDG_CONFIG_DIRS=${XDG_CONFIG_DIRS:-${boXdgDirsConfig}}
-    declare -g XDG_CONFIG_DIRS
+    declare -gx XDG_CONFIG_DIRS
 
     boXdgDirsData=${boXdgDirsData:-/usr/local/share:/usr/share}
     declare -g boXdgDirsData
     XDG_DATA_DIRS=${XDG_DATA_DIRS:-${boXdgDirsData}}
-    declare -g XDG_DATA_DIRS
+    declare -gx XDG_DATA_DIRS
 
     # These are intended to be user-specific
 
@@ -300,27 +304,27 @@ assembleXdg() {
     declare -g boXdgHomeBin
     # Not named in the official standard, but named by convention elsewhere
     XDG_BIN_HOME=${XDG_BIN_HOME:-${boXdgHomeBin}}
-    declare -g XDG_BIN_HOME
+    declare -gx XDG_BIN_HOME
 
     boXdgHomeCache=${boXdgHomeCache:-${HOME}/.cache}
     declare -g boXdgHomeCache
     XDG_CACHE_HOME=${XDG_CACHE_HOME:-${boXdgHomeCache}}
-    declare -g XDG_CACHE_HOME
+    declare -gx XDG_CACHE_HOME
 
     boXdgHomeConfig=${boXdgHomeConfig:-${HOME}/.config}
     declare -g boXdgHomeConfig
     XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-${boXdgHomeConfig}}
-    declare -g XDG_CONFIG_HOME
+    declare -gx XDG_CONFIG_HOME
 
     boXdgHomeData=${boXdgHomeData:-${HOME}/.local/share}
     declare -g boXdgHomeData
     XDG_DATA_HOME=${XDG_DATA_HOME:-${boXdgHomeData}}
-    declare -g XDG_DATA_HOME
+    declare -gx XDG_DATA_HOME
 
     boXdgHomeState=${boXdgHomeState:-${HOME}/.local/state}
     declare -g boXdgHomeState
     XDG_STATE_HOME=${XDG_STATE_HOME:-${boXdgHomeState}}
-    declare -g XDG_STATE_HOME
+    declare -gx XDG_STATE_HOME
 
     # NOTE: XDG_RUNTIME_DIR (too complicated?)
 
@@ -370,22 +374,19 @@ defined "${BASH_SOURCE[0]}" called
 
 checkSetLongOption() {
     reportSetLongOption "$1" |
-        grep --fixed-strings --word-regexp "$2" \
-            >/dev/null
+        grep --fixed-strings --word-regexp "$2" >/dev/null
 }
 defined "${BASH_SOURCE[0]}" checkSetLongOption
 
 checkSetShortOption() {
     reportSetShortOption "$1" |
-        grep --fixed-strings --word-regexp "$2" \
-            >/dev/null
+        grep --fixed-strings --word-regexp "$2" >/dev/null
 }
 defined "${BASH_SOURCE[0]}" checkSetShortOption
 
 checkShoptOption() {
     reportShoptOption "$1" |
-        grep --fixed-strings --word-regexp "$2" \
-            >/dev/null
+        grep --fixed-strings --word-regexp "$2" >/dev/null
 }
 defined "${BASH_SOURCE[0]}" checkShoptOption
 
@@ -716,8 +717,7 @@ parentOf() {
 defined "${BASH_SOURCE[0]}" parentOf
 
 reportSetLongOption() {
-    set -o |
-        grep --fixed-strings "$1"
+    set -o | grep --fixed-strings "$1"
 }
 defined "${BASH_SOURCE[0]}" reportSetLongOption
 
@@ -734,8 +734,7 @@ reportSetShortOption() {
 defined "${BASH_SOURCE[0]}" reportSetShortOption
 
 reportShoptOption() {
-    shopt |
-        grep --fixed-strings "$1"
+    shopt | grep --fixed-strings "$1"
 }
 defined "${BASH_SOURCE[0]}" reportShoptOption
 
@@ -802,7 +801,7 @@ requireDirectory() {
 
     _Pathname=$(absolute "${_Pathname}")
     requireExists "${_Pathname}"
-    [[ -d "${_Pathname}" ]] || abortOnFail 1 "Missing directory '${_Pathname}'"
+    [[ -d "${_Pathname}" ]] || fail 1 "Missing directory '${_Pathname}'"
 }
 defined "${BASH_SOURCE[0]}" requireDirectory
 
@@ -813,7 +812,7 @@ requireExists() {
     local _Pathname=$1
 
     _Pathname=$(absolute "${_Pathname}")
-    [[ -e "${_Pathname}" ]] || abortOnFail 1 "Missing pathname '${_Pathname}'"
+    [[ -e "${_Pathname}" ]] || fail 1 "Missing pathname '${_Pathname}'"
 }
 defined "${BASH_SOURCE[0]}" requireExists
 
@@ -825,7 +824,7 @@ requireFile() {
 
     _Pathname=$(absolute "${_Pathname}")
     requireExists "${_Pathname}"
-    [[ -f "${_Pathname}" ]] || abortOnFail 1 "Missing file '${_Pathname}'"
+    [[ -f "${_Pathname}" ]] || fail 1 "Missing file '${_Pathname}'"
 }
 defined "${BASH_SOURCE[0]}" requireFile
 
@@ -837,7 +836,7 @@ requireScript() {
 
     _Pathname=$(absolute "${_Pathname}")
     requireFile "${_Pathname}"
-    [[ -r "${_Pathname}" ]] || abortOnFail 1 "Unreadable file '${_Pathname}'"
+    [[ -r "${_Pathname}" ]] || fail 1 "Unreadable file '${_Pathname}'"
 }
 defined "${BASH_SOURCE[0]}" requireScript
 

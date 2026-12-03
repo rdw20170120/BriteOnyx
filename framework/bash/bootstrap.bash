@@ -3,7 +3,7 @@
 
 sourced "$0" "${BASH_SOURCE[0]}"
 requireBriteOnyx
->&2 echo "Current shell options: $-"
+>&2 echo -e "Current \$-='$-'\nCurrent SHELLOPTS='${SHELLOPTS}'"
 
 ###################################################################################################
 # Establish reference to framework library of Bash functions
@@ -42,8 +42,8 @@ functionIsStable() {
     # If a function is NOT 'readonly', then it may be replaced (unstable)
     # So stable replacements MUST 'declare' with at least the '-fr' flags
     # shellcheck disable=SC2086
-    if declare -F | grep ${_Function}; then
-        if declare -Fr | grep ${_Function}; then
+    if declare -F | grep ${_Function} >/dev/null; then
+        if declare -Fr | grep ${_Function} >/dev/null; then
             logDebug "Function '${_Function}' is defined and stable"
             return 0
         else

@@ -18,7 +18,7 @@ maybeDeleteFile() {
             requireCommand rm
             execute rm "${_File}"
         else
-            abortOnFail 1 "Could not delete non-file: ${_File}"
+            fail 1 "Could not delete non-file: ${_File}"
         fi
     else
         logDebug "No filesystem entry exists: ${_File}"

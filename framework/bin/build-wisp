@@ -5,19 +5,6 @@
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
 
 ###################################################################################################
-# This is a real BriteOnyx Bash script
-# that does real work.
-# It is an example
-# of a stand-alone Bash script
-# that depends upon and installs
-# its own version of BriteOnyx
-# in order to support its execution.
-# It is intentionally independent
-# of the account-level BriteOnyx version and installation
-# as well as equally independent
-# of any project-level BriteOnyx version and installation.
-
-###################################################################################################
 # Kickstart Bash
 _Script="${HOME}"/.config/briteonyx/bash/kickstart.bash
 if [[ -f "${_Script}" ]]; then
@@ -32,10 +19,28 @@ executed "$0" "${BASH_SOURCE[0]}"
 ###################################################################################################
 # Install BriteOnyx framework
 installBriteOnyx 0.9.0
+
+###################################################################################################
+# FIX: Remove after BriteOnyx redesign
+boFramework=${HOME}/repo/wip/GitHub/BriteOnyx/framework
+logDebug "boFramework=${boFramework}"
+
+###################################################################################################
 # shellcheck disable=SC2154
 sourceRequiredScript "${boFramework}"/bash/from_executable_script.bash
 
 ###################################################################################################
+# This is a real BriteOnyx Bash script
+# that does real work.
+# It is an example
+# of a stand-alone Bash script
+# that depends upon and installs
+# its own version of BriteOnyx
+# in order to support its execution.
+# It is intentionally independent
+# of the account-level BriteOnyx version and installation
+# as well as equally independent
+# of any project-level BriteOnyx version and installation.
 
 # shellcheck disable=SC2120
 _build() {
@@ -86,7 +91,7 @@ _main() {
     # Do some stand-alone stuff here, in a stand-alone way.
     requireArguments "${FUNCNAME[0]}" $# 0
 
-    sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/install-source.bash \
+    sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/bash/install-source.bash \
         Wisp v3.0.0 \
         https://github.com/Hinikaa/wisp
     # Installation script "returns" installed directory as boInstalledInto

@@ -14,7 +14,7 @@ requireVariable() {
 
     local -r _Value=${!_Name:-something_unexpected}
     [[ ${_Value} == something_unexpected ]] &&
-        abortOnFail 1 "Undefined variable '${_Name}'"
+        fail 1 "Undefined variable '${_Name}'"
 
     return 0
 }

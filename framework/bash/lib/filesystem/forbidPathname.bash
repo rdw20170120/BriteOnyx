@@ -13,7 +13,7 @@ forbidPathname() {
     local -r _Pathname=$1
 
     [[ -e "${_Pathname}" ]] &&
-        abortOnFail 1 "Forbidden pathname '${_Pathname}' exists"
+        fail 1 "Forbidden pathname '${_Pathname}' exists"
 
     return 0
 }

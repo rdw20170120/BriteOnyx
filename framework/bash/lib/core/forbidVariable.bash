@@ -15,7 +15,7 @@ forbidVariable() {
 
     local -r _Value=${!_Name:-undefined_variable}
     [[ "${_Value}" != "undefined_variable" ]] &&
-        abortOnFail 1 "Forbidden variable '${_Name}' exists"
+        fail 1 "Forbidden variable '${_Name}' exists"
 
     return 0
 }

@@ -18,7 +18,7 @@ maybeDeleteDirectoryTree() {
             requireCommand rm
             execute rm -fr "${_Dir}"
         else
-            abortOnFail 1 "Did NOT delete non-directory: ${_Dir}"
+            fail 1 "Did NOT delete non-directory: ${_Dir}"
         fi
     else
         logDebug "No pathname exists: ${_Dir}"

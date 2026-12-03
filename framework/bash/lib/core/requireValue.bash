@@ -11,8 +11,7 @@ requireValue() {
     # $1 = value that is required
     requireArguments "${FUNCNAME[0]}" $# 1
 
-    [[ -z "$1" ]] &&
-        abortOnFail 1 "Missing value"
+    [[ -z "$1" ]] && fail 1 "Missing value"
 
     return 0
 }

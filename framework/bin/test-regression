@@ -2,9 +2,34 @@
 # shellcheck disable=SC1090
 # vim: set ft=bash:
 
-executed "$0" "${BASH_SOURCE[0]}"
-requireBriteOnyx
+>&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
 
+###################################################################################################
+# Kickstart Bash
+_Script="${HOME}"/.config/briteonyx/bash/kickstart.bash
+if [[ -f "${_Script}" ]]; then
+    >&2 echo "TRACE: Sourcing script '${_Script}'"
+    source "${_Script}"
+else
+    >&2 echo "ERROR: Missing script '${_Script}'"
+    exit 1
+fi
+executed "$0" "${BASH_SOURCE[0]}"
+
+###################################################################################################
+# Install BriteOnyx framework
+installBriteOnyx 0.9.0
+
+###################################################################################################
+# FIX: Remove after BriteOnyx redesign
+boFramework=${HOME}/repo/wip/GitHub/BriteOnyx/framework
+logDebug "boFramework=${boFramework}"
+
+###################################################################################################
+# shellcheck disable=SC2154
+sourceRequiredScript "${boFramework}"/bash/from_executable_script.bash
+
+###################################################################################################
 # TODO: refactor results
 # Result directory structure should become (in order):
 # host architecture
@@ -22,25 +47,6 @@ requireBriteOnyx
 # shell name = ...
 # Bash version = ${BASH_VERSINFO[0]}.${BASH_VERSINFO[1]}.${BASH_VERSINFO[2]}
 # Zsh version = ZSH_VERSION
-
-###################################################################################################
-# Kickstart Bash
-_Script="${HOME}"/.config/briteonyx/bash/kickstart.bash
-if [[ -f "${_Script}" ]]; then
-    >&2 echo "TRACE: Sourcing script '${_Script}'"
-    source "${_Script}"
-else
-    >&2 echo "ERROR: Missing script '${_Script}'"
-    exit 1
-fi
-executed "$0" "${BASH_SOURCE[0]}"
-
-###################################################################################################
-# FIX: Remove after BriteOnyx redesign
-boFramework=${HOME}/repo/wip/GitHub/BriteOnyx/framework
-logDebug "boFramework=${boFramework}"
-
-###################################################################################################
 
 _checkKeyword() {
     # Check keyword $6
@@ -132,7 +138,6 @@ _checkKeywords() {
     # _shells _modes _checkKeyword "${_Parent}" bash_history bash_history
     # _shells _modes _checkKeyword "${_Parent}" bash_sessions bash_sessions
     # _shells _modes _checkKeyword "${_Parent}" bashrc '\<bashrc\>'
-    _shells _modes _checkKeyword "${_Parent}" boFramework '\<boFramework\>'
     # _shells _modes _checkKeyword "${_Parent}" boIsTesting '\<boIsTesting\>'
     # _shells _modes _checkKeyword "${_Parent}" boNO '\<boNO\>'
     # _shells _modes _checkKeyword "${_Parent}" brew '\<brew\>'
@@ -142,7 +147,6 @@ _checkKeywords() {
     # _shells _modes _checkKeyword "${_Parent}" command '\<command\>'
     # _shells _modes _checkKeyword "${_Parent}" cp '\<cp\>'
     # _shells _modes _checkKeyword "${_Parent}" declare '\<declare\>'
-    # _shells _modes _checkKeyword "${_Parent}" doctor '\<doctor\>'
     # _shells _modes _checkKeyword "${_Parent}" echo '\<echo\>'
     # _shells _modes _checkKeyword "${_Parent}" etc '\<etc\>'
     # _shells _modes _checkKeyword "${_Parent}" eval '\<eval\>'
@@ -208,8 +212,10 @@ _checkKeywords() {
     # _shells _modes _checkKeyword "${_Parent}" zsh_history zsh_history
     # _shells _modes _checkKeyword "${_Parent}" zsh_sessions zsh_sessions
     # _shells _modes _checkKeyword "${_Parent}" PATH '\<PATH\>'
+    _shells _modes _checkKeyword "${_Parent}" boFramework '\<boFramework\>'
     _shells _modes _checkKeyword "${_Parent}" command_not_found 'command not found'
     _shells _modes _checkKeyword "${_Parent}" defined 'defined' '-i'
+    _shells _modes _checkKeyword "${_Parent}" doctor '\<doctor\>'
     _shells _modes _checkKeyword "${_Parent}" error '\<error\>'
     _shells _modes _checkKeyword "${_Parent}" invalid '\<invalid\>'
     _shells _modes _checkKeyword "${_Parent}" output '^\+' '-v'
@@ -641,7 +647,7 @@ _main() {
     _testSuite "${_DirOut}/boYes"
 
     # Test without BriteOnyx
-    local -rx boNO=defined
+    local -r boNO=defined
     _testSuite "${_DirOut}/boNO"
 
     return 0

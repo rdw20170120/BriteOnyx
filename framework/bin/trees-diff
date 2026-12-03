@@ -13,7 +13,6 @@ source "${boFramework}"/bash/startup/from_script.bash
 
 # Dependencies:
 # shellcheck disable=SC2154
-source "${boDirLib}"/abortOnFail.bash
 source "${boDirLib}"/logging.bash
 source "${boDirLib}"/requireArguments.bash
 source "${boDirLib}"/requireCommand.bash
@@ -47,21 +46,21 @@ _compare() {
                 _compare "$1/${Base}" "$2/${Base}"
                 logDebug "Directories match:  $1/${Base} & $2/${Base}"
             else
-                abortOnFail 1 "Unmatched directory:  $1/${Base}"
+                fail 1 "Unmatched directory:  $1/${Base}"
             fi
         elif [[ -f "${Node}" ]]; then
             logDebug "Found file:  ${Node}"
             if [[ -f "$2/${Base}" ]]; then
                 if ! diff "$1/${Base}" "$2/${Base}" >/dev/null; then
-                    abortOnFail 1 "Files differ:  $1/${Base} & $2/${Base}"
+                    fail 1 "Files differ:  $1/${Base} & $2/${Base}"
                 else
                     logDebug "Files match:  $1/${Base} & $2/${Base}"
                 fi
             else
-                abortOnFail 1 "Unmatched file:  $1/${Base}"
+                fail 1 "Unmatched file:  $1/${Base}"
             fi
         else
-            abortOnFail 99 "Found unrecognized node:  ${Node}"
+            fail 99 "Found unrecognized node:  ${Node}"
         fi
     done
 
@@ -91,7 +90,7 @@ _parseArguments() {
                     Dir2=$1
                     logInfo "DIRECTORY2 = ${Dir2}"
                 else
-                    abortOnFail 1 "Extra positional arguments:  $*"
+                    fail 1 "Extra positional arguments:  $*"
                 fi
                 shift
                 ;;
