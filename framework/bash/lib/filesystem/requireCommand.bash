@@ -20,7 +20,7 @@ requireCommand() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" requireCommand
+defined "${BASH_SOURCE[0]}" requireCommand r
 
 # Dependencies:
 # NONE

@@ -10,8 +10,8 @@ changeDirectory() {
     # Change current working directory to $1
     # $1 = target directory
     requireArguments "${FUNCNAME[0]}" $# 1
-    requireDirectory "$1"
 
+    requireDirectory "$1"
     logDebug "Changing to directory $1"
     requireCommand cd
     execute cd "$1"
@@ -21,8 +21,8 @@ changeDirectory() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" changeDirectory
+defined "${BASH_SOURCE[0]}" changeDirectory r
 
 # Dependencies:
 import filesystem/requireCommand
-import filesystem/requireDirectory
+# NO: import filesystem/requireDirectory

@@ -9,7 +9,7 @@ functionIsStable _log && return 0
 
 ###################################################################################################
 
-[[ -v boLogLevel ]] || declare -gx boLogLevel=5
+[[ -v boLogLevel ]] || declare -g boLogLevel=5
 
 # NOTE: These variables are prefixed with `_`
 # to make them "private"
@@ -17,17 +17,17 @@ functionIsStable _log && return 0
 # of various commands that list variables
 # TODO: Assign generic defaults to these
 
-[[ -v _boColorBad ]] || declare -gx _boColorBad=
-[[ -v _boColorDebug ]] || declare -gx _boColorDebug=
-[[ -v _boColorError ]] || declare -gx _boColorError=
-[[ -v _boColorGood ]] || declare -gx _boColorGood=
-[[ -v _boColorInfo ]] || declare -gx _boColorInfo=
-[[ -v _boColorTrace ]] || declare -gx _boColorTrace=
-[[ -v _boColorWarn ]] || declare -gx _boColorWarn=
+[[ -v _boColorBad ]] || declare -g _boColorBad=
+[[ -v _boColorDebug ]] || declare -g _boColorDebug=
+[[ -v _boColorError ]] || declare -g _boColorError=
+[[ -v _boColorGood ]] || declare -g _boColorGood=
+[[ -v _boColorInfo ]] || declare -g _boColorInfo=
+[[ -v _boColorTrace ]] || declare -g _boColorTrace=
+[[ -v _boColorWarn ]] || declare -g _boColorWarn=
 
 [[ -v _boColorReset ]] || {
     _boColorReset=$(tput sgr0)
-    declare -gx _boColorReset
+    declare -g _boColorReset
 }
 
 ###################################################################################################
@@ -181,22 +181,22 @@ logVariable() {
 ###################################################################################################
 # Call 'defined' all together for these, so that the replacement is (almost) atomic
 
-defined "${BASH_SOURCE[0]}" _log
-defined "${BASH_SOURCE[0]}" logAction
-defined "${BASH_SOURCE[0]}" logActivity
-defined "${BASH_SOURCE[0]}" logArgument
-defined "${BASH_SOURCE[0]}" logBad
-defined "${BASH_SOURCE[0]}" logCall
-defined "${BASH_SOURCE[0]}" logDebug
-defined "${BASH_SOURCE[0]}" logDone
-defined "${BASH_SOURCE[0]}" logError
-defined "${BASH_SOURCE[0]}" logGood
-defined "${BASH_SOURCE[0]}" logInfo
-defined "${BASH_SOURCE[0]}" logTrace
-defined "${BASH_SOURCE[0]}" logUnavailable
-defined "${BASH_SOURCE[0]}" logValue
-defined "${BASH_SOURCE[0]}" logVariable
-defined "${BASH_SOURCE[0]}" logWarn
+defined "${BASH_SOURCE[0]}" _log r
+defined "${BASH_SOURCE[0]}" logAction r
+defined "${BASH_SOURCE[0]}" logActivity r
+defined "${BASH_SOURCE[0]}" logArgument r
+defined "${BASH_SOURCE[0]}" logBad r
+defined "${BASH_SOURCE[0]}" logCall r
+defined "${BASH_SOURCE[0]}" logDebug r
+defined "${BASH_SOURCE[0]}" logDone r
+defined "${BASH_SOURCE[0]}" logError r
+defined "${BASH_SOURCE[0]}" logGood r
+defined "${BASH_SOURCE[0]}" logInfo r
+defined "${BASH_SOURCE[0]}" logTrace r
+defined "${BASH_SOURCE[0]}" logUnavailable r
+defined "${BASH_SOURCE[0]}" logValue r
+defined "${BASH_SOURCE[0]}" logVariable r
+defined "${BASH_SOURCE[0]}" logWarn r
 
 # Dependencies:
 import core/requireVariable

@@ -24,7 +24,7 @@ getTemporaryFile() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" getTemporaryFile
+defined "${BASH_SOURCE[0]}" getTemporaryFile r
 
 # Dependencies:
 import filesystem/requireCommand

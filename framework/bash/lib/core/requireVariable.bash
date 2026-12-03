@@ -18,7 +18,7 @@ requireVariable() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" requireVariable
+defined "${BASH_SOURCE[0]}" requireVariable r
 
 # Dependencies:
 # NONE

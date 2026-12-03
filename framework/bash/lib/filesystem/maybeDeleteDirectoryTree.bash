@@ -27,7 +27,7 @@ maybeDeleteDirectoryTree() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" maybeDeleteDirectoryTree
+defined "${BASH_SOURCE[0]}" maybeDeleteDirectoryTree r
 
 # Dependencies:
 import filesystem/forbidPathname

@@ -9,8 +9,13 @@ logActivity 'Activating BriteOnyx framework'
 # shellcheck disable=SC2154
 sourceRequiredScript "${boFramework}"/bash/bootstrap.bash
 import core
+boFrameworkPath=${boFramework}/bash/bin
+# shellcheck disable=SC2034
+declare -gr boFrameworkPath
+
+###################################################################################################
 # Export and freeze reference to BriteOnyx framework
-declare -grx boFramework
+declare -gr boFramework
 assembleAll
 
 logDone "BriteOnyx successfully activated for framework ${boFramework}"

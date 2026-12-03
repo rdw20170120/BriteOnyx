@@ -15,7 +15,7 @@ functionIsDefined() {
     # shellcheck disable=SC2086
     declare -F | grep ${_Name}
 }
-defined "${BASH_SOURCE[0]}" functionIsDefined
+defined "${BASH_SOURCE[0]}" functionIsDefined r
 
 # Dependencies:
 # NONE

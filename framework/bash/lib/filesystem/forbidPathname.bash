@@ -17,7 +17,7 @@ forbidPathname() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" forbidPathname
+defined "${BASH_SOURCE[0]}" forbidPathname r
 
 # Dependencies:
 # NONE

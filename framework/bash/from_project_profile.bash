@@ -6,9 +6,11 @@ sourced "$0" "${BASH_SOURCE[0]}"
 requireBriteOnyx
 logActivity 'Activating BriteOnyx for this project in this Bash session'
 
-declare -grx boProjectHome
+requireVariable boProjectHome
+declare -gr boProjectHome
 boProjectPath=./bin
-declare -grx boProjectPath
+# shellcheck disable=SC2034
+declare -gr boProjectPath
 # shellcheck disable=SC2154
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash
 import filesystem/changeDirectory

@@ -17,7 +17,7 @@ requireDirectoryIn() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" requireDirectoryIn
+defined "${BASH_SOURCE[0]}" requireDirectoryIn r
 
 # Dependencies:
 import core/requireValueIn

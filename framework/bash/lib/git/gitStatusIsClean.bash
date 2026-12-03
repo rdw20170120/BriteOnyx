@@ -25,7 +25,7 @@ gitStatusIsClean() {
 
     ((${_Count} == 0))
 }
-defined "${BASH_SOURCE[0]}" gitStatusIsClean
+defined "${BASH_SOURCE[0]}" gitStatusIsClean r
 
 # Dependencies:
 import filesystem/changeDirectory

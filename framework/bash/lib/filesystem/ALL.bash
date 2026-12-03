@@ -13,7 +13,6 @@ import filesystem/maybeCreateDirectoryTree
 import filesystem/maybeDeleteDirectoryTree
 import filesystem/maybeDeleteFile
 import filesystem/requireCommand
-import filesystem/requireDirectory
 import filesystem/requireDirectoryIn
 import filesystem/requireFileIn
 # import filesystem/requireUmask

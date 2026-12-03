@@ -19,7 +19,7 @@ forbidVariable() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" forbidVariable
+defined "${BASH_SOURCE[0]}" forbidVariable r
 
 # Dependencies:
 # NONE

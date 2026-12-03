@@ -17,7 +17,7 @@ requireValueIn() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" requireValueIn
+defined "${BASH_SOURCE[0]}" requireValueIn r
 
 # Dependencies:
 import core/requireValue

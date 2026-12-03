@@ -17,6 +17,7 @@ sourceOptionalScript() {
     if [[ -e "${_Script}" ]]; then
         requireScript "${_Script}"
         logTrace "Sourcing optional script '${_Script}'"
+        # shellcheck disable=SC1090
         source "${_Script}" "$@"
     else
         logDebug "No pathname exists: ${_Script}"
@@ -24,7 +25,7 @@ sourceOptionalScript() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" sourceOptionalScript
+defined "${BASH_SOURCE[0]}" sourceOptionalScript r
 
 # Dependencies:
 # NONE

@@ -23,8 +23,8 @@ maybeCreateDirectoryTree() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" maybeCreateDirectoryTree
+defined "${BASH_SOURCE[0]}" maybeCreateDirectoryTree r
 
 # Dependencies:
 import filesystem/requireCommand
-import filesystem/requireDirectory
+# NO: import filesystem/requireDirectory

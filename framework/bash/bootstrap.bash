@@ -3,12 +3,13 @@
 
 sourced "$0" "${BASH_SOURCE[0]}"
 requireBriteOnyx
+>&2 echo "Current shell options: $-"
 
 ###################################################################################################
 # Establish reference to framework library of Bash functions
 # shellcheck disable=SC2154
 boFrameworkLib=${boFramework}/bash/lib
-declare -grx boFrameworkLib
+declare -gr boFrameworkLib
 
 ###################################################################################################
 

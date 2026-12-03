@@ -27,7 +27,7 @@ maybeDeleteFile() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" maybeDeleteFile
+defined "${BASH_SOURCE[0]}" maybeDeleteFile r
 
 # Dependencies:
 import filesystem/forbidPathname

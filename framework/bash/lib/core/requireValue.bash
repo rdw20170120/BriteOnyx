@@ -16,7 +16,7 @@ requireValue() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" requireValue
+defined "${BASH_SOURCE[0]}" requireValue r
 
 # Dependencies:
 # NONE

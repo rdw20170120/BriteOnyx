@@ -3,6 +3,7 @@
 # vim: set ft=bash:
 
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
+>&2 echo "Current shell options: $-"
 
 # For now, hard-code shell option assignments
 # TODO: consider how to uniquely assign each shell option
@@ -46,21 +47,21 @@ fi
 # MUST be first
 
 defined() {
-    # Acknowledge that function $2 was defined in script $1, applying optional flags $3
+    # Acknowledge that function $2 was defined in script $1, applying optional flag(s) $3
     # $1 = current script (from ${BASH_SOURCE[0]})
     # $2 = function that was just defined
-    # $3 = 'declare' flags to apply (optional)
+    # $3 = 'declare' flag(s) to apply (optional)
     if (($# < 2)) || ((3 < $#)); then
         fail 1 "'${FUNCNAME[0]}' requires 2-3 arguments instead of $#"
     fi
     local -r _Script=$1
     local -r _Function=$2
     if (($# == 3)); then
-        # Non-default flags, typically 'x'
+        # Non-default flag(s) ('r' for readonly and/or 'x' for export)
         local -r _Flags=f$3
     else
         # Default flags
-        local -r _Flags=frx
+        local -r _Flags=f
     fi
 
     # shellcheck disable=SC2086
@@ -73,7 +74,7 @@ defined "${BASH_SOURCE[0]}" defined
 ###################################################################################################
 
 _log() { >&2 printf '%s\n' "$1"; }
-defined "${BASH_SOURCE[0]}" _log x
+defined "${BASH_SOURCE[0]}" _log
 
 _requireToBeExecuted() {
     # Require the calling script to be executed, NOT 'source'd
@@ -197,19 +198,19 @@ assembleManpath() {
 
     [[ -z "${boManpathInherited:-}" ]] || {
         boManpathInherited=${MANPATH:-}
-        declare -gx boManpathInherited
+        declare -g boManpathInherited
     }
 
     boManpath=
     [[ -n "${boProjectManpath:-}" ]] && boManpath+=${boProjectManpath:-}:
     [[ -n "${boAccountManpath:-}" ]] && boManpath+=${boAccountManpath:-}:
     [[ -n "${boSystemManpath:-}" ]] && boManpath+=${boSystemManpath:-}
-    [[ -n "${boManpath:-}" ]] && declare -gx boManpath=${boManpath}
+    [[ -n "${boManpath:-}" ]] && declare -g boManpath=${boManpath}
 
     [[ -n "${boManpath:-}" ]] && {
         if [[ "${boManpath:-}" != "${MANPATH:-}" ]]; then
             MANPATH=${boManpath}
-            declare -gx MANPATH
+            declare -g MANPATH
         fi
     }
     return 0
@@ -223,16 +224,31 @@ assemblePath() {
 
     [[ -z "${boPathInherited:-}" ]] || {
         boPathInherited=${PATH:-}
-        declare -gx boPathInherited
+        declare -g boPathInherited
         logDebug "boPathInherited='${boPathInherited}'"
     }
 
+    # NOTE: The order of these PATH elements matters, a lot--of course
+    # The system portion of the PATH is our stable foundation.
+    # The BriteOnyx framework portion overrides that,
+    # giving us a new stable foundation
+    # beyond just the system executables.
+    # The user provides their own portion, overriding these foundations to suit their purposes.
+    # Finally, any BriteOnyx-supported project
+    # activated by the user
+    # overrides everything else, since
+    # the project is the focus of the user's efforts at the moment and
+    # the project needs stability by giving its executables precedence.
     boPath=
-    [[ -n "${boProjectPath:-}" ]] && boPath+=${boProjectPath:-}:
-    [[ -n "${boAccountPath:-}" ]] && boPath+=${boAccountPath:-}:
-    [[ -n "${boSystemPath:-}" ]] && boPath+=${boSystemPath:-}
+    [[ -n "${boSystemPath:-}" ]] && {
+        # Do not replace PATH at all, if we do NOT have a system portion
+        [[ -n "${boProjectPath:-}" ]] && boPath+=${boProjectPath:-}:
+        [[ -n "${boAccountPath:-}" ]] && boPath+=${boAccountPath:-}:
+        [[ -n "${boFrameworkPath:-}" ]] && boPath+=${boFrameworkPath:-}
+        boPath+=${boSystemPath:-}
+    }
     [[ -n "${boPath:-}" ]] && {
-        declare -gx boPath
+        declare -g boPath
         logDebug "boPath='${boPath}'"
     }
 
@@ -241,7 +257,7 @@ assemblePath() {
             logInfo "Replacing old PATH"
             logInfo "PATH = ${PATH}"
             PATH=${boPath}
-            declare -gx PATH
+            declare -g PATH
             logInfo "With new PATH"
             logInfo "PATH = ${PATH}"
         fi
@@ -269,42 +285,42 @@ assembleXdg() {
     # These are intended to be system-wide
 
     boXdgDirsConfig=${boXdgDirsConfig:-/etc/xdg}
-    declare -gx boXdgDirsConfig
+    declare -g boXdgDirsConfig
     XDG_CONFIG_DIRS=${XDG_CONFIG_DIRS:-${boXdgDirsConfig}}
-    declare -gx XDG_CONFIG_DIRS
+    declare -g XDG_CONFIG_DIRS
 
     boXdgDirsData=${boXdgDirsData:-/usr/local/share:/usr/share}
-    declare -gx boXdgDirsData
+    declare -g boXdgDirsData
     XDG_DATA_DIRS=${XDG_DATA_DIRS:-${boXdgDirsData}}
-    declare -gx XDG_DATA_DIRS
+    declare -g XDG_DATA_DIRS
 
     # These are intended to be user-specific
 
     boXdgHomeBin=${boXdgHomeBin:-${HOME}/.local/bin}
-    declare -gx boXdgHomeBin
+    declare -g boXdgHomeBin
     # Not named in the official standard, but named by convention elsewhere
     XDG_BIN_HOME=${XDG_BIN_HOME:-${boXdgHomeBin}}
-    declare -gx XDG_BIN_HOME
+    declare -g XDG_BIN_HOME
 
     boXdgHomeCache=${boXdgHomeCache:-${HOME}/.cache}
-    declare -gx boXdgHomeCache
+    declare -g boXdgHomeCache
     XDG_CACHE_HOME=${XDG_CACHE_HOME:-${boXdgHomeCache}}
-    declare -gx XDG_CACHE_HOME
+    declare -g XDG_CACHE_HOME
 
     boXdgHomeConfig=${boXdgHomeConfig:-${HOME}/.config}
-    declare -gx boXdgHomeConfig
+    declare -g boXdgHomeConfig
     XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-${boXdgHomeConfig}}
-    declare -gx XDG_CONFIG_HOME
+    declare -g XDG_CONFIG_HOME
 
     boXdgHomeData=${boXdgHomeData:-${HOME}/.local/share}
-    declare -gx boXdgHomeData
+    declare -g boXdgHomeData
     XDG_DATA_HOME=${XDG_DATA_HOME:-${boXdgHomeData}}
-    declare -gx XDG_DATA_HOME
+    declare -g XDG_DATA_HOME
 
     boXdgHomeState=${boXdgHomeState:-${HOME}/.local/state}
-    declare -gx boXdgHomeState
+    declare -g boXdgHomeState
     XDG_STATE_HOME=${XDG_STATE_HOME:-${boXdgHomeState}}
-    declare -gx XDG_STATE_HOME
+    declare -g XDG_STATE_HOME
 
     # NOTE: XDG_RUNTIME_DIR (too complicated?)
 
@@ -614,12 +630,12 @@ installBriteOnyx() {
     requireArguments "${FUNCNAME[0]}" $# 1
     local -r _Tag=$1
 
-    sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/install-source.bash \
+    sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/bash/install-source.bash \
         BriteOnyx "${_Tag}" \
         https://github.com/rdw20170120/BriteOnyx.git
     # shellcheck disable=SC2154
     requireDirectory "${boInstalledInto}"
-    declare -gx boFramework=${boInstalledInto}/framework
+    declare -g boFramework=${boInstalledInto}/framework
     logDebug "boFramework=${boFramework}"
 
     requireBriteOnyx
@@ -627,28 +643,28 @@ installBriteOnyx() {
 defined "${BASH_SOURCE[0]}" installBriteOnyx
 
 logActivity() { logInfo "$1"; }
-defined "${BASH_SOURCE[0]}" logActivity x
+defined "${BASH_SOURCE[0]}" logActivity
 
 logBad() { _log "BAD: $1"; }
-defined "${BASH_SOURCE[0]}" logBad x
+defined "${BASH_SOURCE[0]}" logBad
 
 logDebug() { _log "DEBUG: $1"; }
-defined "${BASH_SOURCE[0]}" logDebug x
+defined "${BASH_SOURCE[0]}" logDebug
 
 logDone() { logInfo "$1"; }
-defined "${BASH_SOURCE[0]}" logDone x
+defined "${BASH_SOURCE[0]}" logDone
 
 logError() { _log "ERROR: $1"; }
-defined "${BASH_SOURCE[0]}" logError x
+defined "${BASH_SOURCE[0]}" logError
 
 logInfo() { _log "INFO:  $1"; }
-defined "${BASH_SOURCE[0]}" logInfo x
+defined "${BASH_SOURCE[0]}" logInfo
 
 logTrace() { _log "TRACE: $1"; }
-defined "${BASH_SOURCE[0]}" logTrace x
+defined "${BASH_SOURCE[0]}" logTrace
 
 logWarn() { _log "WARN:  $1"; }
-defined "${BASH_SOURCE[0]}" logWarn x
+defined "${BASH_SOURCE[0]}" logWarn
 
 maybeDisableSetLongOption() {
     checkSetLongOption "$1" 'off' ||
@@ -788,7 +804,7 @@ requireDirectory() {
     requireExists "${_Pathname}"
     [[ -d "${_Pathname}" ]] || abortOnFail 1 "Missing directory '${_Pathname}'"
 }
-defined "${BASH_SOURCE[0]}" requireDirectory x
+defined "${BASH_SOURCE[0]}" requireDirectory
 
 requireExists() {
     # Require pathname $1

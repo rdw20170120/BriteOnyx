@@ -3,11 +3,14 @@
 set -euo pipefail
 
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
+>&2 echo "Current shell options: $-"
 
 # TODO: consider whether this script could be executed instead
 
-# Install tagged source from a source-controlled project repository
-# by copying it into a local cache directory.
+# Install source code
+# tagged in a source-control repository
+# by copying it
+# into a local cache directory.
 #
 # This script is part of the BriteOnyx framework,
 # but is designed for stand-alone use
@@ -39,7 +42,7 @@ if [[ ! -v boHomeInstaller ]]; then
     fi
 fi
 >&2 echo "DEBUG: Using boHomeInstaller = '${boHomeInstaller}'"
-# declare -rx boHomeInstaller
+# declare -r boHomeInstaller
 
 ###################################################################################################
 
