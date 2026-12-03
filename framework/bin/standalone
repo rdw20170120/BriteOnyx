@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# shellcheck disable=SC1090
+# vim: set ft=bash:
+
+>&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
+
+###################################################################################################
+# This is a test script
+# that is an example of a stand-alone Bash script
+# that depends upon and installs
+# its own version of BriteOnyx
+# in order to support its execution.
+# It is intentionally independent of
+# the account-level BriteOnyx version and installation
+# as well as equally independent of
+# any project-level BriteOnyx version and installation.
+
+###################################################################################################
+# Kickstart Bash
+_Script="${HOME}"/.config/briteonyx/bash/kickstart.bash
+if [[ -f "${_Script}" ]]; then
+    >&2 echo "TRACE: Sourcing script '${_Script}'"
+    source "${_Script}"
+else
+    >&2 echo "ERROR: Missing script '${_Script}'"
+    exit 1
+fi
+executed "$0" "${BASH_SOURCE[0]}"
+
+###################################################################################################
+# Install BriteOnyx framework
+installBriteOnyx 0.9.0
+# shellcheck disable=SC2154
+sourceRequiredScript "${boFramework}"/bash/from_executable_script.bash
+
+###################################################################################################
+
+_main() {
+    # Do some stand-alone stuff here, in a stand-alone way.
+    requireArguments "${FUNCNAME[0]}" $# 0
+
+    sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/install-source.bash \
+        Wisp v3.0.0 \
+        https://github.com/Hinikaa/wisp
+    # Installation script "returns" installed directory as boInstalledInto
+    # shellcheck disable=SC2154
+    requireDirectory "${boInstalledInto}"
+    local -r boHomeWisp=${boInstalledInto}
+    logDebug "boHomeWisp=${boHomeWisp}"
+
+    return 0
+}
+
+_main "$@"

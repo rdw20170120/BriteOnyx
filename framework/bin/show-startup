@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# vim: set ft=bash:
+
+executed "$0" "${BASH_SOURCE[0]}"
+
+# Note that I do NOT have a .bash_profile script
+# Note that I do NOT have a .profile script
+
+# Shell startup behavior
+#
+# Bash:
+#   interactive login = execute .bash_profile/.bash_login, .bash_logout
+#   interactive nonlogin = execute .bashrc
+#   noninteractive login = execute .bash_profile/.bash_login, .bash_logout
+#   noninteractive nonlogin = execute NONE
+# Zsh:
+#   interactive login = execute .zshenv, .zprofile, .zshrc, .zlogin, .zlogout
+#   interactive nonlogin = execute .zshenv, .zshrc
+#   noninteractive login = execute .zshenv, .zprofile, .zlogin (NO .zlogout?)
+#   noninteractive nonlogin = execute .zshenv
+
+# As a table:
+#
+# Bash    .bashrc .bash_profile .bash_login .bash_logout
+# ------- ------- ------------- ----------- ------------
+# int log      NO           Yes        Yes*          Yes
+# int non     Yes            NO          NO           NO
+# non log      NO           Yes        Yes*          Yes
+# non non      NO            NO          NO           NO
+# Yes* - Bash does not execute .bash_login if .bash_profile exists
+#
+# Zsh     .zshenv .zprofile .zshrc .zlogin .zlogout
+# ------- ------- --------- ------ ------- --------
+# int log     Yes       Yes    Yes     Yes      Yes
+# int non     Yes        NO    Yes      NO       NO
+# non log     Yes       Yes     NO     Yes      NO?
+# non non     Yes        NO     NO      NO       NO
+# NO? - Zsh does not seem to execute .zlogout in a noninteractive shell,
+# which seems surprising since it does execute .zlogin
+
+_main() {
+    # Show information captured during shell startup
+    # from execution of script ~/.config/bash/bin/retest
+    requireArguments "${FUNCNAME[0]}" $# 0
+
+    command rg \
+        --fixed-strings \
+        --no-config \
+        --no-filename \
+        --no-heading \
+        --no-ignore \
+        --no-line-number \
+        --glob '**/command/account_startup.out' \
+        detected \
+        "${HOME}"/out |
+        command rg \
+            --no-config \
+            --no-fixed-strings \
+            ^DEBUG: |
+        sort --unique
+
+    return 0
+}
+
+_main "$@"

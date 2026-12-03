@@ -1,0 +1,102 @@
+#!/usr/bin/env bash
+# shellcheck disable=SC1090
+# vim: set ft=bash:
+
+>&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
+
+###################################################################################################
+# This is a real BriteOnyx Bash script
+# that does real work.
+# It is an example
+# of a stand-alone Bash script
+# that depends upon and installs
+# its own version of BriteOnyx
+# in order to support its execution.
+# It is intentionally independent
+# of the account-level BriteOnyx version and installation
+# as well as equally independent
+# of any project-level BriteOnyx version and installation.
+
+###################################################################################################
+# Kickstart Bash
+_Script="${HOME}"/.config/briteonyx/bash/kickstart.bash
+if [[ -f "${_Script}" ]]; then
+    >&2 echo "TRACE: Sourcing script '${_Script}'"
+    source "${_Script}"
+else
+    >&2 echo "ERROR: Missing script '${_Script}'"
+    exit 1
+fi
+executed "$0" "${BASH_SOURCE[0]}"
+
+###################################################################################################
+# Install BriteOnyx framework
+installBriteOnyx 0.9.0
+# shellcheck disable=SC2154
+sourceRequiredScript "${boFramework}"/bash/from_executable_script.bash
+
+###################################################################################################
+
+# shellcheck disable=SC2120
+_build() {
+    # Build Wisp
+    # References 'boHomeWisp'
+    requireArguments "${FUNCNAME[0]}" $# 0
+
+    local -r _Dir=${HOME}/tmp/Wisp
+
+    [[ -d "${_Dir}" ]] && rm -fr "${_Dir}" || abortOnFail $? "from: rm -fr '${_Dir}'"
+
+    [[ -d "${_Dir}" ]] || mkdir -p "${_Dir}" || abortOnFail $? "from: mkdir -p '${_Dir}'"
+
+    cp -R "${boHomeWisp}"/ "${_Dir}" || abortOnFail $? "from: cp -R '${boHomeWisp}'/ '${_Dir}'"
+
+    chmod -R u+w "${_Dir}" || abortOnFail $? "from: chmod -R u+w '${_Dir}'"
+
+    logInfo "Changing to directory '${_Dir}'"
+    cd "${_Dir}" || abortOnFail $? "from: "
+
+    env -i PATH="${PATH}" sh -c 'pwd -P'
+    abortOnFail $? "from: env ..."
+
+    # logInfo "Listing directory"
+    # env -i PATH="${PATH}" sh -c 'ls -l'
+    # abortOnFail $? "from: env ..."
+
+    logInfo "Checking for make"
+    env -i PATH="${PATH}" sh -c 'which make'
+    abortOnFail $? "from: env ..."
+
+    logInfo "Invoking make"
+    env -i PATH="${PATH}" sh -c 'make | tee make.log'
+    abortOnFail $? "from: env ..."
+
+    # logInfo "Invoking make test"
+    # env -i PATH="${PATH}" sh -c 'make test | tee make-test.log'
+    # abortOnFail $? "from: env ..."
+
+    logInfo "Invoking wisp"
+    ./wisp -c 'ls | wc -l'
+    abortOnFail $? "from: ./wisp ..."
+
+    return 0
+}
+
+_main() {
+    # Do some stand-alone stuff here, in a stand-alone way.
+    requireArguments "${FUNCNAME[0]}" $# 0
+
+    sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/install-source.bash \
+        Wisp v3.0.0 \
+        https://github.com/Hinikaa/wisp
+    # Installation script "returns" installed directory as boInstalledInto
+    # shellcheck disable=SC2154
+    local -r boHomeWisp=${boInstalledInto}
+    logDebug "boHomeWisp=${boHomeWisp}"
+
+    _build
+
+    return 0
+}
+
+_main "$@"
