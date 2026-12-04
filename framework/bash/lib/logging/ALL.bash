@@ -8,6 +8,7 @@ requireBriteOnyx
 functionIsStable _log && return 0
 
 ###################################################################################################
+# TODO: Implement logOutput that logs the output of a command with arguments
 
 [[ -v boLogLevel ]] || declare -g boLogLevel=5
 
@@ -39,22 +40,23 @@ _log() {
     # $3 = level (0=nothing, 1=only highest, 7+=everything)
     # $4 = terminal control codes to match priority level styling
     requireArguments "${FUNCNAME[0]}" $# 4
-    local -r Text="$1"
-    local -r Priority="$2"
-    local -ir Level="$3"
-    local -r Control="$4"
+    local -r _Text="$1"
+    local -r _Priority="$2"
+    local -ir _Level="$3"
+    local -r _Control="$4"
 
-    if (("${Level}" <= "${boLogLevel}")); then
-        if [[ -v "${NO_TIME}" ]]; then
-            local -r Timestamp=NO_TIME
+    if (("${_Level}" <= "${boLogLevel}")); then
+        if [[ -v NO_TIME ]]; then
+            local -r _Timestamp=NO_TIME
         else
             # TODO: Switch to `gdate` to add nanoseconds
-            local -r Timestamp=$(date -u +"%Y%m%d %H%M%SZ")
+            local -r _Timestamp=$(date -u +"%Y%m%d %H%M%SZ")
         fi
-        if [[ -v "${NO_COLOR}" ]]; then
-            >&2 echo "${Timestamp} ${Priority}| ${Text}"
+        local -r _Output="${_Timestamp} ${_Priority}| ${_Text}"
+        if [[ -v NO_COLOR ]]; then
+            >&2 echo "${_Output}"
         else
-            >&2 echo "${Control}${Timestamp} ${Priority}| ${Text}${_boColorReset}"
+            >&2 echo "${_Control}${_Output}${_boColorReset}"
         fi
     fi
 

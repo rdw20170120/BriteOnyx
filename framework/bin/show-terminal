@@ -1,52 +1,63 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1091
 # vim: set ft=bash:
-set -EeTuo pipefail
 
-# Uncomment for debugging/development
-# boLogLevel=7
-# export boLogLevel
+>&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
 
-# This script uses the BriteOnyx framework
+###################################################################################################
+# Kickstart Bash
+_Script="${HOME}"/.config/briteonyx/bash/kickstart.bash
+if [[ -f "${_Script}" ]]; then
+    >&2 echo "TRACE: Sourcing script '${_Script}'"
+    # shellcheck disable=SC1090
+    source "${_Script}"
+else
+    >&2 echo "ERROR: Missing script '${_Script}'"
+    exit 1
+fi
+executed "$0" "${BASH_SOURCE[0]}"
+
+###################################################################################################
+# Install BriteOnyx framework
+installBriteOnyx 0.9.0
+
+###################################################################################################
+# FIX: Remove after BriteOnyx redesign
+boFramework=${HOME}/repo/wip/GitHub/BriteOnyx/framework
+logDebug "boFramework=${boFramework}"
+
+###################################################################################################
 # shellcheck disable=SC2154
-source "${boFramework}"/bash/startup/from_script.bash
+sourceRequiredScript "${boFramework}"/bash/from_executable_script.bash
+import filesystem/requireCommand
+import logging
 
-# Dependencies:
-# shellcheck disable=SC2154
-source "${boDirLib}"/logging.bash
-source "${boDirLib}"/requireArguments.bash
-source "${boDirLib}"/requireCommand.bash
-
-logExecuting "${BASH_SOURCE[0]}"
-
+###################################################################################################
 _describeColor() {
-    executing "${BASH_SOURCE[0]}" "${FUNCNAME[0]}"
     # Write a line describing a terminal color
     # using `tput`
     # and by directly using ANSI escape sequences
     # $1 = foreground color index
     # $2 = foreground color ANSI code
     # $3 = name for typical ANSI color at this index
-    requireArguments $# 3
+    requireArguments "${FUNCNAME[0]}" $# 3
     # TODO: logArgument "$1" 1 'DESCRIPTION'
     # TODO: logArgument "$1" 1 'DESCRIPTION'
     # TODO: logArgument "$1" 1 'DESCRIPTION'
 
     requireCommand tput
 
-    declare -r _Normal=$(tput sgr0)
-    declare -r _Postfix="$3"
-    declare -r _Prefix="This is typically"
-    declare -r _ViaAnsi="\e[0;$2m"
+    local -r _Normal=$(tput sgr0)
+    local -r _Postfix="$3"
+    local -r _Prefix="This is typically"
+    local -r _ViaAnsi="\e[0;$2m"
     # shellcheck disable=SC2086
-    declare -r _ViaTput=$(tput setaf $1)
+    local -r _ViaTput=$(tput setaf $1)
     echo -e "${_ViaAnsi}$1  (ANSI) ${_Prefix}${_Normal} ${_ViaTput}(tput) ${_Postfix}${_Normal}"
 }
 
 _main() {
-    executing "${BASH_SOURCE[0]}" "${FUNCNAME[0]}"
     # Describe current terminal
-    requireArguments $# 0
+    requireArguments "${FUNCNAME[0]}" $# 0
 
     requireCommand ghostty
     requireCommand rg
@@ -54,7 +65,7 @@ _main() {
     requireCommand tset
 
     # shellcheck disable=SC2034
-    declare -r boLogLevel=7
+    local -r boLogLevel=7
 
     logActivity 'Describing current terminal'
 
@@ -88,11 +99,3 @@ _main() {
 }
 
 _main "$@"
-
-###################################################################################################
-: <<'DisabledContent'
-Troubleshooting Bash:
-  set -o verbose; set -o xtrace
-  # Code to troubleshoot
-  set +o verbose; set +o xtrace
-DisabledContent

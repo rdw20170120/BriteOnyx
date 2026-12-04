@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1090
 # vim: set ft=bash:
 
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
@@ -9,6 +8,7 @@
 _Script="${HOME}"/.config/briteonyx/bash/kickstart.bash
 if [[ -f "${_Script}" ]]; then
     >&2 echo "TRACE: Sourcing script '${_Script}'"
+    # shellcheck disable=SC1090
     source "${_Script}"
 else
     >&2 echo "ERROR: Missing script '${_Script}'"

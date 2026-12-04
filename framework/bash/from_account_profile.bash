@@ -6,8 +6,13 @@ sourced "$0" "${BASH_SOURCE[0]}"
 requireBriteOnyx
 logActivity 'Activating BriteOnyx for this account in this Bash session'
 
+# Customize for account
+sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/bash/ALL.bash
+
+# Configure framework
 # shellcheck disable=SC2154
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash
+
 import filesystem/changeDirectory
 changeDirectory "${HOME}"
 

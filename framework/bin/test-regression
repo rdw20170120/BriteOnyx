@@ -218,6 +218,7 @@ _checkKeywords() {
     _shells _modes _checkKeyword "${_Parent}" doctor '\<doctor\>'
     _shells _modes _checkKeyword "${_Parent}" error '\<error\>'
     _shells _modes _checkKeyword "${_Parent}" invalid '\<invalid\>'
+    _shells _modes _checkKeyword "${_Parent}" operation_not_permitted 'Operation not permitted'
     _shells _modes _checkKeyword "${_Parent}" output '^\+' '-v'
     _shells _modes _checkKeyword "${_Parent}" path-insensitive 'path' '-i'
     _shells _modes _checkKeyword "${_Parent}" permission_denied 'Permission denied'
@@ -257,7 +258,7 @@ _elide() {
     # Transient variable: grep -v '^TTYIDLE='
     # Transient variable: grep -v '^ZSH_EXECUTION_STRING='
     # Transient variable: grep -v '^declare -a BASH_LINENO='
-    grep -Ev '^[:space:]*#' |
+    grep -Ev '^[[:space:]]*#' |
         grep -Ev '^.+> grep --fixed-strings --word-regexp off$' |
         grep -Ev '^.+> grep --fixed-strings --word-regexp on$' |
         grep -Ev '^.+> set -o$' |
@@ -417,8 +418,11 @@ _testCommand() {
     _Environment+=" TERM_PROGRAM=${TERM_PROGRAM}"
     _Environment+=" TERM_PROGRAM_VERSION=${TERM_PROGRAM_VERSION}"
     _Environment+=" TMPDIR=${TMPDIR}"
+    _Environment+=" NO_COLOR=defined"
+    _Environment+=" NO_TIME=defined"
     [[ -v boIsDebugging ]] && _Environment+=" boIsDebugging=${boIsDebugging}"
     [[ -v boIsTesting ]] && _Environment+=" boIsTesting=${boIsTesting}"
+    [[ -v boIsTracing ]] && _Environment+=" boIsTracing=${boIsTracing}"
     [[ -v boNO ]] && _Environment+=" boNO=${boNO}"
 
     local _Options
@@ -428,7 +432,7 @@ _testCommand() {
     {
         logInfo "Testing command: env -i ... ${_Shell} ${_Options} '${_Command}'"
         # TODO: Spread out environment over multiple lines
-        logInfo "Environment: ${_Environment}"
+        >&2 echo "Environment: ${_Environment}"
         # shellcheck disable=SC2086,SC2090
         env -i ${_Environment} \
             ${_Shell} ${_Options} \
@@ -636,8 +640,8 @@ _main() {
     # Reconfigure shell to avoid failure aborts
     configureShellForInteracting
 
-    # local -r boIsDebugging=true
-    local -r boIsTesting=true
+    # local -r boIsDebugging=defined
+    local -r boIsTesting=defined
 
     local _ScriptProject=${HOME}/repo/wip/GitHub/BriteOnyx/source_me.bash
     # local _ScriptProject=

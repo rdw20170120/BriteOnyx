@@ -258,12 +258,12 @@ assemblePath() {
 
     [[ -n "${boPath:-}" ]] && {
         if [[ "${boPath:-}" != "${PATH:-}" ]]; then
-            logInfo "Replacing old PATH"
-            logInfo "PATH = ${PATH}"
+            logDebug "Replacing old PATH"
+            logDebug "PATH = ${PATH}"
             PATH=${boPath}
             declare -g PATH
-            logInfo "With new PATH"
-            logInfo "PATH = ${PATH}"
+            logDebug "With new PATH"
+            logDebug "PATH = ${PATH}"
         fi
     }
 

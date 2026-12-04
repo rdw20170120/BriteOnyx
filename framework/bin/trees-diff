@@ -1,30 +1,39 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1091
 # vim: set ft=bash:
-set -EeTuo pipefail
 
-# Uncomment for debugging/development
-# boLogLevel=7
-# export boLogLevel
+>&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
 
-# This script uses the BriteOnyx framework
+###################################################################################################
+# Kickstart Bash
+_Script="${HOME}"/.config/briteonyx/bash/kickstart.bash
+if [[ -f "${_Script}" ]]; then
+    >&2 echo "TRACE: Sourcing script '${_Script}'"
+    # shellcheck disable=SC1090
+    source "${_Script}"
+else
+    >&2 echo "ERROR: Missing script '${_Script}'"
+    exit 1
+fi
+executed "$0" "${BASH_SOURCE[0]}"
+
+###################################################################################################
+# Install BriteOnyx framework
+installBriteOnyx 0.9.0
+
+###################################################################################################
+# FIX: Remove after BriteOnyx redesign
+boFramework=${HOME}/repo/wip/GitHub/BriteOnyx/framework
+logDebug "boFramework=${boFramework}"
+
+###################################################################################################
 # shellcheck disable=SC2154
-source "${boFramework}"/bash/startup/from_script.bash
+sourceRequiredScript "${boFramework}"/bash/from_executable_script.bash
 
-# Dependencies:
-# shellcheck disable=SC2154
-source "${boDirLib}"/logging.bash
-source "${boDirLib}"/requireArguments.bash
-source "${boDirLib}"/requireCommand.bash
-source "${boDirLib}"/requireDirectory.bash
-
-logExecuting "${BASH_SOURCE[0]}"
-
+###################################################################################################
 _compare() {
-    executing "${BASH_SOURCE[0]}" "${FUNCNAME[0]}"
     # Compare file contents of directories $1 & $2, recursively
     # TODO: Enhance file/directory handling for robustness
-    requireArguments $# 2
+    requireArguments "${FUNCNAME[0]}" $# 2
     logArgument "$1" 1 'first directory'
     logArgument "$2" 2 'second directory'
 
@@ -37,6 +46,7 @@ _compare() {
 
     local Base
     local Node
+    # FIX: This glob fails on an empty directory (since I changed my shell options for globbing)
     for Node in "$1"/*; do
         logDebug "Found node:  ${Node}"
         Base=$(baseOf "${Node}")
@@ -68,15 +78,14 @@ _compare() {
 }
 
 _parseArguments() {
-    executing "${BASH_SOURCE[0]}" "${FUNCNAME[0]}"
     # Parse command-line arguments, if any
     # NO: requireArguments $# 0
 
     logTrace "Received $# command-line argument(s):  $*"
-    if [[ $# -eq 0 ]]; then
+    if (($# == 0)); then
         _showUsage
     else
-        while [[ $# -gt 0 ]]; do
+        while (($# > 0)); do
             case "$1" in
             --help)
                 _showUsage
@@ -103,12 +112,11 @@ _parseArguments() {
 
 # shellcheck disable=SC2120
 _showUsage() {
-    executing "${BASH_SOURCE[0]}" "${FUNCNAME[0]}"
-    requireArguments $# 0
+    requireArguments "${FUNCNAME[0]}" $# 0
+    requireCommand cat
 
     logWarn "Usage:  trees-diff [OPTION...] DIRECTORY1 DIRECTORY2"
     # TODO: Add version
-    requireCommand cat
     cat <<'USAGE'
   Compare file contents in DIRECTORY1 & DIRECTORY2 trees, recursively
 
@@ -132,26 +140,18 @@ USAGE
 }
 
 _main() {
-    executing "${BASH_SOURCE[0]}" "${FUNCNAME[0]}"
-    requireArguments $# 0
-
-    logActivity "Comparing file contents in two directory trees"
-
+    # NO: requireArguments "${FUNCNAME[0]}" $# 0
     local Dir1=
     local Dir2=
     _parseArguments "$@"
-    _compare "${Dir1}" "${Dir2}"
 
-    logDone "Directory trees have same contents, no differences found."
+    [[ -n "${Dir1}" ]] && [[ -n "${Dir2}" ]] && {
+        logActivity "Comparing file contents in two directory trees"
+        _compare "${Dir1}" "${Dir2}"
+        logDone "Directory trees have same contents, no differences found."
+    }
+
     return 0
 }
 
 _main "$@"
-
-###################################################################################################
-: <<'DisabledContent'
-Troubleshooting Bash:
-  set -o verbose; set -o xtrace
-  # Code to troubleshoot
-  set +o verbose; set +o xtrace
-DisabledContent

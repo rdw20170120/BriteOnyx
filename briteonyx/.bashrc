@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1090
 # vim: set ft=bash:
 
 >&2 echo "TRACE: Executing ${BASH_SOURCE[0]}"
@@ -10,6 +9,7 @@
 _Script=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/bash/kickstart.bash
 if [[ -r "${_Script}" ]]; then
     >&2 echo "TRACE: Sourcing script '${_Script}'"
+    # shellcheck disable=SC1090
     source "${_Script}"
 else
     >&2 echo "ERROR: Missing script '${_Script}'"
@@ -28,8 +28,6 @@ logDebug "boFramework=${boFramework}"
 
 ###################################################################################################
 # Configure BriteOnyx framework
-sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/bash/ALL.bash
-sourceRequiredScript "${boProjectHome}"/briteonyx/bash/ALL.bash
 sourceRequiredScript "${boFramework}"/bash/from_project_profile.bash
 configureShellForInteracting
 
