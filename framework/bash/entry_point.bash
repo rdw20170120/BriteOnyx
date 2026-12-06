@@ -20,7 +20,7 @@ declare -gr boFrameworkPath
 
 ###################################################################################################
 # Export and freeze reference to BriteOnyx framework for this Bash session
-declare -gr boFramework
+declare -grx boFramework
 assembleAll
 
 logDone "BriteOnyx successfully activated for framework ${boFramework}"

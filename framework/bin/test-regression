@@ -17,27 +17,20 @@ fi
 executed "$0" "${BASH_SOURCE[0]}"
 
 ###################################################################################################
-# Install BriteOnyx framework
-installBriteOnyx 0.9.0
-
-###################################################################################################
-# FIX: Remove after BriteOnyx redesign
-boFramework=${HOME}/repo/wip/GitHub/BriteOnyx/framework
-logDebug "boFramework=${boFramework}"
-
-###################################################################################################
+# Use active BriteOnyx framework
+requireBriteOnyx
 # shellcheck disable=SC2154
 sourceRequiredScript "${boFramework}"/bash/from_executable_script.bash
 
 ###################################################################################################
-# TODO: refactor results
+# FIX: Must rewrite to fully implement this
 # Result directory structure should become (in order):
 # host architecture
 # host name
-# OS name/OS version
-# terminal name/terminal version
-# shell name/shell version
-# interactive-login
+# OS name & version
+# terminal name & version
+# shell name & version
+# INTERACTIVE-LOGIN
 #
 # Host name = hostname -s
 # OS name = uname -s
@@ -47,6 +40,8 @@ sourceRequiredScript "${boFramework}"/bash/from_executable_script.bash
 # shell name = ...
 # Bash version = ${BASH_VERSINFO[0]}.${BASH_VERSINFO[1]}.${BASH_VERSINFO[2]}
 # Zsh version = ZSH_VERSION
+# INTERACTIVE = 'int' for interactive shells, 'non' for noninteractive shells
+# LOGIN = 'log' for login shells, 'non' for nonlogin shells
 
 _checkKeyword() {
     # Check keyword $6

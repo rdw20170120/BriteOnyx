@@ -615,8 +615,8 @@ installBriteOnyx() {
     # shellcheck disable=SC2154
     requireDirectory "${boInstalledInto}"
     declare -g boFramework=${boInstalledInto}/framework
-    logDebug "boFramework=${boFramework}"
-
+    # shellcheck disable=SC2034
+    declare -g boVersion=${_Tag}
     requireBriteOnyx
 }
 
@@ -743,14 +743,14 @@ requireBriteOnyx() {
     requireArguments "${FUNCNAME[0]}" $# 0
 
     if [[ -v boNO ]]; then
-        fail 1 "Found 'boNO' defined, BriteOnyx is explicitly disabled"
+        fail 1 "Found variable 'boNO' defined, BriteOnyx is explicitly disabled"
     fi
     if [[ -v boFramework ]]; then
         if [[ ! -d "${boFramework}" ]]; then
-            fail 1 "'boFramework' does NOT reference a directory, need BriteOnyx"
+            fail 1 "Variable 'boFramework' does NOT reference a directory, need BriteOnyx"
         fi
     else
-        fail 1 "Missing 'boFramework', need BriteOnyx"
+        fail 1 "Missing variable 'boFramework', need BriteOnyx"
     fi
 
     return 0

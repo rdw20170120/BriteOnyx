@@ -17,19 +17,12 @@ fi
 executed "$0" "${BASH_SOURCE[0]}"
 
 ###################################################################################################
-# Install BriteOnyx framework
-installBriteOnyx 0.9.0
-
-###################################################################################################
-# FIX: Remove after BriteOnyx redesign
-boFramework=${HOME}/repo/wip/GitHub/BriteOnyx/framework
-logDebug "boFramework=${boFramework}"
-
-###################################################################################################
+# Activate BriteOnyx framework
+[[ -v boVersion ]] || boVersion=0.10.0
+installBriteOnyx "${boVersion}"
 # shellcheck disable=SC2154
 sourceRequiredScript "${boFramework}"/bash/from_executable_script.bash
 import filesystem/requireCommand
-import logging
 
 ###################################################################################################
 _describeColor() {
