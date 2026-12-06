@@ -3,7 +3,6 @@
 
 sourced "$0" "${BASH_SOURCE[0]}"
 requireBriteOnyx
->&2 echo -e "Current \$-='$-'\nCurrent SHELLOPTS='${SHELLOPTS}'"
 
 ###################################################################################################
 # Establish reference to framework library of Bash functions
@@ -29,7 +28,6 @@ _checkForLibrary() {
     _Script=${_Dir}/${_Name}
     return 0
 }
-defined "${BASH_SOURCE[0]}" _checkForLibrary
 
 functionIsStable() {
     # Return whether function $1 is stable,
@@ -55,7 +53,6 @@ functionIsStable() {
 
     return 1
 }
-defined "${BASH_SOURCE[0]}" functionIsStable
 
 import() {
     # Import the Bash library functions associated with name $1
@@ -73,4 +70,9 @@ import() {
         }
     sourceRequiredScript "${_Script}"
 }
+
+###################################################################################################
+# 'define' all the functions at the end, so this behaves like a module (they can call each other)
+defined "${BASH_SOURCE[0]}" _checkForLibrary
+defined "${BASH_SOURCE[0]}" functionIsStable
 defined "${BASH_SOURCE[0]}" import

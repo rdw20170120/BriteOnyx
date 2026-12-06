@@ -39,7 +39,10 @@ _log() {
     # $2 = priority (just one letter)
     # $3 = level (0=nothing, 1=only highest, 7+=everything)
     # $4 = terminal control codes to match priority level styling
-    requireArguments "${FUNCNAME[0]}" $# 4
+    # NO: requireArguments "${FUNCNAME[0]}" $# 4
+    if (($# != 4)); then
+        fail 1 "'${FUNCNAME[0]}' requires 4 arguments instead of $#"
+    fi
     local -r _Text="$1"
     local -r _Priority="$2"
     local -ir _Level="$3"
@@ -56,6 +59,7 @@ _log() {
         if [[ -v NO_COLOR ]]; then
             >&2 echo "${_Output}"
         else
+            # TODO: Consider displaying prefix in a different color
             >&2 echo "${_Control}${_Output}${_boColorReset}"
         fi
     fi

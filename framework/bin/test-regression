@@ -418,12 +418,12 @@ _testCommand() {
     _Environment+=" TERM_PROGRAM=${TERM_PROGRAM}"
     _Environment+=" TERM_PROGRAM_VERSION=${TERM_PROGRAM_VERSION}"
     _Environment+=" TMPDIR=${TMPDIR}"
-    _Environment+=" NO_COLOR=defined"
-    _Environment+=" NO_TIME=defined"
     [[ -v boIsDebugging ]] && _Environment+=" boIsDebugging=${boIsDebugging}"
     [[ -v boIsTesting ]] && _Environment+=" boIsTesting=${boIsTesting}"
     [[ -v boIsTracing ]] && _Environment+=" boIsTracing=${boIsTracing}"
     [[ -v boNO ]] && _Environment+=" boNO=${boNO}"
+    [[ -v NO_COLOR ]] && _Environment+=" NO_COLOR=${NO_COLOR}"
+    [[ -v NO_TIME ]] && _Environment+=" NO_TIME=${NO_TIME}"
 
     local _Options
     _Options=$(_translateOptions "${_Interactive}" "${_Login}" "${_Tracing}")
@@ -640,8 +640,13 @@ _main() {
     # Reconfigure shell to avoid failure aborts
     configureShellForInteracting
 
-    # local -r boIsDebugging=defined
-    local -r boIsTesting=defined
+    # local -rx boIsDebugging=defined
+    local -rx boIsTesting=defined
+    # local -rx boIsTracing=defined
+    # shellcheck disable=SC2034
+    local -rx NO_COLOR=defined
+    # shellcheck disable=SC2034
+    local -rx NO_TIME=defined
 
     local _ScriptProject=${HOME}/repo/wip/GitHub/BriteOnyx/source_me.bash
     # local _ScriptProject=

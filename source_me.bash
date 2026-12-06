@@ -2,7 +2,6 @@
 # vim: set ft=bash:
 
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
->&2 echo -e "Current \$-='$-'\nCurrent SHELLOPTS='${SHELLOPTS}'"
 
 ###################################################################################################
 # MUST be properly 'source'd, NOT executed

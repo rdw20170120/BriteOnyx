@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1090,SC2004,SC2034,SC2154
+# shellcheck disable=SC2004
 # vim: set ft=bash:
+set -euo pipefail
 
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
->&2 echo -e "Current \$-='$-'\nCurrent SHELLOPTS='${SHELLOPTS}'"
 
 # For now, hard-code shell option assignments
 # TODO: consider how to uniquely assign each shell option
@@ -44,38 +44,8 @@ if [[ "${POSIXLY_CORRECT:-}" == 'y' ]]; then
 fi
 
 ###################################################################################################
-# MUST be first
-
->&2 echo -e "Current \$-='$-'\nCurrent SHELLOPTS='${SHELLOPTS}'"
-defined() {
-    # Acknowledge that function $2 was defined in script $1, applying optional flag(s) $3
-    # $1 = current script (from ${BASH_SOURCE[0]})
-    # $2 = function that was just defined
-    # $3 = 'declare' flag(s) to apply (optional)
-    if (($# < 2)) || ((3 < $#)); then
-        fail 1 "'${FUNCNAME[0]}' requires 2-3 arguments instead of $#"
-    fi
-    local -r _Script=$1
-    local -r _Function=$2
-    if (($# == 3)); then
-        # Non-default flag(s) ('r' for readonly and/or 'x' for export)
-        local -r _Flags=F$3
-    else
-        # Default flags
-        local -r _Flags=F
-    fi
-
-    # shellcheck disable=SC2086
-    >/dev/null declare -${_Flags} ${_Function}
-    >&2 echo "DEBUG: Defined ('${_Flags}') function '${_Function}' in script '${_Script}'"
-    return 0
-}
-defined "${BASH_SOURCE[0]}" defined
-
-###################################################################################################
 
 _log() { >&2 printf '%s\n' "$1"; }
-defined "${BASH_SOURCE[0]}" _log
 
 _requireToBeExecuted() {
     # Require the calling script to be executed, NOT 'source'd
@@ -94,7 +64,6 @@ _requireToBeExecuted() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" _requireToBeExecuted
 
 _requireToBeSourced() {
     # Require the calling script to be 'source'd, NOT executed
@@ -116,7 +85,6 @@ _requireToBeSourced() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" _requireToBeSourced
 
 abortOnFail() {
     # Abort execution on failure of previous command
@@ -143,7 +111,6 @@ abortOnFail() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" abortOnFail
 
 absolute() {
     # Return absolute pathname of file system entry $1
@@ -171,14 +138,10 @@ absolute() {
 
     echo "${_Result}"
 }
-defined "${BASH_SOURCE[0]}" absolute
 
 applySetLongOption() { set "$2" "$1"; }
-defined "${BASH_SOURCE[0]}" applySetLongOption
 applySetShortOption() { set "$2""$1"; }
-defined "${BASH_SOURCE[0]}" applySetShortOption
 applyShoptOption() { shopt "$2" "$1"; }
-defined "${BASH_SOURCE[0]}" applyShoptOption
 
 # shellcheck disable=SC2120
 assembleAll() {
@@ -191,7 +154,6 @@ assembleAll() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" assembleAll
 
 # shellcheck disable=SC2120
 assembleManpath() {
@@ -218,7 +180,6 @@ assembleManpath() {
     }
     return 0
 }
-defined "${BASH_SOURCE[0]}" assembleManpath
 
 # shellcheck disable=SC2120
 assemblePath() {
@@ -269,7 +230,6 @@ assemblePath() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" assemblePath
 
 # shellcheck disable=SC2120
 assembleXdg() {
@@ -344,7 +304,6 @@ assembleXdg() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" assembleXdg
 
 baseOf() {
     # Return base of pathname $1
@@ -356,7 +315,6 @@ baseOf() {
 
     echo "${_Result}"
 }
-defined "${BASH_SOURCE[0]}" baseOf
 
 called() {
     # Acknowledge that function $1 was called with remaining arguments
@@ -370,29 +328,27 @@ called() {
         logTrace "Called '${_Function}' with (${_Count}): '$*'"
     fi
 }
-defined "${BASH_SOURCE[0]}" called
 
 checkSetLongOption() {
     reportSetLongOption "$1" |
         grep --fixed-strings --word-regexp "$2" >/dev/null
 }
-defined "${BASH_SOURCE[0]}" checkSetLongOption
 
 checkSetShortOption() {
     reportSetShortOption "$1" |
         grep --fixed-strings --word-regexp "$2" >/dev/null
 }
-defined "${BASH_SOURCE[0]}" checkSetShortOption
 
 checkShoptOption() {
     reportShoptOption "$1" |
         grep --fixed-strings --word-regexp "$2" >/dev/null
 }
-defined "${BASH_SOURCE[0]}" checkShoptOption
 
 configureShellForInteracting() {
     # Configure Bash shell options for interacting
     requireArguments "${FUNCNAME[0]}" $# 0
+
+    reportCurrentShellOptions
 
     maybeDisableSetLongOption allexport
     maybeDisableSetLongOption emacs
@@ -470,14 +426,16 @@ configureShellForInteracting() {
     maybeEnableShoptOption varredir_close
     maybeEnableShoptOption xpg_echo
 
+    reportCurrentShellOptions
     return 0
 }
-defined "${BASH_SOURCE[0]}" configureShellForInteracting
 
 # shellcheck disable=SC2120
 configureShellForScripting() {
     # Configure Bash shell options for scripting
     requireArguments "${FUNCNAME[0]}" $# 0
+
+    reportCurrentShellOptions
 
     # NOTE: These are crucial to BriteOnyx design
     maybeEnableSetLongOption errexit
@@ -569,9 +527,33 @@ configureShellForScripting() {
     maybeEnableShoptOption varredir_close
     maybeEnableShoptOption xpg_echo
 
+    reportCurrentShellOptions
     return 0
 }
-defined "${BASH_SOURCE[0]}" configureShellForScripting
+
+defined() {
+    # Acknowledge that function $2 was defined in script $1, applying optional flag(s) $3
+    # $1 = current script (from ${BASH_SOURCE[0]})
+    # $2 = function that was just defined
+    # $3 = 'declare' flag(s) to apply (optional)
+    if (($# < 2)) || ((3 < $#)); then
+        fail 1 "'${FUNCNAME[0]}' requires 2-3 arguments instead of $#"
+    fi
+    local -r _Script=$1
+    local -r _Function=$2
+    if (($# == 3)); then
+        # Non-default flag(s) ('r' for readonly and/or 'x' for export)
+        local -r _Flags=F$3
+    else
+        # Default flags
+        local -r _Flags=F
+    fi
+
+    # shellcheck disable=SC2086
+    >/dev/null declare -${_Flags} ${_Function}
+    logDebug "Defined ('${_Flags}') '${_Function}' in '${_Script}'"
+    return 0
+}
 
 dirOf() {
     # Return directory of pathname $1, self if it is a directory
@@ -586,7 +568,6 @@ dirOf() {
 
     echo "${_Result}"
 }
-defined "${BASH_SOURCE[0]}" dirOf
 
 execute() {
     # Execute command-with-arguments $@, wrapping it for error handling
@@ -602,7 +583,6 @@ execute() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" execute
 
 executed() {
     # Acknowledge that script was executed, verified from arguments
@@ -616,14 +596,12 @@ executed() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" executed
 
 fail() {
     # Fail, with error/exit code $1 and message $2
     requireArguments "${FUNCNAME[0]}" $# 2
     abortOnFail "$1" "$2"
 }
-defined "${BASH_SOURCE[0]}" fail
 
 installBriteOnyx() {
     # Install BriteOnyx framework tagged $1
@@ -641,67 +619,52 @@ installBriteOnyx() {
 
     requireBriteOnyx
 }
-defined "${BASH_SOURCE[0]}" installBriteOnyx
 
 logActivity() { logInfo "$1"; }
-defined "${BASH_SOURCE[0]}" logActivity
 
 logBad() { _log "BAD: $1"; }
-defined "${BASH_SOURCE[0]}" logBad
 
 logDebug() { _log "DEBUG: $1"; }
-defined "${BASH_SOURCE[0]}" logDebug
 
 logDone() { logInfo "$1"; }
-defined "${BASH_SOURCE[0]}" logDone
 
 logError() { _log "ERROR: $1"; }
-defined "${BASH_SOURCE[0]}" logError
 
 logInfo() { _log "INFO:  $1"; }
-defined "${BASH_SOURCE[0]}" logInfo
 
 logTrace() { _log "TRACE: $1"; }
-defined "${BASH_SOURCE[0]}" logTrace
 
 logWarn() { _log "WARN:  $1"; }
-defined "${BASH_SOURCE[0]}" logWarn
 
 maybeDisableSetLongOption() {
     checkSetLongOption "$1" 'off' ||
         applySetLongOption "$1" '+o'
 }
-defined "${BASH_SOURCE[0]}" maybeDisableSetLongOption
 
 maybeDisableSetShortOption() {
     checkSetShortOption "$1" 'off' ||
         applySetShortOption "$1" '+'
 }
-defined "${BASH_SOURCE[0]}" maybeDisableSetShortOption
 
 maybeDisableShoptOption() {
     checkShoptOption "$1" 'off' ||
         applyShoptOption "$1" '-u'
 }
-defined "${BASH_SOURCE[0]}" maybeDisableShoptOption
 
 maybeEnableSetLongOption() {
     checkSetLongOption "$1" 'on' ||
         applySetLongOption "$1" '-o'
 }
-defined "${BASH_SOURCE[0]}" maybeEnableSetLongOption
 
 maybeEnableSetShortOption() {
     checkSetShortOption "$1" 'on' ||
         applySetShortOption "$1" '-'
 }
-defined "${BASH_SOURCE[0]}" maybeEnableSetShortOption
 
 maybeEnableShoptOption() {
     checkShoptOption "$1" 'on' ||
         applyShoptOption "$1" '-s'
 }
-defined "${BASH_SOURCE[0]}" maybeEnableShoptOption
 
 parentOf() {
     # Return parent directory of pathname $1
@@ -714,12 +677,16 @@ parentOf() {
 
     echo "${_Result}"
 }
-defined "${BASH_SOURCE[0]}" parentOf
+
+reportCurrentShellOptions() {
+    if [[ -v boIsDebugging ]]; then
+        logDebug "Current \$-='$-' and SHELLOPTS='${SHELLOPTS}'"
+    fi
+}
 
 reportSetLongOption() {
     set -o | grep --fixed-strings "$1"
 }
-defined "${BASH_SOURCE[0]}" reportSetLongOption
 
 reportSetShortOption() {
     case $- in
@@ -731,12 +698,10 @@ reportSetShortOption() {
         ;;
     esac
 }
-defined "${BASH_SOURCE[0]}" reportSetShortOption
 
 reportShoptOption() {
     shopt | grep --fixed-strings "$1"
 }
-defined "${BASH_SOURCE[0]}" reportShoptOption
 
 requireArguments() {
     # Require that function $1 received expected number of arguments
@@ -757,7 +722,7 @@ requireArguments() {
     fi
 
     [[ -v boIsDebugging ]] && {
-        logTrace "'${_Function}' received ${_Actual} of ${_Minimum} to ${_Maximum} argument(s)"
+        >&2 echo "TRACE: '${_Function}' received ${_Actual} of ${_Minimum} to ${_Maximum} argument(s)"
     }
     if ((${_Maximum} < 0)); then
         # A maximum of less than 0 arguments means unlimited
@@ -771,7 +736,6 @@ requireArguments() {
     fi
     return 0
 }
-defined "${BASH_SOURCE[0]}" requireArguments
 
 # shellcheck disable=SC2120
 requireBriteOnyx() {
@@ -791,7 +755,6 @@ requireBriteOnyx() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" requireBriteOnyx
 
 requireDirectory() {
     # Require directory $1
@@ -803,7 +766,6 @@ requireDirectory() {
     requireExists "${_Pathname}"
     [[ -d "${_Pathname}" ]] || fail 1 "Missing directory '${_Pathname}'"
 }
-defined "${BASH_SOURCE[0]}" requireDirectory
 
 requireExists() {
     # Require pathname $1
@@ -814,7 +776,6 @@ requireExists() {
     _Pathname=$(absolute "${_Pathname}")
     [[ -e "${_Pathname}" ]] || fail 1 "Missing pathname '${_Pathname}'"
 }
-defined "${BASH_SOURCE[0]}" requireExists
 
 requireFile() {
     # Require file $1
@@ -826,7 +787,6 @@ requireFile() {
     requireExists "${_Pathname}"
     [[ -f "${_Pathname}" ]] || fail 1 "Missing file '${_Pathname}'"
 }
-defined "${BASH_SOURCE[0]}" requireFile
 
 requireScript() {
     # Require script $1, expecting it to be invoked via Bash 'source' command
@@ -838,7 +798,6 @@ requireScript() {
     requireFile "${_Pathname}"
     [[ -r "${_Pathname}" ]] || fail 1 "Unreadable file '${_Pathname}'"
 }
-defined "${BASH_SOURCE[0]}" requireScript
 
 sourced() {
     # Acknowledge that script was sourced, verified from arguments
@@ -855,7 +814,6 @@ sourced() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" sourced
 
 sourceRequiredScript() {
     # 'source' required script $1, with remaining arguments
@@ -867,9 +825,64 @@ sourceRequiredScript() {
     _Script=$(absolute "${_Script}")
     requireScript "${_Script}"
     logTrace "Sourcing script '${_Script}'"
+    # shellcheck disable=SC1090
     source "${_Script}" "$@"
 }
-defined "${BASH_SOURCE[0]}" sourceRequiredScript
+
+###################################################################################################
+# 'define' all the functions at the end, so this behaves like a module (they can call each other)
+defined "${BASH_SOURCE[0]}" defined r
+defined "${BASH_SOURCE[0]}" _log
+defined "${BASH_SOURCE[0]}" _requireToBeExecuted r
+defined "${BASH_SOURCE[0]}" _requireToBeSourced r
+defined "${BASH_SOURCE[0]}" abortOnFail r
+defined "${BASH_SOURCE[0]}" absolute r
+defined "${BASH_SOURCE[0]}" applySetLongOption r
+defined "${BASH_SOURCE[0]}" applySetShortOption r
+defined "${BASH_SOURCE[0]}" applyShoptOption r
+defined "${BASH_SOURCE[0]}" assembleAll r
+defined "${BASH_SOURCE[0]}" assembleManpath r
+defined "${BASH_SOURCE[0]}" assemblePath r
+defined "${BASH_SOURCE[0]}" assembleXdg r
+defined "${BASH_SOURCE[0]}" baseOf r
+defined "${BASH_SOURCE[0]}" called r
+defined "${BASH_SOURCE[0]}" checkSetLongOption r
+defined "${BASH_SOURCE[0]}" checkSetShortOption r
+defined "${BASH_SOURCE[0]}" checkShoptOption r
+defined "${BASH_SOURCE[0]}" configureShellForInteracting r
+defined "${BASH_SOURCE[0]}" configureShellForScripting r
+defined "${BASH_SOURCE[0]}" dirOf r
+defined "${BASH_SOURCE[0]}" execute r
+defined "${BASH_SOURCE[0]}" executed r
+defined "${BASH_SOURCE[0]}" fail r
+defined "${BASH_SOURCE[0]}" installBriteOnyx r
+defined "${BASH_SOURCE[0]}" logActivity
+defined "${BASH_SOURCE[0]}" logBad
+defined "${BASH_SOURCE[0]}" logDebug
+defined "${BASH_SOURCE[0]}" logDone
+defined "${BASH_SOURCE[0]}" logError
+defined "${BASH_SOURCE[0]}" logInfo
+defined "${BASH_SOURCE[0]}" logTrace
+defined "${BASH_SOURCE[0]}" logWarn
+defined "${BASH_SOURCE[0]}" maybeDisableSetLongOption r
+defined "${BASH_SOURCE[0]}" maybeDisableSetShortOption r
+defined "${BASH_SOURCE[0]}" maybeDisableShoptOption r
+defined "${BASH_SOURCE[0]}" maybeEnableSetLongOption r
+defined "${BASH_SOURCE[0]}" maybeEnableSetShortOption r
+defined "${BASH_SOURCE[0]}" maybeEnableShoptOption r
+defined "${BASH_SOURCE[0]}" parentOf r
+defined "${BASH_SOURCE[0]}" reportCurrentShellOptions r
+defined "${BASH_SOURCE[0]}" reportSetLongOption r
+defined "${BASH_SOURCE[0]}" reportSetShortOption r
+defined "${BASH_SOURCE[0]}" reportShoptOption r
+defined "${BASH_SOURCE[0]}" requireArguments r
+defined "${BASH_SOURCE[0]}" requireBriteOnyx r
+defined "${BASH_SOURCE[0]}" requireDirectory r
+defined "${BASH_SOURCE[0]}" requireExists r
+defined "${BASH_SOURCE[0]}" requireFile r
+defined "${BASH_SOURCE[0]}" requireScript r
+defined "${BASH_SOURCE[0]}" sourced r
+defined "${BASH_SOURCE[0]}" sourceRequiredScript r
 
 ###################################################################################################
 # Invoke some essential functions, before returning to caller, so they do not have to do so
