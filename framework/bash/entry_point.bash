@@ -19,7 +19,7 @@ boFrameworkPath=${boFramework}/bin
 declare -gr boFrameworkPath
 
 ###################################################################################################
-# Export and freeze reference to BriteOnyx framework for this Bash session
+# Freeze & export reference to BriteOnyx framework for this Bash session
 declare -grx boFramework
 assembleAll
 

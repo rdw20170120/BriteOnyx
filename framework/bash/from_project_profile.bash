@@ -6,20 +6,20 @@ sourced "$0" "${BASH_SOURCE[0]}"
 requireBriteOnyx
 logActivity 'Activating BriteOnyx for this project in this Bash session'
 
-requireVariable boProjectHome
+# Freeze reference to project's home
 declare -gr boProjectHome
 boProjectPath=./bin
 # shellcheck disable=SC2034
 declare -gr boProjectPath
 
-# Customize for account
-sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/bash/ALL.bash
-# Customize for project
-sourceRequiredScript "${boProjectHome}"/briteonyx/bash/ALL.bash
-
 # Configure framework
 # shellcheck disable=SC2154
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash
+
+# Customize for account
+sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/bash/customize.bash
+# Customize for project
+sourceRequiredScript "${boProjectHome}"/briteonyx/bash/customize.bash
 
 import filesystem/changeDirectory
 changeDirectory "${boProjectHome}"

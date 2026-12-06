@@ -471,7 +471,7 @@ _testCommands() {
     [[ -n "${_ScriptProject}" ]] && {
         _shells _withoutTracing _testCommand "${_Parent}" 'project_as_executable' "${_ScriptProject}"
         _shells _withoutTracing _testCommand "${_Parent}" 'project_via_bash' "bash ${_ScriptProject}"
-        # _shells _withTracing _testCommand "${_Parent}" 'project_via_source' "source ${_ScriptProject}"
+        _shells _withTracing _testCommand "${_Parent}" 'project_via_source' "source ${_ScriptProject}"
     }
     # NO: _shells _withoutTracing _testCommand "${_Parent}" 'build-wisp' 'build-wisp'
 
@@ -541,7 +541,7 @@ _testSuite() {
     [[ -n "${_ScriptProject}" ]] && {
         _testDirect "${_Parent}" 'project_as_executable' "${_ScriptProject}"
         _testDirect "${_Parent}" 'project_via_bash' "bash ${_ScriptProject}"
-        # _testDirect "${_Parent}" 'project_via_source' "source ${_ScriptProject}"
+        _testDirect "${_Parent}" 'project_via_source' "source ${_ScriptProject}"
     }
 
     return 0
@@ -638,9 +638,7 @@ _main() {
     # local -rx boIsDebugging=defined
     local -rx boIsTesting=defined
     # local -rx boIsTracing=defined
-    # shellcheck disable=SC2034
     local -rx NO_COLOR=defined
-    # shellcheck disable=SC2034
     local -rx NO_TIME=defined
 
     local _ScriptProject=${HOME}/repo/wip/GitHub/BriteOnyx/source_me.bash

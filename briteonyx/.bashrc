@@ -21,7 +21,7 @@ sourced "$0" "${BASH_SOURCE[0]}"
 boProjectHome=$(parentOf "$(parentOf "${BASH_SOURCE[0]}")")
 
 ###################################################################################################
-# Since this is BriteOnyx's project repository, use it as the framework for live development
+# Since this is BriteOnyx's project repository, use it as the framework for development
 boFramework=${boProjectHome}/framework
 logDebug "boFramework=${boFramework}"
 
