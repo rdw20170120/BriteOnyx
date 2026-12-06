@@ -19,7 +19,7 @@ executed "$0" "${BASH_SOURCE[0]}"
 
 ###################################################################################################
 # Activate BriteOnyx framework
-[[ -v boVersion ]] || boVersion=0.10.0
+[[ -v boVersion ]] || boVersion=0.12.0
 installBriteOnyx "${boVersion}"
 # shellcheck disable=SC2154
 sourceRequiredScript "${boFramework}"/bash/from_executable_script.bash
