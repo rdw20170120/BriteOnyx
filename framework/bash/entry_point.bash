@@ -18,9 +18,7 @@ boFrameworkPath=${boFramework}/bin
 # shellcheck disable=SC2034
 declare -gr boFrameworkPath
 
-###################################################################################################
 # Freeze & export reference to BriteOnyx framework for this Bash session
 declare -grx boFramework
-assembleAll
 
 logDone "BriteOnyx successfully activated for framework ${boFramework}"

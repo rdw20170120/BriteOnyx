@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # vim: set ft=bash:
 
->&2 echo "TRACE: Executing ${BASH_SOURCE[0]}"
+>&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
 
 ###################################################################################################
 # Kickstart Bash
@@ -39,6 +39,7 @@ if [[ -v boIsTesting ]]; then
     project-commit
     project-compile
     project-ctags
+    project-doctor
     project-format
     project-generate
     project-lint

@@ -160,10 +160,10 @@ assembleManpath() {
     # Assemble MANPATH environment variable
     requireArguments "${FUNCNAME[0]}" $# 0
 
-    [[ -z "${boManpathInherited:-}" ]] || {
+    if [[ -z "${boManpathInherited:-}" ]]; then
         boManpathInherited=${MANPATH:-}
         declare -g boManpathInherited
-    }
+    fi
 
     # FIX: Ensure ':' are handled properly, probably using an array
     boManpath=
@@ -172,12 +172,12 @@ assembleManpath() {
     [[ -n "${boSystemManpath:-}" ]] && boManpath+=:${boSystemManpath:-}
     [[ -n "${boManpath:-}" ]] && declare -g boManpath=${boManpath}
 
-    [[ -n "${boManpath:-}" ]] && {
+    if [[ -n "${boManpath:-}" ]]; then
         if [[ "${boManpath:-}" != "${MANPATH:-}" ]]; then
             MANPATH=${boManpath}
-            declare -g MANPATH
+            declare -gx MANPATH
         fi
-    }
+    fi
     return 0
 }
 
@@ -186,11 +186,11 @@ assemblePath() {
     # Assemble executable PATH environment variable
     requireArguments "${FUNCNAME[0]}" $# 0
 
-    [[ -z "${boPathInherited:-}" ]] || {
+    if [[ -z "${boPathInherited:-}" ]]; then
         boPathInherited=${PATH:-}
         declare -g boPathInherited
         logDebug "boPathInherited='${boPathInherited}'"
-    }
+    fi
 
     # NOTE: The order of these PATH elements matters, a lot--of course
     # The system portion of the PATH is our stable foundation.
@@ -205,28 +205,27 @@ assemblePath() {
     # the project needs stability by giving its executables precedence.
     # FIX: Ensure ':' are handled properly, probably using an array
     boPath=
-    [[ -n "${boSystemPath:-}" ]] && {
+    if [[ -n "${boSystemPath:-}" ]]; then
         # Do not replace PATH at all, IF we do NOT have a system portion
         [[ -n "${boProjectPath:-}" ]] && boPath+=${boProjectPath:-}:
         [[ -n "${boAccountPath:-}" ]] && boPath+=:${boAccountPath:-}:
         [[ -n "${boFrameworkPath:-}" ]] && boPath+=:${boFrameworkPath:-}
         boPath+=:${boSystemPath:-}
-    }
-    [[ -n "${boPath:-}" ]] && {
+    fi
+    if [[ -n "${boPath:-}" ]]; then
         declare -g boPath
         logDebug "boPath='${boPath}'"
-    }
-
-    [[ -n "${boPath:-}" ]] && {
+    fi
+    if [[ -n "${boPath:-}" ]]; then
         if [[ "${boPath:-}" != "${PATH:-}" ]]; then
             logDebug "Replacing old PATH"
             logDebug "PATH = ${PATH}"
             PATH=${boPath}
-            declare -g PATH
+            declare -gx PATH
             logDebug "With new PATH"
             logDebug "PATH = ${PATH}"
         fi
-    }
+    fi
 
     return 0
 }

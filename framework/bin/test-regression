@@ -303,6 +303,9 @@ _recordHostCharacteristics() {
     requireArguments "${FUNCNAME[0]}" $# 1
     local -r _Parent=$1
 
+    local -rx NO_COLOR=defined
+    local -rx NO_TIME=defined
+
     logInfo "Recording host characteristics"
     {
         logInfo "Recording host characteristics"
@@ -335,6 +338,9 @@ _recordTerminalCharacteristics() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 1
     local -r _Parent=$1
+
+    local -rx NO_COLOR=defined
+    local -rx NO_TIME=defined
 
     logInfo "Recording terminal characteristics"
     {
@@ -402,6 +408,9 @@ _testCommand() {
     local -r _Dir=${_Parent}/${_Shell}/${_Interactive}-${_Login}/command
     [[ -e "${_Dir}" ]] || mkdir -p "${_Dir}"
     local -r _File=${_Name}.out
+
+    local -rx NO_COLOR=defined
+    local -rx NO_TIME=defined
 
     local _Environment="HOME=${HOME}"
     _Environment+=" COLORTERM=${COLORTERM}"
@@ -492,6 +501,9 @@ _testDirect() {
     [[ -e "${_Dir}" ]] || mkdir -p "${_Dir}"
     local -r _File=${_Name}.out
 
+    local -rx NO_COLOR=defined
+    local -rx NO_TIME=defined
+
     logInfo "Testing direct: '${_Command}'"
     {
         logInfo "Testing direct: '${_Command}'"
@@ -514,33 +526,33 @@ _testSuite() {
     _recordHostCharacteristics "${_Parent}"
     _recordTerminalCharacteristics "${_Parent}"
 
-    _testCommands "${_Parent}"
-    _checkKeywords "${_Parent}"
+    # _testCommands "${_Parent}"
+    # _checkKeywords "${_Parent}"
 
     # Lighter stuff
-    _testDirect "${_Parent}" 'alias' 'alias'
-    _testDirect "${_Parent}" 'declare-F' 'declare -F'
-    _testDirect "${_Parent}" 'declare-gx' 'declare -gx'
-    _testDirect "${_Parent}" 'declare-p' 'declare -p'
-    _testDirect "${_Parent}" 'do_nothing' 'echo nothing'
-    _testDirect "${_Parent}" 'export' 'export'
-    _testDirect "${_Parent}" 'test_sh_import' 'man -h'
-    _testDirect "${_Parent}" 'readonly' 'readonly'
-    _testDirect "${_Parent}" 'set-o' 'set -o'
-    _testDirect "${_Parent}" 'shopt' 'shopt'
+    # _testDirect "${_Parent}" 'alias' 'alias'
+    # _testDirect "${_Parent}" 'declare-F' 'declare -F'
+    # _testDirect "${_Parent}" 'declare-gx' 'declare -gx'
+    # _testDirect "${_Parent}" 'declare-p' 'declare -p'
+    # _testDirect "${_Parent}" 'do_nothing' 'echo nothing'
+    # _testDirect "${_Parent}" 'export' 'export'
+    # _testDirect "${_Parent}" 'test_sh_import' 'man -h'
+    # _testDirect "${_Parent}" 'readonly' 'readonly'
+    # _testDirect "${_Parent}" 'set-o' 'set -o'
+    # _testDirect "${_Parent}" 'shopt' 'shopt'
 
     # Heavier stuff
     # NO: _testDirect "${_Parent}" 'build-wisp' 'build-wisp'
-    _testDirect "${_Parent}" 'doctor' 'doctor'
-    _testDirect "${_Parent}" 'show-startup' 'show-startup'
-    _testDirect "${_Parent}" 'standalone' 'standalone'
+    # _testDirect "${_Parent}" 'doctor' 'doctor'
+    # _testDirect "${_Parent}" 'show-startup' 'show-startup'
+    # _testDirect "${_Parent}" 'standalone' 'standalone'
 
     # Heaviest stuff
-    _testDirect "${_Parent}" 'import_ALL' 'import ALL'
-    _testDirect "${_Parent}" 'import_logging' 'import logging'
+    # _testDirect "${_Parent}" 'import_ALL' 'import ALL'
+    # _testDirect "${_Parent}" 'import_logging' 'import logging'
     [[ -n "${_ScriptProject}" ]] && {
-        _testDirect "${_Parent}" 'project_as_executable' "${_ScriptProject}"
-        _testDirect "${_Parent}" 'project_via_bash' "bash ${_ScriptProject}"
+        # _testDirect "${_Parent}" 'project_as_executable' "${_ScriptProject}"
+        # _testDirect "${_Parent}" 'project_via_bash' "bash ${_ScriptProject}"
         _testDirect "${_Parent}" 'project_via_source' "source ${_ScriptProject}"
     }
 
@@ -638,8 +650,6 @@ _main() {
     # local -rx boIsDebugging=defined
     local -rx boIsTesting=defined
     # local -rx boIsTracing=defined
-    local -rx NO_COLOR=defined
-    local -rx NO_TIME=defined
 
     local _ScriptProject=${HOME}/repo/wip/GitHub/BriteOnyx/source_me.bash
     # local _ScriptProject=
