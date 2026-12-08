@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # vim: set ft=bash:
+set -euo pipefail
 
 sourced "$0" "${BASH_SOURCE[0]}"
 requireBriteOnyx
@@ -20,7 +21,8 @@ _checkForLibrary() {
     local _Dir=$1
     local _Name=$2
 
-    logDebug "Checking for Bash library at '${_Dir}/${_Name}'"
+    [[ -v boIsDebugging ]] &&
+        logDebug "Checking for Bash library at '${_Dir}/${_Name}'"
     [[ -d "${_Dir}" ]] || return 1
     [[ -f "${_Dir}/${_Name}" ]] || return 1
 
@@ -42,13 +44,16 @@ functionIsStable() {
     # shellcheck disable=SC2086
     if declare -F | grep ${_Function} >/dev/null; then
         if declare -Fr | grep ${_Function} >/dev/null; then
-            logDebug "Function '${_Function}' is defined and stable"
+            [[ -v boIsDebugging ]] &&
+                logDebug "Function '${_Function}' is defined and stable"
             return 0
         else
-            logDebug "Function '${_Function}' is defined but NOT stable"
+            [[ -v boIsDebugging ]] &&
+                logDebug "Function '${_Function}' is defined but NOT stable"
         fi
     else
-        logDebug "Function '${_Function}' is NOT defined"
+        [[ -v boIsDebugging ]] &&
+            logDebug "Function '${_Function}' is NOT defined"
     fi
 
     return 1

@@ -28,12 +28,12 @@ fi
 
 ###################################################################################################
 # Verify executing shell
-[[ -v boIsDebugging ]] && {
+if [[ -v boIsDebugging ]]; then
     >&2 echo "DEBUG: '0'='${0}'"
     >&2 echo "DEBUG: 'BASH'='${BASH:-}'"
     >&2 echo "DEBUG: 'BASH_VERSION'='${BASH_VERSION:-}'"
     >&2 echo "DEBUG: 'POSIXLY_CORRECT'='${POSIXLY_CORRECT:-}'"
-}
+fi
 if (("${BASH_VERSINFO[0]:-}" < 5)); then
     >&2 echo "ERROR: Aborting, written for Bash version 5.3.20, NOT '${BASH_VERSION}'"
     exit 1
@@ -74,7 +74,8 @@ _requireToBeSourced() {
     local -r _Script=$2
 
     if [[ "${_Executable}" != bash ]]; then
-        logDebug "Executable '$0' is NOT 'bash' in '${_Script}'"
+        [[ -v boIsDebugging ]] &&
+            logDebug "Executable '$0' is NOT 'bash' in '${_Script}'"
     fi
     if [[ -z "${_Script}" ]]; then
         fail 1 "Aborting, 'BASH_SOURCE' is empty in script '${_Executable}'"
@@ -550,7 +551,8 @@ defined() {
 
     # shellcheck disable=SC2086
     >/dev/null declare -${_Flags} ${_Function}
-    logDebug "Defined ('${_Flags}') '${_Function}' in '${_Script}'"
+    [[ -v boIsDebugging ]] &&
+        logDebug "Defined ('${_Flags}') '${_Function}' in '${_Script}'"
     return 0
 }
 
@@ -572,7 +574,7 @@ execute() {
     # Execute command-with-arguments $@, wrapping it for error handling
     requireArguments "${FUNCNAME[0]}" $# 1 -1
 
-    logDebug "Executing: $*"
+    logTrace "Executing: $*"
     # shellcheck disable=SC2068
     if $@; then
         true
@@ -678,9 +680,9 @@ parentOf() {
 }
 
 reportCurrentShellOptions() {
-    if [[ -v boIsDebugging ]]; then
+    [[ -v boIsDebugging ]] &&
         logDebug "Current \$-='$-' and SHELLOPTS='${SHELLOPTS}'"
-    fi
+    return 0
 }
 
 reportSetLongOption() {
@@ -720,9 +722,8 @@ requireArguments() {
         local -ir _Maximum=$3
     fi
 
-    [[ -v boIsDebugging ]] && {
+    [[ -v boIsDebugging ]] &&
         >&2 echo "TRACE: '${_Function}' received ${_Actual} of ${_Minimum} to ${_Maximum} argument(s)"
-    }
     if ((${_Maximum} < 0)); then
         # A maximum of less than 0 arguments means unlimited
         if ((${_Actual} < ${_Minimum})); then
@@ -885,5 +886,4 @@ defined "${BASH_SOURCE[0]}" sourceRequiredScript r
 
 ###################################################################################################
 # Invoke some essential functions, before returning to caller, so they do not have to do so
-sourced "$0" "${BASH_SOURCE[0]}"
 assembleAll

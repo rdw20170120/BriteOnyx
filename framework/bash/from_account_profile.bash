@@ -11,7 +11,7 @@ logActivity 'Activating BriteOnyx for this account in this Bash session'
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash
 
 # Customize for account
-sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/bash/customize.bash
+sourceRequiredScript "${HOME}"/.config/briteonyx/bash/customize.bash
 
 import filesystem/changeDirectory
 changeDirectory "${HOME}"

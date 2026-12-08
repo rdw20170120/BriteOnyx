@@ -1,30 +1,14 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC1091
 # vim: set ft=bash:
+set -euo pipefail
 
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
-
-###################################################################################################
-# Kickstart Bash
-_Script="${HOME}"/.config/briteonyx/bash/kickstart.bash
-if [[ -f "${_Script}" ]]; then
-    >&2 echo "TRACE: Sourcing script '${_Script}'"
-    # shellcheck disable=SC1090
-    source "${_Script}"
-else
-    >&2 echo "ERROR: Missing script '${_Script}'"
-    exit 1
-fi
+source "${HOME}"/.config/briteonyx/bash/from_executable_script.bash
 executed "$0" "${BASH_SOURCE[0]}"
 
 ###################################################################################################
-# Activate BriteOnyx framework
-[[ -v boVersion ]] || boVersion=0.12.1
-installBriteOnyx "${boVersion}"
-# shellcheck disable=SC2154
-sourceRequiredScript "${boFramework}"/bash/from_executable_script.bash
-import filesystem/requireCommand
 
-###################################################################################################
 _describeColor() {
     # Write a line describing a terminal color
     # using `tput`
@@ -32,6 +16,7 @@ _describeColor() {
     # $1 = foreground color index
     # $2 = foreground color ANSI code
     # $3 = name for typical ANSI color at this index
+    called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 3
     # TODO: logArgument "$1" 1 'DESCRIPTION'
     # TODO: logArgument "$1" 1 'DESCRIPTION'
@@ -49,7 +34,8 @@ _describeColor() {
 }
 
 _main() {
-    # Describe current terminal
+    # Show current terminal characteristics
+    called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
     requireCommand ghostty

@@ -11,7 +11,7 @@ logActivity 'Activating BriteOnyx for this executable script in this Bash sessio
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash
 
 # Customize for account
-sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/bash/customize.bash
+sourceRequiredScript "${HOME}"/.config/briteonyx/bash/customize.bash
 
 if [[ -v boProjectHome ]]; then
     # Customize for project

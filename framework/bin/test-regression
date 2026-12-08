@@ -1,26 +1,17 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1090
+# shellcheck disable=SC1091,SC2034,SC2154
 # vim: set ft=bash:
+set -euo pipefail
 
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
 
 ###################################################################################################
-# Kickstart Bash
-_Script="${HOME}"/.config/briteonyx/bash/kickstart.bash
-if [[ -f "${_Script}" ]]; then
-    >&2 echo "TRACE: Sourcing script '${_Script}'"
-    source "${_Script}"
-else
-    >&2 echo "ERROR: Missing script '${_Script}'"
-    exit 1
-fi
+# Use this project's framework
+# FIX: Provide a better means than hard-coding the framework directory
+boFramework=${HOME}/repo/wip/GitHub/BriteOnyx/framework
+declare -g boFramework
+source "${HOME}"/.config/briteonyx/bash/from_executable_script.bash
 executed "$0" "${BASH_SOURCE[0]}"
-
-###################################################################################################
-# Use active BriteOnyx framework
-requireBriteOnyx
-# shellcheck disable=SC2154
-sourceRequiredScript "${boFramework}"/bash/from_executable_script.bash
 
 ###################################################################################################
 # FIX: Must rewrite to fully implement this
@@ -42,6 +33,8 @@ sourceRequiredScript "${boFramework}"/bash/from_executable_script.bash
 # Zsh version = ZSH_VERSION
 # INTERACTIVE = 'int' for interactive shells, 'non' for noninteractive shells
 # LOGIN = 'log' for login shells, 'non' for nonlogin shells
+
+###################################################################################################
 
 _checkKeyword() {
     # Check keyword $6
@@ -95,7 +88,7 @@ _checkKeywords() {
     requireArguments "${FUNCNAME[0]}" $# 1
     local -r _Parent=$1
 
-    logInfo "Assembling keywords in '${_Parent}'"
+    logInfo "Checking keywords in '${_Parent}'"
 
     # _shells _modes _checkKeyword "${_Parent}" Bash-BoL '^bash: '
     # _shells _modes _checkKeyword "${_Parent}" Bash-lower '\<bash\>'
@@ -303,11 +296,11 @@ _recordHostCharacteristics() {
     requireArguments "${FUNCNAME[0]}" $# 1
     local -r _Parent=$1
 
-    local -rx NO_COLOR=defined
-    local -rx NO_TIME=defined
-
     logInfo "Recording host characteristics"
     {
+        local -rx NO_COLOR=defined
+        local -rx NO_TIME=defined
+
         logInfo "Recording host characteristics"
 
         # Try these:
@@ -339,11 +332,11 @@ _recordTerminalCharacteristics() {
     requireArguments "${FUNCNAME[0]}" $# 1
     local -r _Parent=$1
 
-    local -rx NO_COLOR=defined
-    local -rx NO_TIME=defined
-
     logInfo "Recording terminal characteristics"
     {
+        local -rx NO_COLOR=defined
+        local -rx NO_TIME=defined
+
         logInfo "Recording: declare -p | grep TERM ..."
         declare -p | grep 'TERM'
     } 2>&1 | _elide | _sanitize >"${_Parent}"/terminal.out
@@ -409,13 +402,12 @@ _testCommand() {
     [[ -e "${_Dir}" ]] || mkdir -p "${_Dir}"
     local -r _File=${_Name}.out
 
-    local -rx NO_COLOR=defined
-    local -rx NO_TIME=defined
-
     local _Environment="HOME=${HOME}"
     _Environment+=" COLORTERM=${COLORTERM}"
     _Environment+=" LANG=${LANG}"
     _Environment+=" MANPATH=${MANPATH}"
+    _Environment+=" NO_COLOR=defined"
+    _Environment+=" NO_TIME=defined"
     _Environment+=" PATH=${PATH}"
     _Environment+=" TERM=${TERM}"
     _Environment+=" TERMINFO=${TERMINFO}"
@@ -426,14 +418,17 @@ _testCommand() {
     [[ -v boIsTesting ]] && _Environment+=" boIsTesting=${boIsTesting}"
     [[ -v boIsTracing ]] && _Environment+=" boIsTracing=${boIsTracing}"
     [[ -v boNO ]] && _Environment+=" boNO=${boNO}"
-    [[ -v NO_COLOR ]] && _Environment+=" NO_COLOR=${NO_COLOR}"
-    [[ -v NO_TIME ]] && _Environment+=" NO_TIME=${NO_TIME}"
 
     local _Options
     _Options=$(_translateOptions "${_Interactive}" "${_Login}" "${_Tracing}")
 
     logInfo "Testing command: env -i ... ${_Shell} ${_Options} '${_Command}'"
     {
+        # shellcheck disable=SC2030,SC2031
+        local -rx NO_COLOR=defined
+        # shellcheck disable=SC2030,SC2031
+        local -rx NO_TIME=defined
+
         logInfo "Testing command: env -i ... ${_Shell} ${_Options} '${_Command}'"
         # TODO: Spread out environment over multiple lines
         >&2 echo "Environment: ${_Environment}"
@@ -463,6 +458,7 @@ _testCommands() {
     _shells _withoutTracing _testCommand "${_Parent}" 'declare-F' 'declare -F'
     _shells _withoutTracing _testCommand "${_Parent}" 'declare-gx' 'declare -gx'
     _shells _withoutTracing _testCommand "${_Parent}" 'declare-p' 'declare -p'
+    _shells _withoutTracing _testCommand "${_Parent}" 'do_nothing' 'echo nothing'
     _shells _withoutTracing _testCommand "${_Parent}" 'export' 'export'
     _shells _withoutTracing _testCommand "${_Parent}" 'readonly' 'readonly'
     _shells _withoutTracing _testCommand "${_Parent}" 'set-o' 'set -o'
@@ -501,11 +497,13 @@ _testDirect() {
     [[ -e "${_Dir}" ]] || mkdir -p "${_Dir}"
     local -r _File=${_Name}.out
 
-    local -rx NO_COLOR=defined
-    local -rx NO_TIME=defined
-
     logInfo "Testing direct: '${_Command}'"
     {
+        local -rx NO_COLOR=defined
+        local -rx NO_TIME=defined
+        # set -o verbose
+        # set -o functrace
+        # set -o xtrace
         logInfo "Testing direct: '${_Command}'"
         # logDebug "PATH='${PATH}'"
         ${_Command}
@@ -526,33 +524,33 @@ _testSuite() {
     _recordHostCharacteristics "${_Parent}"
     _recordTerminalCharacteristics "${_Parent}"
 
-    # _testCommands "${_Parent}"
-    # _checkKeywords "${_Parent}"
+    _testCommands "${_Parent}"
+    _checkKeywords "${_Parent}"
 
     # Lighter stuff
-    # _testDirect "${_Parent}" 'alias' 'alias'
-    # _testDirect "${_Parent}" 'declare-F' 'declare -F'
-    # _testDirect "${_Parent}" 'declare-gx' 'declare -gx'
-    # _testDirect "${_Parent}" 'declare-p' 'declare -p'
-    # _testDirect "${_Parent}" 'do_nothing' 'echo nothing'
-    # _testDirect "${_Parent}" 'export' 'export'
-    # _testDirect "${_Parent}" 'test_sh_import' 'man -h'
-    # _testDirect "${_Parent}" 'readonly' 'readonly'
-    # _testDirect "${_Parent}" 'set-o' 'set -o'
-    # _testDirect "${_Parent}" 'shopt' 'shopt'
+    _testDirect "${_Parent}" 'alias' 'alias'
+    _testDirect "${_Parent}" 'declare-F' 'declare -F'
+    _testDirect "${_Parent}" 'declare-gx' 'declare -gx'
+    _testDirect "${_Parent}" 'declare-p' 'declare -p'
+    _testDirect "${_Parent}" 'do_nothing' 'echo nothing'
+    _testDirect "${_Parent}" 'export' 'export'
+    _testDirect "${_Parent}" 'test_sh_import' 'man -h'
+    _testDirect "${_Parent}" 'readonly' 'readonly'
+    _testDirect "${_Parent}" 'set-o' 'set -o'
+    _testDirect "${_Parent}" 'shopt' 'shopt'
 
     # Heavier stuff
     # NO: _testDirect "${_Parent}" 'build-wisp' 'build-wisp'
-    # _testDirect "${_Parent}" 'doctor' 'doctor'
-    # _testDirect "${_Parent}" 'show-startup' 'show-startup'
-    # _testDirect "${_Parent}" 'standalone' 'standalone'
+    _testDirect "${_Parent}" 'doctor' 'doctor'
+    _testDirect "${_Parent}" 'show-startup' 'show-startup'
+    _testDirect "${_Parent}" 'standalone' 'standalone'
 
     # Heaviest stuff
-    # _testDirect "${_Parent}" 'import_ALL' 'import ALL'
-    # _testDirect "${_Parent}" 'import_logging' 'import logging'
+    _testDirect "${_Parent}" 'import_ALL' 'import ALL'
+    _testDirect "${_Parent}" 'import_logging' 'import logging'
     [[ -n "${_ScriptProject}" ]] && {
-        # _testDirect "${_Parent}" 'project_as_executable' "${_ScriptProject}"
-        # _testDirect "${_Parent}" 'project_via_bash' "bash ${_ScriptProject}"
+        _testDirect "${_Parent}" 'project_as_executable' "${_ScriptProject}"
+        _testDirect "${_Parent}" 'project_via_bash' "bash ${_ScriptProject}"
         _testDirect "${_Parent}" 'project_via_source' "source ${_ScriptProject}"
     }
 
@@ -644,11 +642,11 @@ _main() {
     local -r _Sub=${_Sub}
     local -r _DirOut=${HOME}/out/actual/${_Sub}
 
-    # Reconfigure shell to avoid failure aborts
+    # Reconfigure shell for testing
     configureShellForInteracting
+    local -rx boIsTesting=defined
 
     # local -rx boIsDebugging=defined
-    local -rx boIsTesting=defined
     # local -rx boIsTracing=defined
 
     local _ScriptProject=${HOME}/repo/wip/GitHub/BriteOnyx/source_me.bash

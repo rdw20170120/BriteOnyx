@@ -1,27 +1,10 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC1091
 # vim: set ft=bash:
+set -euo pipefail
 
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
-
-###################################################################################################
-# Kickstart Bash
-_Script="${HOME}"/.config/briteonyx/bash/kickstart.bash
-if [[ -f "${_Script}" ]]; then
-    >&2 echo "TRACE: Sourcing script '${_Script}'"
-    # shellcheck disable=SC1090
-    source "${_Script}"
-else
-    >&2 echo "ERROR: Missing script '${_Script}'"
-    exit 1
-fi
-executed "$0" "${BASH_SOURCE[0]}"
-
-###################################################################################################
-# Activate BriteOnyx framework
-[[ -v boVersion ]] || boVersion=0.12.1
-installBriteOnyx "${boVersion}"
-# shellcheck disable=SC2154
-sourceRequiredScript "${boFramework}"/bash/from_executable_script.bash
+source "${HOME}"/.config/briteonyx/bash/from_executable_script.bash
 
 ###################################################################################################
 # Note that I do NOT have a .bash_profile script
@@ -62,6 +45,7 @@ sourceRequiredScript "${boFramework}"/bash/from_executable_script.bash
 _main() {
     # Show information captured during shell startup
     # from execution of script ~/.config/bash/bin/retest
+    called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
     command rg \

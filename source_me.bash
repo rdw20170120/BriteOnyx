@@ -24,7 +24,7 @@ fi
 
 ###################################################################################################
 # Launch a new interactive Bash shell, configured by the project's profile script
-_Script=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/briteonyx/.bashrc
+_Script=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/briteonyx/bash/from_project_profile.bash
 if [[ -f "${_Script}" ]]; then
     # Order of Bash options matters (long first, short last)
     # shellcheck disable=SC2037

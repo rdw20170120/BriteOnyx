@@ -1,33 +1,15 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC1091
 # vim: set ft=bash:
-
->&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
+set -euo pipefail
 
 ###################################################################################################
+>&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
 [[ -v boProjectHome ]] || {
     >&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
     exit 1
 }
-
-###################################################################################################
-# Kickstart Bash
-_Script="${HOME}"/.config/briteonyx/bash/kickstart.bash
-if [[ -f "${_Script}" ]]; then
-    >&2 echo "TRACE: Sourcing script '${_Script}'"
-    # shellcheck disable=SC1090
-    source "${_Script}"
-else
-    >&2 echo "ERROR: Missing script '${_Script}'"
-    exit 1
-fi
-executed "$0" "${BASH_SOURCE[0]}"
-
-###################################################################################################
-# Activate BriteOnyx framework
-[[ -v boVersion ]] || boVersion=0.12.1
-installBriteOnyx "${boVersion}"
-# shellcheck disable=SC2154
-sourceRequiredScript "${boFramework}"/bash/from_executable_script.bash
+source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
 
 ###################################################################################################
 # Uncomment for debugging/development
