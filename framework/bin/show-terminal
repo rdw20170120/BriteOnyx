@@ -46,7 +46,7 @@ _main() {
     # shellcheck disable=SC2034
     local -r boLogLevel=7
 
-    logActivity 'Describing current terminal'
+    logActivity 'Showing terminal'
 
     logInfo 'Terminal identification:'
     logVariable COLORTERM

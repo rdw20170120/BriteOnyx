@@ -15,7 +15,10 @@ _main() {
     # $2 = optional minimum background color index (at least 0)
     # $3 = optional maximum background color index (at most 255)
     called "${FUNCNAME[0]}" "$@"
-    # TODO: requireArguments...
+    requireArguments "${FUNCNAME[0]}" $# 0 3
+    local -r text=${1:-Hello world!}
+    local -r min=${2:-0}
+    local -r max=${3:-255}
 
     logActivity "Showing 256-color palette for current theme, foreground/background"
     logWarn "Note that some color combinations are not honored--and are altered--by the terminal"
@@ -23,9 +26,6 @@ _main() {
     requireCommand seq
     requireCommand tput
 
-    local -r text=${1:-Hello world!}
-    local -r min=${2:-0}
-    local -r max=${3:-255}
     local -r n=$(tput sgr0) # Reset to normal colors
     # shellcheck disable=SC2086
     for i in $(seq --separator ' ' $min $max); do
