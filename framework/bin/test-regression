@@ -334,7 +334,9 @@ _recordTerminalCharacteristics() {
 
     logInfo "Recording terminal characteristics"
     {
+        # shellcheck disable=SC2030
         local -rx NO_COLOR=defined
+        # shellcheck disable=SC2030
         local -rx NO_TIME=defined
 
         logInfo "Recording: declare -p | grep TERM ..."
@@ -499,7 +501,9 @@ _testDirect() {
 
     logInfo "Testing direct: '${_Command}'"
     {
+        # shellcheck disable=SC2031
         local -rx NO_COLOR=defined
+        # shellcheck disable=SC2031
         local -rx NO_TIME=defined
         # set -o verbose
         # set -o functrace
@@ -540,12 +544,12 @@ _testSuite() {
     _testDirect "${_Parent}" 'shopt' 'shopt'
 
     # Heavier stuff
-    # NO: _testDirect "${_Parent}" 'build-wisp' 'build-wisp'
     _testDirect "${_Parent}" 'doctor' 'doctor'
     _testDirect "${_Parent}" 'show-startup' 'show-startup'
     _testDirect "${_Parent}" 'standalone' 'standalone'
 
     # Heaviest stuff
+    # NO: _testDirect "${_Parent}" 'build-wisp' 'build-wisp'
     _testDirect "${_Parent}" 'import_ALL' 'import ALL'
     _testDirect "${_Parent}" 'import_logging' 'import logging'
     [[ -n "${_ScriptProject}" ]] && {
