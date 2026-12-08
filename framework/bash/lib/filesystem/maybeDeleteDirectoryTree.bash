@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # vim: set ft=bash:
 
-sourced "$0" "${BASH_SOURCE[0]}"
+sourced "$0" "${BASH_SOURCE[0]-}"
 requireBriteOnyx
 
 functionIsStable maybeDeleteDirectoryTree && return 0
@@ -27,7 +27,7 @@ maybeDeleteDirectoryTree() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" maybeDeleteDirectoryTree r
+definedStable "${BASH_SOURCE[0]-}" maybeDeleteDirectoryTree
 
 # Dependencies:
 import filesystem/forbidPathname

@@ -3,9 +3,9 @@
 # vim: set ft=bash:
 set -euo pipefail
 
->&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
+>&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 source "${HOME}"/.config/briteonyx/bash/from_executable_script.bash
-executed "$0" "${BASH_SOURCE[0]}"
+executed "$0" "${BASH_SOURCE[0]-}"
 
 ###################################################################################################
 
@@ -102,20 +102,20 @@ _showUsage() {
     cat <<'USAGE'
   Compare file contents in DIRECTORY1 & DIRECTORY2 trees, recursively
 
-  NOTE:
-      Fails fast -> Stops on first difference or error.
-      Does NOT allow extra files/directories under DIRECTORY1!
-      Allows extra files/directories under DIRECTORY2.
-      ONLY subdirectories and regular files are allowed!
-      Metadata (ownership, permissions, times, etc.) are ignored.
+  Note:
+      Fails fast -> Stops on first difference or error
+      Does NOT allow extra files/directories under DIRECTORY1
+      Allows extra files/directories under DIRECTORY2
+      ONLY subdirectories and regular files are allowed
+      Metadata (ownership, permissions, times, etc.) are ignored
 
   OPTION:
     --help -> Help the user by showing this usage.
 
   EXIT STATUS:
-     0 -> No differences were found.
-     1 -> Differences were found.
-    >1 -> An error occurred.
+     0 -> No differences were found
+     1 -> Differences were found
+    >1 -> An error occurred
 USAGE
 
     return 0

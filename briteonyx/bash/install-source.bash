@@ -2,7 +2,7 @@
 # vim: set ft=bash:
 set -euo pipefail
 
->&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
+>&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 
 # TODO: consider whether this script could be executed instead
 
@@ -22,11 +22,11 @@ set -euo pipefail
 
 ###################################################################################################
 # MUST be properly 'source'd, NOT executed
-if [[ -z "${BASH_SOURCE[0]}" ]]; then
+if [[ -z "${BASH_SOURCE[0]-}" ]]; then
     >&2 echo "ERROR: Aborting, 'BASH_SOURCE' is empty in script '$0'"
     return 1
 fi
-if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+if [[ "${BASH_SOURCE[0]-}" == "$0" ]]; then
     >&2 echo "ERROR: Aborting, script '$0' MUST be sourced instead of executed"
     return 1
 fi

@@ -3,7 +3,7 @@
 # vim: set ft=bash:
 set -euo pipefail
 
->&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
+>&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 
 # For now, hard-code shell option assignments
 # TODO: consider how to uniquely assign each shell option
@@ -17,11 +17,11 @@ set -euo pipefail
 
 ###################################################################################################
 # MUST be properly 'source'd, NOT executed
-if [[ -z "${BASH_SOURCE[0]}" ]]; then
+if [[ -z "${BASH_SOURCE[0]-}" ]]; then
     >&2 echo "ERROR: BASH_SOURCE[0] is empty in script '$0'"
     exit 1
 fi
-if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+if [[ "${BASH_SOURCE[0]-}" == "$0" ]]; then
     >&2 echo "ERROR: Aborting, script '$0' MUST be sourced instead of executed"
     exit 1
 fi
@@ -50,7 +50,7 @@ _log() { >&2 printf '%s\n' "$1"; }
 _requireToBeExecuted() {
     # Require the calling script to be executed, NOT 'source'd
     # $1 = name of executable (e.g., from "$0")
-    # $2 = pathname of calling script (e.g., from "${BASH_SOURCE[0]}")
+    # $2 = pathname of calling script (e.g., from "${BASH_SOURCE[0]-}")
     requireArguments "${FUNCNAME[0]}" $# 2
     local -r _Executable=$1
     local -r _Script=$2
@@ -68,7 +68,7 @@ _requireToBeExecuted() {
 _requireToBeSourced() {
     # Require the calling script to be 'source'd, NOT executed
     # $1 = name of executable (e.g., from "$0")
-    # $2 = pathname of calling script (e.g., from "${BASH_SOURCE[0]}")
+    # $2 = pathname of calling script (e.g., from "${BASH_SOURCE[0]-}")
     requireArguments "${FUNCNAME[0]}" $# 2
     local -r _Executable=$1
     local -r _Script=$2
@@ -115,7 +115,7 @@ abortOnFail() {
 
 absolute() {
     # Return absolute pathname of file system entry $1
-    # $1 = full pathname of executing script (e.g., from "${BASH_SOURCE[0]}")
+    # $1 = full pathname of executing script (e.g., from "${BASH_SOURCE[0]-}")
     requireArguments "${FUNCNAME[0]}" $# 1
     local -r _Pathname=$1
 
@@ -533,7 +533,7 @@ configureShellForScripting() {
 
 defined() {
     # Acknowledge that function $2 was defined in script $1, applying optional flag(s) $3
-    # $1 = current script (from ${BASH_SOURCE[0]})
+    # $1 = current script (from ${BASH_SOURCE[0]-})
     # $2 = function that was just defined
     # $3 = 'declare' flag(s) to apply (optional)
     if (($# < 2)) || ((3 < $#)); then
@@ -543,6 +543,8 @@ defined() {
     local -r _Function=$2
     if (($# == 3)); then
         # Non-default flag(s) ('r' for readonly and/or 'x' for export)
+        # NOTE: Exporting functions often causes problems
+        # since they may be imported by new shells
         local -r _Flags=F$3
     else
         # Default flags
@@ -554,6 +556,10 @@ defined() {
     [[ -v boIsDebugging ]] &&
         logDebug "Defined ('${_Flags}') '${_Function}' in '${_Script}'"
     return 0
+}
+
+definedStable() {
+    defined "$1" "$2" r
 }
 
 dirOf() {
@@ -588,7 +594,7 @@ execute() {
 executed() {
     # Acknowledge that script was executed, verified from arguments
     # $1 = current executable (from $0)
-    # $2 = current script name (from ${BASH_SOURCE[0]})
+    # $2 = current script name (from ${BASH_SOURCE[0]-})
     requireArguments "${FUNCNAME[0]}" $# 2
 
     _requireToBeExecuted "$1" "$2"
@@ -802,7 +808,7 @@ requireScript() {
 sourced() {
     # Acknowledge that script was sourced, verified from arguments
     # $1 = current executable (from $0)
-    # $2 = current script name (from ${BASH_SOURCE[0]})
+    # $2 = current script name (from ${BASH_SOURCE[0]-})
     requireArguments "${FUNCNAME[0]}" $# 2
     local -r _Executable=$1
     local _Script=$2
@@ -831,58 +837,59 @@ sourceRequiredScript() {
 
 ###################################################################################################
 # 'define' all the functions at the end, so this behaves like a module (they can call each other)
-defined "${BASH_SOURCE[0]}" defined r
-defined "${BASH_SOURCE[0]}" _log
-defined "${BASH_SOURCE[0]}" _requireToBeExecuted r
-defined "${BASH_SOURCE[0]}" _requireToBeSourced r
-defined "${BASH_SOURCE[0]}" abortOnFail r
-defined "${BASH_SOURCE[0]}" absolute r
-defined "${BASH_SOURCE[0]}" applySetLongOption r
-defined "${BASH_SOURCE[0]}" applySetShortOption r
-defined "${BASH_SOURCE[0]}" applyShoptOption r
-defined "${BASH_SOURCE[0]}" assembleAll r
-defined "${BASH_SOURCE[0]}" assembleManpath r
-defined "${BASH_SOURCE[0]}" assemblePath r
-defined "${BASH_SOURCE[0]}" assembleXdg r
-defined "${BASH_SOURCE[0]}" baseOf r
-defined "${BASH_SOURCE[0]}" called r
-defined "${BASH_SOURCE[0]}" checkSetLongOption r
-defined "${BASH_SOURCE[0]}" checkSetShortOption r
-defined "${BASH_SOURCE[0]}" checkShoptOption r
-defined "${BASH_SOURCE[0]}" configureShellForInteracting r
-defined "${BASH_SOURCE[0]}" configureShellForScripting r
-defined "${BASH_SOURCE[0]}" dirOf r
-defined "${BASH_SOURCE[0]}" execute r
-defined "${BASH_SOURCE[0]}" executed r
-defined "${BASH_SOURCE[0]}" fail r
-defined "${BASH_SOURCE[0]}" installBriteOnyx r
-defined "${BASH_SOURCE[0]}" logActivity
-defined "${BASH_SOURCE[0]}" logBad
-defined "${BASH_SOURCE[0]}" logDebug
-defined "${BASH_SOURCE[0]}" logDone
-defined "${BASH_SOURCE[0]}" logError
-defined "${BASH_SOURCE[0]}" logInfo
-defined "${BASH_SOURCE[0]}" logTrace
-defined "${BASH_SOURCE[0]}" logWarn
-defined "${BASH_SOURCE[0]}" maybeDisableSetLongOption r
-defined "${BASH_SOURCE[0]}" maybeDisableSetShortOption r
-defined "${BASH_SOURCE[0]}" maybeDisableShoptOption r
-defined "${BASH_SOURCE[0]}" maybeEnableSetLongOption r
-defined "${BASH_SOURCE[0]}" maybeEnableSetShortOption r
-defined "${BASH_SOURCE[0]}" maybeEnableShoptOption r
-defined "${BASH_SOURCE[0]}" parentOf r
-defined "${BASH_SOURCE[0]}" reportCurrentShellOptions r
-defined "${BASH_SOURCE[0]}" reportSetLongOption r
-defined "${BASH_SOURCE[0]}" reportSetShortOption r
-defined "${BASH_SOURCE[0]}" reportShoptOption r
-defined "${BASH_SOURCE[0]}" requireArguments r
-defined "${BASH_SOURCE[0]}" requireBriteOnyx r
-defined "${BASH_SOURCE[0]}" requireDirectory r
-defined "${BASH_SOURCE[0]}" requireExists r
-defined "${BASH_SOURCE[0]}" requireFile r
-defined "${BASH_SOURCE[0]}" requireScript r
-defined "${BASH_SOURCE[0]}" sourced r
-defined "${BASH_SOURCE[0]}" sourceRequiredScript r
+defined "${BASH_SOURCE[0]-}" _log
+defined "${BASH_SOURCE[0]-}" logActivity
+defined "${BASH_SOURCE[0]-}" logBad
+defined "${BASH_SOURCE[0]-}" logDebug
+defined "${BASH_SOURCE[0]-}" logDone
+defined "${BASH_SOURCE[0]-}" logError
+defined "${BASH_SOURCE[0]-}" logInfo
+defined "${BASH_SOURCE[0]-}" logTrace
+defined "${BASH_SOURCE[0]-}" logWarn
+definedStable "${BASH_SOURCE[0]-}" _requireToBeExecuted
+definedStable "${BASH_SOURCE[0]-}" _requireToBeSourced
+definedStable "${BASH_SOURCE[0]-}" abortOnFail
+definedStable "${BASH_SOURCE[0]-}" absolute
+definedStable "${BASH_SOURCE[0]-}" applySetLongOption
+definedStable "${BASH_SOURCE[0]-}" applySetShortOption
+definedStable "${BASH_SOURCE[0]-}" applyShoptOption
+definedStable "${BASH_SOURCE[0]-}" assembleAll
+definedStable "${BASH_SOURCE[0]-}" assembleManpath
+definedStable "${BASH_SOURCE[0]-}" assemblePath
+definedStable "${BASH_SOURCE[0]-}" assembleXdg
+definedStable "${BASH_SOURCE[0]-}" baseOf
+definedStable "${BASH_SOURCE[0]-}" called
+definedStable "${BASH_SOURCE[0]-}" checkSetLongOption
+definedStable "${BASH_SOURCE[0]-}" checkSetShortOption
+definedStable "${BASH_SOURCE[0]-}" checkShoptOption
+definedStable "${BASH_SOURCE[0]-}" configureShellForInteracting
+definedStable "${BASH_SOURCE[0]-}" configureShellForScripting
+definedStable "${BASH_SOURCE[0]-}" defined
+definedStable "${BASH_SOURCE[0]-}" definedStable
+definedStable "${BASH_SOURCE[0]-}" dirOf
+definedStable "${BASH_SOURCE[0]-}" execute
+definedStable "${BASH_SOURCE[0]-}" executed
+definedStable "${BASH_SOURCE[0]-}" fail
+definedStable "${BASH_SOURCE[0]-}" installBriteOnyx
+definedStable "${BASH_SOURCE[0]-}" maybeDisableSetLongOption
+definedStable "${BASH_SOURCE[0]-}" maybeDisableSetShortOption
+definedStable "${BASH_SOURCE[0]-}" maybeDisableShoptOption
+definedStable "${BASH_SOURCE[0]-}" maybeEnableSetLongOption
+definedStable "${BASH_SOURCE[0]-}" maybeEnableSetShortOption
+definedStable "${BASH_SOURCE[0]-}" maybeEnableShoptOption
+definedStable "${BASH_SOURCE[0]-}" parentOf
+definedStable "${BASH_SOURCE[0]-}" reportCurrentShellOptions
+definedStable "${BASH_SOURCE[0]-}" reportSetLongOption
+definedStable "${BASH_SOURCE[0]-}" reportSetShortOption
+definedStable "${BASH_SOURCE[0]-}" reportShoptOption
+definedStable "${BASH_SOURCE[0]-}" requireArguments
+definedStable "${BASH_SOURCE[0]-}" requireBriteOnyx
+definedStable "${BASH_SOURCE[0]-}" requireDirectory
+definedStable "${BASH_SOURCE[0]-}" requireExists
+definedStable "${BASH_SOURCE[0]-}" requireFile
+definedStable "${BASH_SOURCE[0]-}" requireScript
+definedStable "${BASH_SOURCE[0]-}" sourceRequiredScript
+definedStable "${BASH_SOURCE[0]-}" sourced
 
 ###################################################################################################
 # Invoke some essential functions, before returning to caller, so they do not have to do so

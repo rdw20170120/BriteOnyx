@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # vim: set ft=bash:
 
-sourced "$0" "${BASH_SOURCE[0]}"
+sourced "$0" "${BASH_SOURCE[0]-}"
 requireBriteOnyx
 
 functionIsStable changeDirectory && return 0
@@ -21,7 +21,7 @@ changeDirectory() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" changeDirectory r
+definedStable "${BASH_SOURCE[0]-}" changeDirectory
 
 # Dependencies:
 import filesystem/requireCommand

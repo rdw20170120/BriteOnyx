@@ -3,12 +3,12 @@
 # vim: set ft=bash:
 set -euo pipefail
 
->&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
-source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"/kickstart.bash
+>&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
+source "$(cd "$(dirname "${BASH_SOURCE[0]-}")" && pwd -P)"/kickstart.bash
 
 ###################################################################################################
 # Establish project home directory
-boProjectHome="$(parentOf "$(parentOf "$(parentOf "${BASH_SOURCE[0]}")")")"
+boProjectHome="$(parentOf "$(parentOf "$(parentOf "${BASH_SOURCE[0]-}")")")"
 
 ###################################################################################################
 # Since this is BriteOnyx's project repository, use it as the framework for development & testing

@@ -2,7 +2,7 @@
 # vim: set ft=bash:
 set -euo pipefail
 
-sourced "$0" "${BASH_SOURCE[0]}"
+sourced "$0" "${BASH_SOURCE[0]-}"
 requireBriteOnyx
 
 ###################################################################################################
@@ -78,6 +78,6 @@ import() {
 
 ###################################################################################################
 # 'define' all the functions at the end, so this behaves like a module (they can call each other)
-defined "${BASH_SOURCE[0]}" _checkForLibrary
-defined "${BASH_SOURCE[0]}" functionIsStable
-defined "${BASH_SOURCE[0]}" import
+defined "${BASH_SOURCE[0]-}" _checkForLibrary
+defined "${BASH_SOURCE[0]-}" functionIsStable
+defined "${BASH_SOURCE[0]-}" import

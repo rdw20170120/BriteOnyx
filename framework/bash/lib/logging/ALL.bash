@@ -2,7 +2,7 @@
 # shellcheck disable=SC2004
 # vim: set ft=bash:
 
-sourced "$0" "${BASH_SOURCE[0]}"
+sourced "$0" "${BASH_SOURCE[0]-}"
 requireBriteOnyx
 
 functionIsStable _log && return 0
@@ -187,22 +187,22 @@ logVariable() {
 ###################################################################################################
 # Call 'defined' all together for these, so that the replacement is (almost) atomic
 
-defined "${BASH_SOURCE[0]}" _log r
-defined "${BASH_SOURCE[0]}" logAction r
-defined "${BASH_SOURCE[0]}" logActivity r
-defined "${BASH_SOURCE[0]}" logArgument r
-defined "${BASH_SOURCE[0]}" logBad r
-defined "${BASH_SOURCE[0]}" logCall r
-defined "${BASH_SOURCE[0]}" logDebug r
-defined "${BASH_SOURCE[0]}" logDone r
-defined "${BASH_SOURCE[0]}" logError r
-defined "${BASH_SOURCE[0]}" logGood r
-defined "${BASH_SOURCE[0]}" logInfo r
-defined "${BASH_SOURCE[0]}" logTrace r
-defined "${BASH_SOURCE[0]}" logUnavailable r
-defined "${BASH_SOURCE[0]}" logValue r
-defined "${BASH_SOURCE[0]}" logVariable r
-defined "${BASH_SOURCE[0]}" logWarn r
+definedStable "${BASH_SOURCE[0]-}" _log
+definedStable "${BASH_SOURCE[0]-}" logAction
+definedStable "${BASH_SOURCE[0]-}" logActivity
+definedStable "${BASH_SOURCE[0]-}" logArgument
+definedStable "${BASH_SOURCE[0]-}" logBad
+definedStable "${BASH_SOURCE[0]-}" logCall
+definedStable "${BASH_SOURCE[0]-}" logDebug
+definedStable "${BASH_SOURCE[0]-}" logDone
+definedStable "${BASH_SOURCE[0]-}" logError
+definedStable "${BASH_SOURCE[0]-}" logGood
+definedStable "${BASH_SOURCE[0]-}" logInfo
+definedStable "${BASH_SOURCE[0]-}" logTrace
+definedStable "${BASH_SOURCE[0]-}" logUnavailable
+definedStable "${BASH_SOURCE[0]-}" logValue
+definedStable "${BASH_SOURCE[0]-}" logVariable
+definedStable "${BASH_SOURCE[0]-}" logWarn
 
 # Dependencies:
 import core/requireVariable
@@ -210,5 +210,5 @@ import filesystem/requireCommand
 
 # Exceptional case:  check for command but NOT inside heavily-called function '_log'
 # where 'date' is actually used
-# NOTE: This COULD allow '_log' to break under some circumstances
+# Note that this COULD allow '_log' to break under some circumstances
 requireCommand date

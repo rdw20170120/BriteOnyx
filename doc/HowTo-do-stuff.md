@@ -23,8 +23,25 @@ since I want annotated tags to be pushed
 by default for all my project repositories,
 I have configured Git globally with
 `push.followTags=true`.
+I want to add this to each project directly, though,
+so that they stand alone.
 
-Nonetheless,
-I cannot count on that global Git configuration,
-so I will add the appropriate command
-to this project's `lib/project_override.bash` script.
+## Search & replace in files
+
+I can search & replace in files by combining several CLI tools.
+I can use `rg` to search for files containing a particular string.
+I can use `sd` to replace that particular string with another string,
+in a particular file.
+I can use `xargs` to connect the two tools.
+`rg --files-with-matches --fixed-strings 'SEARCH'` will give me a list of files,
+one per line,
+that contain the SEARCH string.
+I can pipe that output into `xargs -I % sd --fixed-strings 'SEARCH' 'REPLACE' %`
+so that `sd` will update each file,
+replacing the SEARCH string with the REPLACE string.
+So the whole command looks like:
+
+```bash
+rg --files-with-matches --fixed-strings 'SEARCH' |
+    xargs -I % sd --fixed-strings 'SEARCH' 'REPLACE' %
+```

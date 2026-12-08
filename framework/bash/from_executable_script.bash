@@ -3,7 +3,7 @@
 # vim: set ft=bash:
 set -euo pipefail
 
-sourced "$0" "${BASH_SOURCE[0]}"
+sourced "$0" "${BASH_SOURCE[0]-}"
 requireBriteOnyx
 logActivity 'Activating BriteOnyx for this executable script in this Bash session'
 

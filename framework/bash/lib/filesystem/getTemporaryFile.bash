@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # vim: set ft=bash:
 
-sourced "$0" "${BASH_SOURCE[0]}"
+sourced "$0" "${BASH_SOURCE[0]-}"
 requireBriteOnyx
 
 functionIsStable getTemporaryFile && return 0
@@ -24,7 +24,7 @@ getTemporaryFile() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" getTemporaryFile r
+definedStable "${BASH_SOURCE[0]-}" getTemporaryFile
 
 # Dependencies:
 import filesystem/requireCommand

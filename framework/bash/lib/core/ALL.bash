@@ -2,7 +2,7 @@
 # shellcheck disable=SC1090
 # vim: set ft=bash:
 
-sourced "$0" "${BASH_SOURCE[0]}"
+sourced "$0" "${BASH_SOURCE[0]-}"
 requireBriteOnyx
 
 # NO: _requireToBeExecuted
@@ -10,9 +10,6 @@ requireBriteOnyx
 # NO: abortOnFail
 # NO: absolute
 # NO: assembleAll
-# NO: assembleManpath
-# NO: assemblePath
-# NO: assembleXdg
 # NO: baseOf
 # NO: called
 # NO: defined
@@ -46,6 +43,11 @@ requireBriteOnyx
 # TODO: reportSetShortOption
 # TODO: reportShoptOption
 
+# TODO: import core/arrayFromString
+# TODO: import core/arrayIntoString
+# TODO: import core/assembleManpath
+# TODO: import core/assemblePath
+# TODO: import core/assembleXdg
 import core/forbidVariable
 import core/functionIsDefined
 import core/requireValue

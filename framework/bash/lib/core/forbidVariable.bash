@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # vim: set ft=bash:
 
-sourced "$0" "${BASH_SOURCE[0]}"
+sourced "$0" "${BASH_SOURCE[0]-}"
 requireBriteOnyx
 
 functionIsStable forbidVariable && return 0
@@ -19,7 +19,7 @@ forbidVariable() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" forbidVariable r
+definedStable "${BASH_SOURCE[0]-}" forbidVariable
 
 # Dependencies:
 # NONE

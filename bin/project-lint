@@ -4,7 +4,7 @@
 set -euo pipefail
 
 ###################################################################################################
->&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
+>&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 [[ -v boProjectHome ]] || {
     >&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
     exit 1
@@ -21,7 +21,7 @@ source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
 ###################################################################################################
 
 _checkBash() {
-    executing "${BASH_SOURCE[0]}" "${FUNCNAME[0]}"
+    executing "${BASH_SOURCE[0]-}" "${FUNCNAME[0]}"
     # Check Bash source file(s) $1 using ShellCheck
     # $1=path or glob pattern of source file(s) to check
     requireArguments $# 1

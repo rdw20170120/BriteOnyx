@@ -4,7 +4,7 @@
 set -euo pipefail
 
 ###################################################################################################
->&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
+>&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 [[ -v boProjectHome ]] || {
     >&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
     exit 1

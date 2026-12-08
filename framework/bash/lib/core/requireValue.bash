@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # vim: set ft=bash:
 
-sourced "$0" "${BASH_SOURCE[0]}"
+sourced "$0" "${BASH_SOURCE[0]-}"
 requireBriteOnyx
 
 functionIsStable requireValue && return 0
@@ -15,7 +15,7 @@ requireValue() {
 
     return 0
 }
-defined "${BASH_SOURCE[0]}" requireValue r
+definedStable "${BASH_SOURCE[0]-}" requireValue
 
 # Dependencies:
 # NONE

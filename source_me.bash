@@ -3,15 +3,15 @@
 set -euo pipefail
 set -vx
 
->&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
+>&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 
 ###################################################################################################
 # MUST be properly 'source'd, NOT executed
-if [[ -z "${BASH_SOURCE[0]}" ]]; then
+if [[ -z "${BASH_SOURCE[0]-}" ]]; then
     >&2 echo "ERROR: BASH_SOURCE[0] is empty in script '$0'"
     return 1
 fi
-if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+if [[ "${BASH_SOURCE[0]-}" == "$0" ]]; then
     >&2 echo "ERROR: Aborting, cannot execute, MUST source script '$0'"
     exit 1
 fi
@@ -24,7 +24,7 @@ fi
 
 ###################################################################################################
 # Launch a new interactive Bash shell, configured by the project's profile script
-_Script=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)/briteonyx/bash/from_project_profile.bash
+_Script=$(cd "$(dirname "${BASH_SOURCE[0]-}")" && pwd -P)/briteonyx/bash/from_project_profile.bash
 if [[ -f "${_Script}" ]]; then
     # Order of Bash options matters (long first, short last)
     # shellcheck disable=SC2037

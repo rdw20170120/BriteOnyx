@@ -2,7 +2,7 @@
 # shellcheck disable=SC1090,SC2034,SC2154
 # vim: set ft=bash:
 
-sourced "$0" "${BASH_SOURCE[0]}"
+sourced "$0" "${BASH_SOURCE[0]-}"
 requireBriteOnyx
 
 # Project path consists

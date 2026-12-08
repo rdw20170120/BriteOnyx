@@ -3,7 +3,7 @@
 # vim: set ft=bash:
 set -euo pipefail
 
->&2 echo "TRACE: Running ${BASH_SOURCE[0]}"
+>&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 
 ###################################################################################################
 # Use this project's framework
@@ -11,7 +11,7 @@ set -euo pipefail
 boFramework=${HOME}/repo/wip/GitHub/BriteOnyx/framework
 declare -g boFramework
 source "${HOME}"/.config/briteonyx/bash/from_executable_script.bash
-executed "$0" "${BASH_SOURCE[0]}"
+executed "$0" "${BASH_SOURCE[0]-}"
 
 ###################################################################################################
 # FIX: Must rewrite to fully implement this

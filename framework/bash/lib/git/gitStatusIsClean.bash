@@ -2,7 +2,7 @@
 # shellcheck disable=SC2004
 # vim: set ft=bash:
 
-sourced "$0" "${BASH_SOURCE[0]}"
+sourced "$0" "${BASH_SOURCE[0]-}"
 requireBriteOnyx
 
 functionIsStable gitStatusIsClean && return 0
@@ -25,7 +25,7 @@ gitStatusIsClean() {
 
     ((${_Count} == 0))
 }
-defined "${BASH_SOURCE[0]}" gitStatusIsClean r
+definedStable "${BASH_SOURCE[0]-}" gitStatusIsClean
 
 # Dependencies:
 import filesystem/changeDirectory
