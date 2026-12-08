@@ -24,17 +24,24 @@ under those efforts.
 On macOS,
 I intentionally leave ZSH as my default shell.
 I only stay in ZSH long enough to invoke Bash.
-Having ZSH as `SHLVL`=1
+Having ZSH as `SHLVL=1`
 means that my terminal (usually) does not close
 when I inevitably encounter a Bash error exit.
 When BriteOnyx is robust enough,
 I intend to change my default shell to Bash.
 
+I am researching other Bash scripting frameworks/libraries, hoping
+to deepen my knowledge,
+to broaden my framework's coverage,
+and to avoid pitfalls
+by learning lessons
+from those who have gone before me.
+
 On the other hand,
 I have been watching the
 [Oils for Unix](https://github.com/oils-for-unix/oils)
-project,
-and I am very hopeful about
+project.
+I am very hopeful about
 replacing Bash
 with OSH
 and eventually YSH.
@@ -51,8 +58,28 @@ who resist moving past Bash
 and for
 the situations where constraints may force Bash.
 
-I am researching other Bash scripting frameworks/libraries.
+On the gripping hand,
+I have encountered the
+[Wisp](https://github.com/Hinikaa/wisp)
+project
+that provides a replacement shell
+in which one scripts in Lua!
+Wisp itself
+is written in C++17
+with Lua 5.4 embedded.
 
+I have worked in numerous programming languages over the decades.
+I have spent much of the last couple of years
+researching my best desired language(s)
+for my future projects,
+several of which are rather big.
+I have recently settled on Lua
+as the focus of all my future efforts.
+I could see myself also using Rust,
+but not likely soon
+and possibly not ever.
+
+Meanwhile,
 I want to build
 even-more-robust
 and easy-to-use
@@ -66,6 +93,18 @@ I intend to shamelessly
 borrow and build upon
 their work,
 all with proper attribution.
+
+BriteOnyx will likely eventually include
+both a Bash
+and a Wisp
+implementation,
+with lots of integration between them.
+I anticipate using Bash
+as my login shell
+to bootstrap my sessions,
+though I hope to find
+that Wisp is (eventually) stable and complete enough
+to substitute it as my login shell.
 
 I have realized that I overuse environment exporting.
 I am pulling back from this,
@@ -119,12 +158,12 @@ I do not anticipate a need
 to explicitly support other possibilities
 such as restricted shell sessions.
 
-BriteOnyx will honor the
+BriteOnyx honors the
 [`NO_COLOR`](https://no-color.org)
-conventions.
+convention.
 Color is one of its design features,
 so BriteOnyx will use color by default though.
-Similarly, BriteOnyx will honor a similar
+Similarly, BriteOnyx honors a similar
 `NO_TIME` convention.
 I could find nothing established yet,
 but it has become obvious to me
@@ -137,6 +176,6 @@ I find that
 both color and timestamps
 tend to really complicate
 testing as they clutter (and vary) execution output.
-BriteOnyx will also honor a `boNO` convention
+BriteOnyx honors a `boNO` convention
 to disable itself completely,
 for similar reasons.
