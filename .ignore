@@ -1,7 +1,31 @@
-# ignore patterns for this project directory, and below
-# `fd` and `rg` respect `.ignore` files like this one
-# but `git` does not...as desired
+# Ignore patterns
+# For 'fd' and 'rg' but NOT 'git'
+# In this project Git repository
 
-/.git/
-/.waiting/
+# Most use of ignore files can be altered via configuration and/or command-line arguments
+# The global 'fd' ignore file is respected by ONLY 'fd', NOT 'git' or 'rg'
+# The global 'git' ignore file is respected by 'fd', 'git', and 'rg'
+# The global 'rg' ignore file does not exist
+# '.fdignore' files are respected by ONLY 'fd', NOT 'git' or 'rg'
+# '.gitignore' files are respected by 'fd', 'git', and 'rg'
+# '.ignore' files are respected by 'fd' and 'rg', NOT 'git'
+# '.rgignore' files are respected by ONLY 'rg', NOT 'fd' or 'git'
+# Ignore files are NOT relevant to 'sd' since it must be explicitly told about files to process
+
+# Ignore these:
+
+# Common everywhere
+# *.log
+.git/
+
+# Specific to Apple macOS
+.DS_Store
+
+# Specific to me, across hosts
+# *.out
+/out/
 /tags
+/tmp/
+
+# But don't ignore these
+!.waiting/

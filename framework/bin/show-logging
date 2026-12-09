@@ -16,6 +16,7 @@ _main() {
 
 	# shellcheck disable=SC2034
 	local -r boLogLevel=7
+
 	logActivity "Showing logging"
 
 	logDebug "Temporarily overrode boLogLevel to show all message kinds"
