@@ -17,7 +17,7 @@ requireDirectoryIn HOME
 requireDirectoryIn XDG_CONFIG_HOME
 
 getFilesBashConfig() {
-    echo "\
+	echo "\
 ${HOME}/.bash_login \
 ${HOME}/.bash_logout \
 ${HOME}/.bash_profile_NO \
@@ -28,19 +28,19 @@ ${HOME}/.profile \
 declare -frx getFilesBashConfig
 
 getFilesBashExecutable() {
-    execute fd -atf "${XDG_CONFIG_HOME}"/bash/bin
+	execute fd -atf "${XDG_CONFIG_HOME}"/bash/bin
 }
 declare -frx getFilesBashExecutable
 
 getFilesOtherConfig() {
-    echo "\
+	echo "\
 ${HOME}/.ssh/config \
 "
 }
 declare -frx getFilesOtherConfig
 
 getFilesZshConfig() {
-    echo "\
+	echo "\
 ${HOME}/.zshenv \
 ${XDG_CONFIG_HOME}/zsh/.zlogin \
 ${XDG_CONFIG_HOME}/zsh/.zlogout \
@@ -51,7 +51,7 @@ ${XDG_CONFIG_HOME}/zsh/.zshrc \
 declare -frx getFilesZshConfig
 
 ###################################################################################################
-: <<'DisabledContent'
+: << 'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

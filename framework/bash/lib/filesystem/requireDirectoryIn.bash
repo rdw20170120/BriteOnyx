@@ -7,15 +7,15 @@ requireBriteOnyx
 functionIsStable requireDirectoryIn && return 0
 
 requireDirectoryIn() {
-    # Require directory referenced in variable $1
-    # $1 = variable holding reference to directory that is required
-    requireArguments "${FUNCNAME[0]}" $# 1
-    local -r _Variable=$1
+	# Require directory referenced in variable $1
+	# $1 = variable holding reference to directory that is required
+	requireArguments "${FUNCNAME[0]}" $# 1
+	local -r _Variable=$1
 
-    requireValueIn "${_Variable}"
-    requireDirectory "${!_Variable}"
+	requireValueIn "${_Variable}"
+	requireDirectory "${!_Variable}"
 
-    return 0
+	return 0
 }
 definedStable "${BASH_SOURCE[0]-}" requireDirectoryIn
 

@@ -6,8 +6,8 @@ set -euo pipefail
 ###################################################################################################
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 [[ -v boProjectHome ]] || {
-    >&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
-    exit 1
+	>&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
+	exit 1
 }
 source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
 
@@ -17,19 +17,42 @@ source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
 # export boLogLevel
 
 # Dependencies:
+import filesystem/requireDirectoryIn
 
 ###################################################################################################
 
+_formatBash() {
+	# Format Bash source files in directory $1
+	called "${FUNCNAME[0]}" "$@"
+	requireArguments "${FUNCNAME[0]}" $# 1
+	local -r Directory=$1
+
+	requireCommand shfmt
+	requireDirectoryIn Directory
+	# TODO: consider configuring via EditorConfig
+	# TODO: consider `--simplify`
+	execute shfmt \
+		--apply-ignore \
+		--detect all \
+		--language-dialect bash \
+		--write \
+		"${Directory}"
+}
+
 _main() {
-    called "${FUNCNAME[0]}" "$@"
-    requireArguments "${FUNCNAME[0]}" $# 0
+	called "${FUNCNAME[0]}" "$@"
+	requireArguments "${FUNCNAME[0]}" $# 0
 
-    logActivity 'Formatting project source files'
+	logActivity 'Formatting project source files'
 
-    requireCommand shfmt
+	requireDirectoryIn boProjectHome
 
-    logDone 'Project source files formatted'
-    return 0
+	_formatBash "${boProjectHome}"/bin
+	_formatBash "${boProjectHome}"/briteonyx
+	_formatBash "${boProjectHome}"/framework
+
+	logDone 'Project source files formatted'
+	return 0
 }
 
 _main "$@"

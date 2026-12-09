@@ -10,96 +10,96 @@ executed "$0" "${BASH_SOURCE[0]-}"
 ###################################################################################################
 
 _compare() {
-    # Compare file contents of directories $1 & $2, recursively
-    # TODO: Enhance file/directory handling for robustness
-    called "${FUNCNAME[0]}" "$@"
-    requireArguments "${FUNCNAME[0]}" $# 2
-    logArgument "$1" 1 'first directory'
-    logArgument "$2" 2 'second directory'
+	# Compare file contents of directories $1 & $2, recursively
+	# TODO: Enhance file/directory handling for robustness
+	called "${FUNCNAME[0]}" "$@"
+	requireArguments "${FUNCNAME[0]}" $# 2
+	logArgument "$1" 1 'first directory'
+	logArgument "$2" 2 'second directory'
 
-    requireCommand diff
+	requireCommand diff
 
-    requireDirectory "$1"
-    requireDirectory "$2"
+	requireDirectory "$1"
+	requireDirectory "$2"
 
-    logDebug "Comparing directories $1 & $2"
+	logDebug "Comparing directories $1 & $2"
 
-    local Base
-    local Node
-    # FIX: This glob fails on an empty directory (since I changed my shell options for globbing)
-    for Node in "$1"/*; do
-        logDebug "Found node:  ${Node}"
-        Base=$(baseOf "${Node}")
-        if [[ -d "${Node}" ]]; then
-            logDebug "Found directory:  ${Node}"
-            if [[ -d "$2/${Base}" ]]; then
-                _compare "$1/${Base}" "$2/${Base}"
-                logDebug "Directories match:  $1/${Base} & $2/${Base}"
-            else
-                fail 1 "Unmatched directory:  $1/${Base}"
-            fi
-        elif [[ -f "${Node}" ]]; then
-            logDebug "Found file:  ${Node}"
-            if [[ -f "$2/${Base}" ]]; then
-                if ! diff "$1/${Base}" "$2/${Base}" >/dev/null; then
-                    fail 1 "Files differ:  $1/${Base} & $2/${Base}"
-                else
-                    logDebug "Files match:  $1/${Base} & $2/${Base}"
-                fi
-            else
-                fail 1 "Unmatched file:  $1/${Base}"
-            fi
-        else
-            fail 99 "Found unrecognized node:  ${Node}"
-        fi
-    done
+	local Base
+	local Node
+	# FIX: This glob fails on an empty directory (since I changed my shell options for globbing)
+	for Node in "$1"/*; do
+		logDebug "Found node:  ${Node}"
+		Base=$(baseOf "${Node}")
+		if [[ -d "${Node}" ]]; then
+			logDebug "Found directory:  ${Node}"
+			if [[ -d "$2/${Base}" ]]; then
+				_compare "$1/${Base}" "$2/${Base}"
+				logDebug "Directories match:  $1/${Base} & $2/${Base}"
+			else
+				fail 1 "Unmatched directory:  $1/${Base}"
+			fi
+		elif [[ -f "${Node}" ]]; then
+			logDebug "Found file:  ${Node}"
+			if [[ -f "$2/${Base}" ]]; then
+				if ! diff "$1/${Base}" "$2/${Base}" >/dev/null; then
+					fail 1 "Files differ:  $1/${Base} & $2/${Base}"
+				else
+					logDebug "Files match:  $1/${Base} & $2/${Base}"
+				fi
+			else
+				fail 1 "Unmatched file:  $1/${Base}"
+			fi
+		else
+			fail 99 "Found unrecognized node:  ${Node}"
+		fi
+	done
 
-    return 0
+	return 0
 }
 
 _parseArguments() {
-    # Parse command-line arguments, if any
-    called "${FUNCNAME[0]}" "$@"
-    # NO: requireArguments $# 0
+	# Parse command-line arguments, if any
+	called "${FUNCNAME[0]}" "$@"
+	# NO: requireArguments $# 0
 
-    logTrace "Received $# command-line argument(s):  $*"
-    if (($# == 0)); then
-        _showUsage
-    else
-        while (($# > 0)); do
-            case "$1" in
-            --help)
-                _showUsage
-                break
-                ;;
-            *)
-                if [[ -z "${Dir1}" ]]; then
-                    Dir1=$1
-                    logInfo "DIRECTORY1 = ${Dir1}"
-                elif [[ -z "${Dir2}" ]]; then
-                    Dir2=$1
-                    logInfo "DIRECTORY2 = ${Dir2}"
-                else
-                    fail 1 "Extra positional arguments:  $*"
-                fi
-                shift
-                ;;
-            esac
-        done
-    fi
+	logTrace "Received $# command-line argument(s):  $*"
+	if (($# == 0)); then
+		_showUsage
+	else
+		while (($# > 0)); do
+			case "$1" in
+			--help)
+				_showUsage
+				break
+				;;
+			*)
+				if [[ -z "${Dir1}" ]]; then
+					Dir1=$1
+					logInfo "DIRECTORY1 = ${Dir1}"
+				elif [[ -z "${Dir2}" ]]; then
+					Dir2=$1
+					logInfo "DIRECTORY2 = ${Dir2}"
+				else
+					fail 1 "Extra positional arguments:  $*"
+				fi
+				shift
+				;;
+			esac
+		done
+	fi
 
-    return 0
+	return 0
 }
 
 # shellcheck disable=SC2120
 _showUsage() {
-    called "${FUNCNAME[0]}" "$@"
-    requireArguments "${FUNCNAME[0]}" $# 0
-    requireCommand cat
+	called "${FUNCNAME[0]}" "$@"
+	requireArguments "${FUNCNAME[0]}" $# 0
+	requireCommand cat
 
-    logWarn "Usage:  trees-diff [OPTION...] DIRECTORY1 DIRECTORY2"
-    # TODO: Add version
-    cat <<'USAGE'
+	logWarn "Usage:  trees-diff [OPTION...] DIRECTORY1 DIRECTORY2"
+	# TODO: Add version
+	cat <<'USAGE'
   Compare file contents in DIRECTORY1 & DIRECTORY2 trees, recursively
 
   Note:
@@ -118,23 +118,23 @@ _showUsage() {
     >1 -> An error occurred
 USAGE
 
-    return 0
+	return 0
 }
 
 _main() {
-    # NO: requireArguments "${FUNCNAME[0]}" $# 0
-    local Dir1=
-    local Dir2=
-    called "${FUNCNAME[0]}" "$@"
-    _parseArguments "$@"
+	# NO: requireArguments "${FUNCNAME[0]}" $# 0
+	local Dir1=
+	local Dir2=
+	called "${FUNCNAME[0]}" "$@"
+	_parseArguments "$@"
 
-    [[ -n "${Dir1}" ]] && [[ -n "${Dir2}" ]] && {
-        logActivity "Comparing file contents in two directory trees"
-        _compare "${Dir1}" "${Dir2}"
-        logDone "Directory trees have same contents, no differences found."
-    }
+	[[ -n "${Dir1}" ]] && [[ -n "${Dir2}" ]] && {
+		logActivity "Comparing file contents in two directory trees"
+		_compare "${Dir1}" "${Dir2}"
+		logDone "Directory trees have same contents, no differences found."
+	}
 
-    return 0
+	return 0
 }
 
 _main "$@"

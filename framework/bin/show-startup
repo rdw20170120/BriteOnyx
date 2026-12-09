@@ -43,28 +43,28 @@ source "${HOME}"/.config/briteonyx/bash/from_executable_script.bash
 # which seems surprising since it does execute .zlogin
 
 _main() {
-    # Show information captured during shell startup
-    # from execution of script ~/.config/bash/bin/retest
-    called "${FUNCNAME[0]}" "$@"
-    requireArguments "${FUNCNAME[0]}" $# 0
+	# Show information captured during shell startup
+	# from execution of script ~/.config/bash/bin/retest
+	called "${FUNCNAME[0]}" "$@"
+	requireArguments "${FUNCNAME[0]}" $# 0
 
-    command rg \
-        --fixed-strings \
-        --no-config \
-        --no-filename \
-        --no-heading \
-        --no-ignore \
-        --no-line-number \
-        --glob '**/command/account_startup.out' \
-        detected \
-        "${HOME}"/out |
-        command rg \
-            --no-config \
-            --no-fixed-strings \
-            ^DEBUG: |
-        sort --unique
+	command rg \
+		--fixed-strings \
+		--no-config \
+		--no-filename \
+		--no-heading \
+		--no-ignore \
+		--no-line-number \
+		--glob '**/command/account_startup.out' \
+		detected \
+		"${HOME}"/out |
+		command rg \
+			--no-config \
+			--no-fixed-strings \
+			^DEBUG: |
+		sort --unique
 
-    return 0
+	return 0
 }
 
 _main "$@"

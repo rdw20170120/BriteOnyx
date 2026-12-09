@@ -13,12 +13,12 @@ requireCommand mkdir
 
 export boDirTemp=${HOME}/tmp
 if [[ ! -e "${boDirTemp}" ]]; then
-    logAction "Creating directory '${boDirTemp}'"
-    mkdir "${boDirTemp}"
+	logAction "Creating directory '${boDirTemp}'"
+	mkdir "${boDirTemp}"
 fi
 
 ###################################################################################################
-: <<'DisabledContent'
+: << 'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

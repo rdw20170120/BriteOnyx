@@ -7,15 +7,15 @@ requireBriteOnyx
 functionIsStable requireFileIn && return 0
 
 requireFileIn() {
-    # Require file referenced in variable $1
-    # $1 = variable holding reference to file that is required
-    requireArguments "${FUNCNAME[0]}" $# 1
-    local -r _Variable=$1
+	# Require file referenced in variable $1
+	# $1 = variable holding reference to file that is required
+	requireArguments "${FUNCNAME[0]}" $# 1
+	local -r _Variable=$1
 
-    requireValueIn "${_Variable}"
-    requireFile "${!_Variable}"
+	requireValueIn "${_Variable}"
+	requireFile "${!_Variable}"
 
-    return 0
+	return 0
 }
 definedStable "${BASH_SOURCE[0]-}" requireFileIn
 

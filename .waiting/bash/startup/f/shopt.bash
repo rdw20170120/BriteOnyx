@@ -48,7 +48,7 @@ shopt -u sourcepath
 shopt -u xpg_echo
 
 ###################################################################################################
-: <<'DisabledContent'
+: << 'DisabledContent'
 # TODO: Why do these throw an error that they are invalid shell option names?
 # shopt -u array_expand_once
 # shopt -s globalasciiranges

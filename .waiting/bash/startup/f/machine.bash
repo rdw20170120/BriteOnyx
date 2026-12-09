@@ -14,12 +14,12 @@ remember "${BASH_SOURCE[0]}"
 [[ "${boOS}" = 'Darwin' ]] && export boOS=macOS
 
 if [[ "${boOS}" = macOS ]]; then
-    # Tell Apple macOS to shut up about `zsh` already!
-    export BASH_SILENCE_DEPRECATION_WARNING=1
+	# Tell Apple macOS to shut up about `zsh` already!
+	export BASH_SILENCE_DEPRECATION_WARNING=1
 fi
 
 ###################################################################################################
-: <<'DisabledContent'
+: << 'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

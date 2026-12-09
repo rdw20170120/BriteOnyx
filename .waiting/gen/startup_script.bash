@@ -6,7 +6,7 @@ set -EeTuo pipefail
 remember "${BASH_SOURCE[0]}"
 
 ###################################################################################################
-: <<'DisabledContent'
+: << 'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

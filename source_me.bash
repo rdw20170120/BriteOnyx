@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # vim: set ft=bash:
 set -euo pipefail
-set -vx
 
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 

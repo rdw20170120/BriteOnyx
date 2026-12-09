@@ -6,8 +6,8 @@ set -euo pipefail
 ###################################################################################################
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 [[ -v boProjectHome ]] || {
-    >&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
-    exit 1
+	>&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
+	exit 1
 }
 source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
 
@@ -17,18 +17,43 @@ source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
 # export boLogLevel
 
 # Dependencies:
+import git/gitStatusIsClean
+import filesystem/changeDirectoryIn
+import filesystem/requireCommand
 
 ###################################################################################################
 
 _main() {
-    # Apply a Git tag
-    # Takes 0-1 arguments
-    called "${FUNCNAME[0]}" "$@"
-    # NO: requireArguments "${FUNCNAME[0]}" $# 0
+	# Apply a Git tag
+	called "${FUNCNAME[0]}" "$@"
+	requireArguments "${FUNCNAME[0]}" $# 0 1
 
-    requireCommand git
+	requireCommand git
 
-    return 0
+	if (($# == 1)); then
+		logArgument "$1" 1 'version number (X.Y.Z) to apply as a Git tag'
+		local -r _Tag=$1
+		requireValue "${_Tag}"
+
+		logActivity "Tagging Git repository as ${_Tag}"
+
+		if gitStatusIsClean "${boProjectHome}"; then
+			execute git tag \
+				--annotate "${_Tag}" \
+				--message="Tag ${_Tag}"
+
+			logDone 'Repository tagged'
+		else
+			fail 2 'Tagging aborted since Git working directory is dirty'
+		fi
+	else
+		changeDirectoryIn boProjectHome
+		# shellcheck disable=SC2154
+		logInfo "Existing Git tags on this repository: ${boProjectHome}"
+		execute git tag
+	fi
+
+	return 0
 }
 
 _main "$@"

@@ -14,31 +14,31 @@ logExecuting "${BASH_SOURCE[0]}"
 requireDirectoryIn prjDirRoot
 
 prjFilesExecutable() {
-    # shellcheck disable=SC2154
-    execute fd -atf "${prjDirRoot}"/bin
+	# shellcheck disable=SC2154
+	execute fd -atf "${prjDirRoot}"/bin
 }
 declare -frx prjFilesExecutable
 
 prjFilesFramework() {
-    # shellcheck disable=SC2154
-    execute fd -atf "${prjDirRoot}"/bash
+	# shellcheck disable=SC2154
+	execute fd -atf "${prjDirRoot}"/bash
 }
 declare -frx prjFilesFramework
 
 prjFilesGenerating() {
-    # shellcheck disable=SC2154
-    execute fd -atf "${prjDirRoot}"/gen
+	# shellcheck disable=SC2154
+	execute fd -atf "${prjDirRoot}"/gen
 }
 declare -frx prjFilesGenerating
 
 prjFilesLib() {
-    # shellcheck disable=SC2154
-    execute fd -atf "${prjDirRoot}"/lib
+	# shellcheck disable=SC2154
+	execute fd -atf "${prjDirRoot}"/lib
 }
 declare -frx prjFilesLib
 
 ###############################################################################
-: <<'DisabledContent'
+: << 'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

@@ -6,8 +6,8 @@ set -euo pipefail
 ###################################################################################################
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 [[ -v boProjectHome ]] || {
-    >&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
-    exit 1
+	>&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
+	exit 1
 }
 source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
 
@@ -17,22 +17,33 @@ source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
 # export boLogLevel
 
 # Dependencies:
+import filesystem/requireCommand
+import filesystem/requireDirectoryIn
+import git/gitStatusIsClean
 
 ###################################################################################################
 
 _main() {
-    called "${FUNCNAME[0]}" "$@"
-    requireArguments "${FUNCNAME[0]}" $# 0
+	called "${FUNCNAME[0]}" "$@"
+	requireArguments "${FUNCNAME[0]}" $# 0
 
-    project-clean
-    project-quality
+	execute project-clean
+	execute project-quality
 
-    logActivity 'Pushing committed project file changes to remote repository'
+	logActivity 'Pushing committed project file changes to remote repository'
 
-    requireCommand git
+	requireCommand git
+	requireDirectoryIn boProjectHome
 
-    logDone 'Project file changes pushed to remote repository'
-    return 0
+	# shellcheck disable=SC2154
+	if gitStatusIsClean "${boProjectHome}"; then
+		execute git push
+	else
+		fail 1 'Push aborted since Git working directory is dirty'
+	fi
+
+	logDone 'Project file changes pushed to remote repository'
+	return 0
 }
 
 _main "$@"

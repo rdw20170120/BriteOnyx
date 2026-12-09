@@ -8,7 +8,7 @@ remember "${BASH_SOURCE[0]}"
 export GREP_OPTIONS='--binary-file=without-match --color=auto'
 
 ###################################################################################################
-: <<'DisabledContent'
+: << 'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

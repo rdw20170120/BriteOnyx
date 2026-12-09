@@ -5,18 +5,18 @@ set -EeTuo pipefail
 # This script does NOT use the BriteOnyx framework
 
 _main() {
-    # TODO: DESCRIPTION
-    # TODO: $1 = DESCRIPTION
+	# TODO: DESCRIPTION
+	# TODO: $1 = DESCRIPTION
 
-    # TODO: implement
+	# TODO: implement
 
-    return 0
+	return 0
 }
 
 _main "$@"
 
 ###################################################################################################
-: <<'DisabledContent'
+: << 'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

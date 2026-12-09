@@ -6,8 +6,8 @@ set -euo pipefail
 ###################################################################################################
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 [[ -v boProjectHome ]] || {
-    >&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
-    exit 1
+	>&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
+	exit 1
 }
 source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
 
@@ -17,22 +17,29 @@ source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
 # export boLogLevel
 
 # Dependencies:
+import filesystem/changeDirectoryIn
+import filesystem/requireCommand
+import filesystem/requireFileIn
 
 ###################################################################################################
 
 _main() {
-    called "${FUNCNAME[0]}" "$@"
-    requireArguments "${FUNCNAME[0]}" $# 0
+	called "${FUNCNAME[0]}" "$@"
+	requireArguments "${FUNCNAME[0]}" $# 0
 
-    project-lint
-    project-format
+	execute project-lint
+	execute project-format
 
-    logActivity 'Committing staged source file changes'
+	logActivity 'Committing staged source file changes'
 
-    requireCommand git
+	requireCommand git
+	# TODO: requireFileIn boFileTemplateGit
 
-    logDone 'Staged source file changes committed'
-    return 0
+	changeDirectoryIn boProjectHome
+	execute git commit
+
+	logDone 'Staged source file changes committed'
+	return 0
 }
 
 _main "$@"

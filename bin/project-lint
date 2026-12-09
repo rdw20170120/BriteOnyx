@@ -6,8 +6,8 @@ set -euo pipefail
 ###################################################################################################
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 [[ -v boProjectHome ]] || {
-    >&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
-    exit 1
+	>&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
+	exit 1
 }
 source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
 
@@ -17,34 +17,68 @@ source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
 # export boLogLevel
 
 # Dependencies:
+import filesystem/requireDirectoryIn
 
 ###################################################################################################
 
 _checkBash() {
-    executing "${BASH_SOURCE[0]-}" "${FUNCNAME[0]}"
-    # Check Bash source file(s) $1 using ShellCheck
-    # $1=path or glob pattern of source file(s) to check
-    requireArguments $# 1
-    # logArgument
-    local -r _Pattern=$1
+	# Check Bash source file(s) $1 using ShellCheck
+	# $1 = path or glob pattern of source file(s) to check
+	# $2 = shellcheck severity to apply (optional, default 'style')
+	called "${FUNCNAME[0]}" "$@"
+	requireArguments "${FUNCNAME[0]}" $# 1 2
+	# logArgument
+	local -r Pattern=$1
+	if (($# == 2)); then
+		local -r Severity=$2
+	else
+		local -r Severity=style
+	fi
 
-    requireCommand shellcheck
+	requireCommand shellcheck
 
-    logDebug "Linting source file(s) ${_Pattern}"
+	logDebug "Linting source file(s) ${Pattern}"
 
-    return 0
+	# shellcheck disable=SC2086
+	execute shellcheck \
+		--enable=all \
+		--exclude=SC2310 \
+		--extended-analysis=true \
+		--external-sources \
+		--format=tty \
+		--severity=${Severity} \
+		--shell=bash \
+		${Pattern}
+
+	return 0
 }
 
 _main() {
-    called "${FUNCNAME[0]}" "$@"
-    requireArguments "${FUNCNAME[0]}" $# 0
+	called "${FUNCNAME[0]}" "$@"
+	requireArguments "${FUNCNAME[0]}" $# 0
 
-    logActivity 'Linting project files'
+	logActivity 'Linting project files'
 
-    requireCommand shellcheck
+	requireCommand shellcheck
+	requireDirectoryIn boProjectHome
 
-    logDone 'Linting project files is complete'
-    return 0
+	# TODO: Work towards enforcing a ShellCheck severity of 'style'
+	# shellcheck disable=SC2154
+	_checkBash "${boProjectHome}/bin/*" info
+	_checkBash "${boProjectHome}/briteonyx/bash/*.bash" info
+	_checkBash "${boProjectHome}/framework/bash/*.bash" info
+	_checkBash "${boProjectHome}/framework/bash/lib/*.bash" info
+	_checkBash "${boProjectHome}/framework/bash/lib/array/*.bash" info
+	_checkBash "${boProjectHome}/framework/bash/lib/core/*.bash" info
+	_checkBash "${boProjectHome}/framework/bash/lib/filesystem/*.bash" info
+	_checkBash "${boProjectHome}/framework/bash/lib/git/*.bash" info
+	_checkBash "${boProjectHome}/framework/bash/lib/logging/*.bash" info
+	_checkBash "${boProjectHome}/framework/bash/lib/string/*.bash" info
+	_checkBash "${boProjectHome}/framework/bin/*" info
+	_checkBash "${boProjectHome}/source_me.bash" info
+
+	logDone 'Linting project files is complete'
+	return 0
 }
 
 _main "$@"

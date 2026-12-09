@@ -12,5 +12,8 @@ requireBriteOnyx
 boProjectPath=./bin:${boProjectHome}/bin
 declare -gr boProjectPath
 
-import ALL
 assembleAll
+
+import filesystem/maybeCreateDirectoryTree
+declare -gr boProjectDirTmp=${boProjectHome}/tmp
+maybeCreateDirectoryTree "${boProjectDirTmp}"

@@ -1,5 +1,5 @@
 # Ignore these:
-*.bak
 *.out
 .DS_Store
 /tags
+/tmp/

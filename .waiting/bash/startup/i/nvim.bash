@@ -31,7 +31,7 @@ alias edit='${EDITOR}'
 # TODO: refactor for general reuse
 
 getBashConfigFiles() {
-    echo "\
+	echo "\
 ${HOME}/.bash_login \
 ${HOME}/.bash_logout \
 ${HOME}/.bash_profile_NO \
@@ -42,36 +42,36 @@ ${HOME}/.profile \
 export -f getBashConfigFiles
 
 getEnvConfigFiles() {
-    echo "\
+	echo "\
 ${XDG_CONFIG_HOME}/*.env \
 "
 }
 export -f getEnvConfigFiles
 
 getUserExecutableFiles() {
-    echo "\
+	echo "\
 ${HOME}/bin/* \
 "
 }
 export -f getUserExecutableFiles
 
 getBashExecutableFiles() {
-    # shellcheck disable=SC2154
-    echo "\
+	# shellcheck disable=SC2154
+	echo "\
 ${boFramework}/bash/bin/* \
 "
 }
 export -f getBashExecutableFiles
 
 getBashLibraryFiles() {
-    echo "\
+	echo "\
 ${boFramework}/bash/lib/*.bash \
 "
 }
 export -f getBashLibraryFiles
 
 getBashStartupFiles() {
-    echo "\
+	echo "\
 ${boFramework}/bash/startup/*.bash \
 ${boFramework}/bash/startup/f/*.bash \
 ${boFramework}/bash/startup/i/*.bash \
@@ -130,7 +130,7 @@ alias edit-lib-all="${_Files}"
 unset _Files
 
 ###################################################################################################
-: <<'DisabledContent'
+: << 'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

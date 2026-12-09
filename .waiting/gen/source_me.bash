@@ -8,7 +8,7 @@ set -EeTuo pipefail
 # export boLogLevel
 
 ###############################################################################
-: <<'DisabledContent'
+: << 'DisabledContent'
 # NOTE: override BriteOnyx framework for local development
 # since this is the BriteOnyx project repository
 boFramework=$(absolute "${BASH_SOURCE[0]}")

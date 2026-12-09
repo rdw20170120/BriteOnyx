@@ -6,8 +6,8 @@ set -euo pipefail
 ###################################################################################################
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 [[ -v boProjectHome ]] || {
-    >&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
-    exit 1
+	>&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
+	exit 1
 }
 source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
 
@@ -17,142 +17,166 @@ source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
 # export boLogLevel
 
 # Dependencies:
+import filesystem/forbidPathname
+import filesystem/maybeCreateDirectoryTree
+import filesystem/maybeDeleteDirectoryTree
+import filesystem/requireCommand
+import filesystem/requireDirectoryIn
+# NO: import filesystem/requireFile
 
 ###################################################################################################
 
 _generateFile() {
-    # Generate temporary source file $2 from example source file $1
-    # $1 = existing example source file
-    # $2 = generated temporary source file for later synchronization
-    requireArguments $# 2
-    # logArgument
-    local -r _FileGenerated=$2
-    local -r _FileExample=$1
+	# Generate temporary source file $2 from example source file $1
+	# $1 = existing example source file
+	# $2 = generated temporary source file for later synchronization
+	called "${FUNCNAME[0]}" "$@"
+	requireArguments "${FUNCNAME[0]}" $# 2
+	# logArgument
+	local -r FileGenerated=$2
+	local -r FileExample=$1
 
-    forbidPath "${_FileGenerated}"
-    requireFile "${_FileExample}"
+	forbidPathname "${FileGenerated}"
+	requireCommand ln
+	requireFile "${FileExample}"
 
-    logDebug "Soft-linking ${_FileGenerated} to ${_FileExample}"
-    requireCommand ln
-    execute ln -s "${_FileExample}" "${_FileGenerated}"
+	logDebug "Soft-linking ${FileGenerated} to ${FileExample}"
+	execute ln -s "${FileExample}" "${FileGenerated}"
 
-    requireFile "${_FileExample}"
-    requireFile "${_FileGenerated}"
+	requireFile "${FileExample}"
+	requireFile "${FileGenerated}"
 
-    return 0
+	return 0
 }
 
 # shellcheck disable=SC2120
 _generateFiles() {
-    requireArguments $# 0
+	called "${FUNCNAME[0]}" "$@"
+	requireArguments "${FUNCNAME[0]}" $# 0
 
-    # shellcheck disable=SC2154
-    local -r _DirSource="${prjDirRoot}/gen"
-    local -r _DirTarget="${_DirGenerate}"
+	# shellcheck disable=SC2154
+	local -r DirSource="${boProjectHome}/gen"
+	local -r DirTarget="${DirGenerate}"
 
-    maybeCreateDirectoryTree "${_DirTarget}"
-    _generateFile "${_DirSource}/source_me.bash" "${_DirTarget}/source_me.bash"
+	maybeCreateDirectoryTree "${DirTarget}"
+	_generateFile "${DirSource}/source_me.bash" "${DirTarget}/source_me.bash"
 
-    maybeCreateDirectoryTree "${_DirTarget}/bash/bin"
-    _generateFile "${_DirSource}/nonproject_script" "${_DirTarget}/bash/bin/show-color-16"
-    _generateFile "${_DirSource}/nonproject_script" "${_DirTarget}/bash/bin/show-color-256"
-    _generateFile "${_DirSource}/nonproject_script" "${_DirTarget}/bash/bin/show-logging"
-    _generateFile "${_DirSource}/nonproject_script" "${_DirTarget}/bash/bin/show-terminal"
-    _generateFile "${_DirSource}/nonproject_script" "${_DirTarget}/bash/bin/trees-diff"
+	maybeCreateDirectoryTree "${DirTarget}/bash/bin"
+	_generateFile "${DirSource}/nonproject_script" "${DirTarget}/bash/bin/show-color-16"
+	_generateFile "${DirSource}/nonproject_script" "${DirTarget}/bash/bin/show-color-256"
+	_generateFile "${DirSource}/nonproject_script" "${DirTarget}/bash/bin/show-logging"
+	_generateFile "${DirSource}/nonproject_script" "${DirTarget}/bash/bin/show-terminal"
+	_generateFile "${DirSource}/nonproject_script" "${DirTarget}/bash/bin/trees-diff"
 
-    maybeCreateDirectoryTree "${_DirTarget}/bash/lib"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/abortOnFail.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/changeDirectory.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/changeDirectoryIn.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/execute.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/forbidPath.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/forbidVariable.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/getTemporaryFile.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/gitStatusIsClean.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/logging.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/maybeCreateDirectoryTree.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/maybeDeleteDirectoryTree.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/maybeDeleteFile.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/prepareToSourceOptional.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/requireArguments.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/requireCommand.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/requireDirectory.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/requireDirectoryIn.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/requireFile.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/requireFileIn.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/requireScript.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/requireValue.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/requireValueIn.bash"
-    _generateFile "${_DirSource}/library_script.bash" "${_DirTarget}/bash/lib/requireVariable.bash"
+	maybeCreateDirectoryTree "${DirTarget}/bash/lib"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/abortOnFail.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/changeDirectory.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/changeDirectoryIn.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/execute.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/forbidPath.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/forbidVariable.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/getTemporaryFile.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/gitStatusIsClean.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/logging.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/maybeCreateDirectoryTree.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/maybeDeleteDirectoryTree.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/maybeDeleteFile.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/prepareToSourceOptional.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireArguments.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireCommand.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireDirectory.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireDirectoryIn.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireFile.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireFileIn.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireScript.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireValue.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireValueIn.bash"
+	_generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireVariable.bash"
 
-    maybeCreateDirectoryTree "${_DirTarget}/bash/startup"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/entry_point.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/from_profile.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/from_script.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/onError.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/XDG.bash"
+	maybeCreateDirectoryTree "${DirTarget}/bash/startup"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/entry_point.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/from_profile.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/from_script.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/onError.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/XDG.bash"
 
-    maybeCreateDirectoryTree "${_DirTarget}/bash/startup/f"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/f/all.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/f/locale.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/f/machine.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/f/set.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/f/shopt.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/f/temp.bash"
+	maybeCreateDirectoryTree "${DirTarget}/bash/startup/f"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/f/all.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/f/locale.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/f/machine.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/f/set.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/f/shopt.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/f/temp.bash"
 
-    maybeCreateDirectoryTree "${_DirTarget}/bash/startup/i"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/i/all.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/i/bash.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/i/color.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/i/dircolors.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/i/fd.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/i/ghostty.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/i/git.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/i/grep.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/i/less.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/i/ls.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/i/nvim.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/i/rg.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/i/terminal.bash"
+	maybeCreateDirectoryTree "${DirTarget}/bash/startup/i"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/i/all.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/i/bash.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/i/color.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/i/dircolors.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/i/fd.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/i/ghostty.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/i/git.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/i/grep.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/i/less.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/i/ls.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/i/nvim.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/i/rg.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/i/terminal.bash"
 
-    maybeCreateDirectoryTree "${_DirTarget}/bash/startup/l"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/l/all.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/l/brew.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/l/PATH.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/l/pkgx.bash"
-    _generateFile "${_DirSource}/startup_script.bash" "${_DirTarget}/bash/startup/l/ran.bash"
+	maybeCreateDirectoryTree "${DirTarget}/bash/startup/l"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/l/all.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/l/brew.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/l/PATH.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/l/pkgx.bash"
+	_generateFile "${DirSource}/startup_script.bash" "${DirTarget}/bash/startup/l/ran.bash"
 
-    maybeCreateDirectoryTree "${_DirTarget}/bin"
-    _generateFile "${_DirSource}/project_script" "${_DirTarget}/bin/project-audit"
-    _generateFile "${_DirSource}/project_script" "${_DirTarget}/bin/project-clean"
-    _generateFile "${_DirSource}/project_script" "${_DirTarget}/bin/project-commit"
-    _generateFile "${_DirSource}/project_script" "${_DirTarget}/bin/project-compile"
-    _generateFile "${_DirSource}/project_script" "${_DirTarget}/bin/project-ctags"
-    _generateFile "${_DirSource}/project_script" "${_DirTarget}/bin/project-doctor"
-    _generateFile "${_DirSource}/project_script" "${_DirTarget}/bin/project-format"
-    _generateFile "${_DirSource}/project_script" "${_DirTarget}/bin/project-generate"
-    _generateFile "${_DirSource}/project_script" "${_DirTarget}/bin/project-lint"
-    _generateFile "${_DirSource}/project_script" "${_DirTarget}/bin/project-pull"
-    _generateFile "${_DirSource}/project_script" "${_DirTarget}/bin/project-push"
-    _generateFile "${_DirSource}/project_script" "${_DirTarget}/bin/project-quality"
-    _generateFile "${_DirSource}/project_script" "${_DirTarget}/bin/project-tag"
-    _generateFile "${_DirSource}/project_script" "${_DirTarget}/bin/project-test"
+	maybeCreateDirectoryTree "${DirTarget}/bin"
+	_generateFile "${DirSource}/project_script" "${DirTarget}/bin/project-audit"
+	_generateFile "${DirSource}/project_script" "${DirTarget}/bin/project-clean"
+	_generateFile "${DirSource}/project_script" "${DirTarget}/bin/project-commit"
+	_generateFile "${DirSource}/project_script" "${DirTarget}/bin/project-compile"
+	_generateFile "${DirSource}/project_script" "${DirTarget}/bin/project-ctags"
+	_generateFile "${DirSource}/project_script" "${DirTarget}/bin/project-doctor"
+	_generateFile "${DirSource}/project_script" "${DirTarget}/bin/project-format"
+	_generateFile "${DirSource}/project_script" "${DirTarget}/bin/project-generate"
+	_generateFile "${DirSource}/project_script" "${DirTarget}/bin/project-lint"
+	_generateFile "${DirSource}/project_script" "${DirTarget}/bin/project-pull"
+	_generateFile "${DirSource}/project_script" "${DirTarget}/bin/project-push"
+	_generateFile "${DirSource}/project_script" "${DirTarget}/bin/project-quality"
+	_generateFile "${DirSource}/project_script" "${DirTarget}/bin/project-tag"
+	_generateFile "${DirSource}/project_script" "${DirTarget}/bin/project-test"
 
-    maybeCreateDirectoryTree "${_DirTarget}/lib"
-    _generateFile "${_DirSource}/project_override.bash" "${_DirTarget}/lib/project_override.bash"
-    _generateFile "${_DirSource}/project_override.bash" "${_DirTarget}/lib/reference.bash"
+	maybeCreateDirectoryTree "${DirTarget}/lib"
+	_generateFile "${DirSource}/project_override.bash" "${DirTarget}/lib/project_override.bash"
+	_generateFile "${DirSource}/project_override.bash" "${DirTarget}/lib/reference.bash"
 
-    return 0
+	return 0
 }
 
 _main() {
-    called "${FUNCNAME[0]}" "$@"
-    requireArguments "${FUNCNAME[0]}" $# 0
+	called "${FUNCNAME[0]}" "$@"
+	requireArguments "${FUNCNAME[0]}" $# 0
 
-    logActivity 'Generating temporary source files for manual synchronization'
+	logActivity 'Generating temporary source files for manual synchronization'
 
-    logDone 'Generated source files synchronized (if YOU did your job)'
-    return 0
+	# NOTE: This script uses VisualDiffer, installed via Homebrew
+	# REF: https://wiki.visualdiffer.com/
+	# TODO: consider creating a link or alias to `visdiff`
+	local -r Exe=/Applications/VisualDiffer.app/Contents/Helpers/visdiff
+	requireCommand "${Exe}"
+
+	requireDirectoryIn boProjectDirTmp
+	# shellcheck disable=SC2154
+	local -r DirGenerate="${boProjectDirTmp}/generate"
+	maybeDeleteDirectoryTree "${DirGenerate}"
+
+	# TODO: _generateFiles
+
+	# shellcheck disable=SC2154
+	execute "${Exe}" --focus --no-warning --wait "${boProjectHome}" "${DirGenerate}"
+
+	logDone 'Generated source files synchronized (if YOU did your job)'
+	return 0
 }
 
 _main "$@"

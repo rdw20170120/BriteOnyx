@@ -4,11 +4,14 @@
 set -euo pipefail
 
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
+# shellcheck disable=SC2312
 source "$(cd "$(dirname "${BASH_SOURCE[0]-}")" && pwd -P)"/kickstart.bash
 
 ###################################################################################################
 # Establish project home directory
-boProjectHome="$(parentOf "$(parentOf "$(parentOf "${BASH_SOURCE[0]-}")")")"
+boProjectHome="$(parentOf "${BASH_SOURCE[0]-}")"
+boProjectHome="$(parentOf "${boProjectHome}")"
+boProjectHome="$(parentOf "${boProjectHome}")"
 
 ###################################################################################################
 # Since this is BriteOnyx's project repository, use it as the framework for development & testing
@@ -22,23 +25,20 @@ configureShellForInteracting
 ###################################################################################################
 # Execute project scripts when testing BriteOnyx
 if [[ -v boIsTesting ]]; then
-    logInfo "boIsTesting is defined, executing project scripts"
-    # project-clean
-    # project-commit
-    # project-compile
-    # project-ctags
-    # project-doctor
-    # project-format
-    # project-generate
-    # project-lint
-    # project-pull
-    # project-push
-    # project-quality
-    # project-tag
-    project-test
+	logInfo "boIsTesting is defined, executing project scripts"
+	# NO: project-commit
+	# NO: project-pull
+	# NO: project-push
+	# NO: project-tag
+	# project-clean
+	# project-compile
+	# project-ctags
+	# project-doctor
+	# project-format
+	# project-generate
+	# project-lint
+	# project-quality
+	project-test
 
-    # FIX: Troubleshoot 'bash: BASH_SOURCE[0]: unbound variable' error
-    set -vx
-
-    exit 0
+	exit 0
 fi

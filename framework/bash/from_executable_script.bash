@@ -15,8 +15,8 @@ sourceRequiredScript "${boFramework}"/bash/entry_point.bash
 sourceRequiredScript "${HOME}"/.config/briteonyx/bash/customize.bash
 
 if [[ -v boProjectHome ]]; then
-    # Customize for project
-    sourceRequiredScript "${boProjectHome}"/briteonyx/bash/customize.bash
+	# Customize for project
+	sourceRequiredScript "${boProjectHome}"/briteonyx/bash/customize.bash
 fi
 
 logDone "BriteOnyx successfully activated for executable script '$0'"

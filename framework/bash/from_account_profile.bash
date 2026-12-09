@@ -14,7 +14,7 @@ sourceRequiredScript "${boFramework}"/bash/entry_point.bash
 # Customize for account
 sourceRequiredScript "${HOME}"/.config/briteonyx/bash/customize.bash
 
-import filesystem/changeDirectory
-changeDirectory "${HOME}"
+import filesystem/changeDirectoryIn
+changeDirectoryIn HOME
 
 logDone "BriteOnyx successfully activated for account '${HOME}'"

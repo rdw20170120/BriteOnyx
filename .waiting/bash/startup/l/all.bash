@@ -11,7 +11,7 @@ source "$(parentOf "${BASH_SOURCE[0]}")"/pkgx.bash
 source "$(parentOf "${BASH_SOURCE[0]}")"/PATH.bash
 
 ###################################################################################################
-: <<'DisabledContent'
+: << 'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

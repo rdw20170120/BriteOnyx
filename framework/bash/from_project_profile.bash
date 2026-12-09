@@ -20,7 +20,7 @@ sourceRequiredScript "${HOME}"/.config/briteonyx/bash/customize.bash
 # Customize for project
 sourceRequiredScript "${boProjectHome}"/briteonyx/bash/customize.bash
 
-import filesystem/changeDirectory
-changeDirectory "${boProjectHome}"
+import filesystem/changeDirectoryIn
+changeDirectoryIn boProjectHome
 
 logDone "BriteOnyx successfully activated for project '${boProjectHome}'"

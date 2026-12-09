@@ -6,8 +6,8 @@ set -euo pipefail
 ###################################################################################################
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 [[ -v boProjectHome ]] || {
-    >&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
-    exit 1
+	>&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
+	exit 1
 }
 source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
 
@@ -21,15 +21,15 @@ source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
 ###################################################################################################
 
 _main() {
-    called "${FUNCNAME[0]}" "$@"
-    requireArguments "${FUNCNAME[0]}" $# 0
+	called "${FUNCNAME[0]}" "$@"
+	requireArguments "${FUNCNAME[0]}" $# 0
 
-    logActivity 'Compiling code'
+	logActivity 'Compiling code'
 
-    logWarn 'No compilable source present, nothing to do'
+	logWarn 'No compilable source present, nothing to do'
 
-    logDone 'Code compiled'
-    return 0
+	logDone 'Code compiled'
+	return 0
 }
 
 _main "$@"

@@ -15,7 +15,7 @@ source "${boDirLib}"/logging.bash
 # on macOS
 
 ###################################################################################################
-: <<'DisabledContent'
+: << 'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot
