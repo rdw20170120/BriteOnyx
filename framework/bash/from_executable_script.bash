@@ -5,10 +5,6 @@ set -euo pipefail
 
 sourced "$0" "${BASH_SOURCE[0]-}"
 requireBriteOnyx
-logActivity 'Activating BriteOnyx for this executable script'
 
-# Configure framework
 # shellcheck disable=SC2154
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash
-
-logDone "BriteOnyx successfully activated for executable script '$0'"

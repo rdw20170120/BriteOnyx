@@ -8,7 +8,7 @@ set -euo pipefail
 
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 # shellcheck disable=SC2312
-source "$(cd "$(dirname "${BASH_SOURCE[0]-}")" && pwd -P)"/kickstart.bash
+source "$(cd "$(dirname "${BASH_SOURCE[0]-}")" && pwd -P)"/kickstart-r1.bash
 
 ###################################################################################################
 # Establish project home directory
@@ -22,8 +22,7 @@ boFramework=${boProjectHome}/framework
 logDebug "boFramework=${boFramework}"
 
 ###################################################################################################
-sourceRequiredScript "${boFramework}"/bash/from_project_profile.bash
-configureShellForInteracting
+sourceRequiredScript "${boFramework}"/bash/entry_point.bash
 
 ###################################################################################################
 if [[ -v boIsTesting ]]; then

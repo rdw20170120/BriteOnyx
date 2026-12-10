@@ -24,7 +24,7 @@ _main() {
 
     logActivity 'Testing project'
 
-    logWarn 'TODO: implement'
+    logWarn 'Nothing to test, yet'
 
     logDone 'Project tested'
     return 0
