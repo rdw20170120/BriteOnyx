@@ -45,7 +45,6 @@ following my Conventional Commits.
 1. [ ] ? feat(bash): Implement `array` module
 1. [ ] ? feat(bash): Implement `string` module
 1. [ ] A chore(bash): Enhance tracing to skip stable functions
-1. [ ] A chore(bash): Rename `prepareToSourceOptional`
 1. [ ] A chore(bash): Rename module scripts to `MODULE.bash`
 1. [ ] A feat(bash): Adapt project scripts to be wrappers for project functions
 1. [ ] A feat(bash): Adapt scripts to behave well when `boNO` disables BriteOnyx
@@ -56,16 +55,15 @@ following my Conventional Commits.
 1. [ ] Z feat(bash): Check for unwanted naming or syntax
 1. [ ] Z feat(bash): Check for unwanted special comment keywords
 1. [ ] Z feat(bash): Check for uppercase letter right after special comment keyword
-1. [ ] Z feat(bash): Extract BriteOnyx from other project repositories
 1. [ ] Z feat(bash): Show invocables (alias, builtin, command, function, script)
-1. [ ] Z feat(lua): Refactor functions into dependency tiers
 1. [ ] Z feat(lua): Rewrite code generation in Lua
+1. [ ] Z refactor(bash): Extract BriteOnyx from other project repositories
+1. [ ] Z refactor(lua): Refactor functions into dependency tiers
 1. [x] chore(bash): Prefer `declare` over `typeset`, outside of functions
 1. [x] chore(bash): Prefer `local` inside functions
 1. [x] chore(bash): Remove extraneous use of `builtin`
 1. [x] chore(bash): Remove extraneous use of `command`
-1. [x] feat(bash): Honor `NO_COLOR` as described at <https://no-color.org>
+1. [x] chore(bash): Rename `prepareToSourceOptional`
+1. [x] feat(bash): Honor [`NO_COLOR`](https://no-color.org)
 1. [x] feat(bash): Implement `NO_TIME` to disable nonessential timestamps in output
 1. [x] feat(bash): Implement `boNO` to disable BriteOnyx
-1. [x] ~~chore(bash): Ensure consistent use of `remember`~~
-1. [x] ~~chore(bash): Ensure consistent use of `require` with `source`~~

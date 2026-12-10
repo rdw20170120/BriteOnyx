@@ -35,9 +35,8 @@ and development efforts.
 
 To use BriteOnyx (for now):
 
-- navigate your web browser to [the project home page](https://github.com/rdw20170120/BriteOnyx)
 - download the
-  [install-source.bash](https://github.com/rdw20170120/BriteOnyx/blob/main/install-source.bash)
+  [install-source.bash](https://github.com/rdw20170120/BriteOnyx/blob/main/briteonyx/bash/install-source.bash)
   script to some local `DIRECTORY`
 - read that script, understand it, OR do NOT ever trust it
 - [pick a TAG](https://github.com/rdw20170120/BriteOnyx/tags)
@@ -53,8 +52,8 @@ source DIRECTORY/install-source.bash \
 That will let you review the framework, somewhat, for now.
 The next steps are to be able to experiment with the framework
 within its own project repository
-and eventually
-from within YOUR own project repository.
+and eventually from
+within YOUR own project repository.
 I still have some work to do for that
 since I am redesigning the startup process.
 
