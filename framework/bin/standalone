@@ -4,6 +4,7 @@
 set -euo pipefail
 
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
+# TODO: Execute script internal to framework, instead?
 source "${HOME}"/.config/briteonyx/bash/from_executable_script.bash
 
 ###################################################################################################
@@ -20,20 +21,20 @@ source "${HOME}"/.config/briteonyx/bash/from_executable_script.bash
 ###################################################################################################
 
 _main() {
-	# Do some stand-alone stuff here, in a stand-alone way.
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 0
+    # Do some stand-alone stuff here, in a stand-alone way.
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0
 
-	sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/bash/install-source.bash \
-		Wisp v3.0.0 \
-		https://github.com/Hinikaa/wisp
-	# Installation script "returns" installed directory as boInstalledInto
-	# shellcheck disable=SC2154
-	requireDirectory "${boInstalledInto}"
-	local -r boHomeWisp=${boInstalledInto}
-	logDebug "boHomeWisp=${boHomeWisp}"
+    sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/bash/install-source.bash \
+        Wisp v3.0.0 \
+        https://github.com/Hinikaa/wisp
+    # Installation script "returns" installed directory as boInstalledInto
+    # shellcheck disable=SC2154
+    requireDirectory "${boInstalledInto}"
+    local -r boHomeWisp=${boInstalledInto}
+    logDebug "boHomeWisp=${boHomeWisp}"
 
-	return 0
+    return 0
 }
 
 _main "$@"

@@ -179,3 +179,51 @@ testing as they clutter (and vary) execution output.
 BriteOnyx honors a `boNO` convention
 to disable itself completely,
 for similar reasons.
+
+Among my goals is NOT
+to make our Bash scripts
+still look like Bash.
+Quite the opposite,
+my goal is
+to make DevOps scripting in Bash
+look and feel
+reasonably safe and robust.
+Since Bash is notorious
+for NOT looking and feeling
+safe and robust,
+my goal is to tame
+those manifestations
+as reasonably as I can.
+
+Therefore,
+one of the major challenges and
+one of the major focuses of my efforts
+is to research, attempt, select, and implement
+a suitable solution
+for each of Bash's troublesome "quirks".
+
+One particularly troublesome quirk
+is Bash's tendency to lose/mask errors
+around capturing
+the result of a command substitution.
+
+I want to refactor 'In'
+from out of various Bash functions.
+I think that I can write an `In` function
+that will take the name of a Bash variable
+and the name of a Bash function,
+then call that Bash function
+with the value of that variable.
+It would first `requireVariable` and `requireFunction`.
+That should allow me to delete the 'In' variants
+of numerous functions and eliminate the need to create any more.
+I likewise think that I can write an `InPair` function
+that will do the same, but for a pair of Bash variables
+coupled with Bash functions that take two arguments.
+Perhaps `In` and `InPair` could even encapsulate
+execution of a Bash function along with
+execution of a command, builtin, etc.
+Indeed,
+it seems that there should really be no difference
+between executing functions, commands, builtins, etc.
+except perhaps for first requiring their existence.

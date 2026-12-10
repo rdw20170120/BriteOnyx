@@ -17,8 +17,8 @@ fi
 
 ###################################################################################################
 if [[ -v boNO ]]; then
-    >&2 echo "ERROR: Found boNO defined, BriteOnyx is explicitly disabled"
-    return 1
+    >&2 echo "WARN: Found boNO defined, BriteOnyx is explicitly disabled"
+    return 0
 fi
 
 ###################################################################################################
@@ -33,9 +33,9 @@ if [[ -f "${_Script}" ]]; then
         >&2 echo "TRACE: Launching subshell with script '${_Script}'"
         ${_Cmd}
     else
-        >&2 echo "TRACE: 'exec'ing into new shell with script '${_Script}'"
+        >&2 echo "WARN: 'exec'ing into new shell with script '${_Script}'"
         exec ${_Cmd}
-        # NOTE: in typical use, nothing past this line will execute due to 'exec'
+        # NOTE: In typical use, nothing past this line will execute due to 'exec'
     fi
 else
     >&2 echo "ERROR: Missing script '${_Script}'"
