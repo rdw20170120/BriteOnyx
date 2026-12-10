@@ -25,17 +25,17 @@ execute2() {
     requireArguments "${FUNCNAME[0]}" $# 1 -1
 
     logTrace "Executing: $*"
+    echo 'nonarray with quotes' "$*"
+    # shellcheck disable=SC2048,SC2068,SC2086
+    echo 'nonarray without quotes' $*
+    echo 'array with quotes' "$@"
+    # shellcheck disable=SC2068
+    echo 'array without quotes' $@
+
     set -o verbose
     set -o xtrace
-    # shellcheck disable=SC2048,SC2068,SC2086
-    echo $*
-    echo "$*"
-    # shellcheck disable=SC2068
-    echo $@
-    echo "$@"
-
-    # shellcheck disable=SC2068
-    $@ || abortOnFail $? "from: $*"
+    # shellcheck disable=SC2048,SC2068
+    $* || abortOnFail $? "from: $*"
 
     return 0
 }
