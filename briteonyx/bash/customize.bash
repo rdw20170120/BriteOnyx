@@ -35,8 +35,7 @@ execute2() {
     # shellcheck disable=SC2068
     echo 'array without quotes' $@
 
-    # shellcheck disable=SC2048,SC2068
-    $* || abortOnFail $? "from: $*"
+    "$@" || abortOnFail $? "from: $*"
 
     return 0
 }
