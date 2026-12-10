@@ -27,6 +27,13 @@ execute2() {
     logTrace "Executing: $*"
     set -o verbose
     set -o xtrace
+    # shellcheck disable=SC2048,SC2068,SC2086
+    echo $*
+    echo "$*"
+    # shellcheck disable=SC2068
+    echo $@
+    echo "$@"
+
     # shellcheck disable=SC2068
     $@ || abortOnFail $? "from: $*"
 
