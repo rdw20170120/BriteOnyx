@@ -25,6 +25,7 @@ _main() {
 
     requireCommand git
 
+    changeDirectoryIn boProjectHome
     if (($# == 1)); then
         logArgument "$1" 1 'version number (X.Y.Z) to apply as a Git tag'
         local -r _Tag=$1
@@ -34,7 +35,7 @@ _main() {
 
         if gitStatusIsClean "${boProjectHome}"; then
             execute git tag \
-                --annotate "${_Tag}" \
+                --annotate="'${_Tag}'" \
                 --message="'Tag ${_Tag}'"
 
             logDone 'Repository tagged'
@@ -42,7 +43,6 @@ _main() {
             fail 2 'Tagging aborted since Git working directory is dirty'
         fi
     else
-        changeDirectoryIn boProjectHome
         # shellcheck disable=SC2154
         logInfo "Existing Git tags on this repository: ${boProjectHome}"
         execute git tag
