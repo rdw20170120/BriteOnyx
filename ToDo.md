@@ -26,8 +26,6 @@ These work item descriptions should be first candidates for their `git` commit m
 following my Conventional Commits.
 
 1. [ ] 0 TYPE(SCOPE): DESCRIPTION
-1. [ ] 1 doc(git): Recapture my Conventional Commits
-1. [ ] 1 feat(git): Reimplement `git` commit template
 1. [ ] 2 feat(bash): Implement strategy for customization/extension scripts
 1. [ ] 9 chore(bash): Ensure consistent use of `absolute`
 1. [ ] 9 chore(bash): Ensure consistent use of `baseOf`
@@ -35,26 +33,26 @@ following my Conventional Commits.
 1. [ ] 9 chore(bash): Ensure consistent use of `logArgument`
 1. [ ] 9 chore(bash): Ensure consistent use of `parentOf`
 1. [ ] 9 chore(bash): Ensure consistent use of `requireArguments`
-1. [ ] 9 chore(bash): Prefer `printf` over `echo`
 1. [ ] 9 feat(bash): Minimize BriteOnyx's mandatory footprint
-1. [ ] ? chore(bash): Ensure consistent use of `executing`
+1. [ ] 9 feat(bash): Prefer `printf` over `echo`
 1. [ ] ? feat(bash): Enhance activation to retain stable functions for executable scripts
+1. [ ] ? feat(bash): Ensure consistent use of `executing`
 1. [ ] ? feat(bash): Implement 'check' functions
 1. [ ] ? feat(bash): Implement 'is' functions
 1. [ ] ? feat(bash): Implement 'report' functions
 1. [ ] ? feat(bash): Implement `array` module
 1. [ ] ? feat(bash): Implement `string` module
-1. [ ] A chore(bash): Enhance tracing to skip stable functions
-1. [ ] A chore(bash): Rename module scripts to `MODULE.bash`
 1. [ ] A feat(bash): Adapt project scripts to be wrappers for project functions
 1. [ ] A feat(bash): Adapt scripts to behave well when `boNO` disables BriteOnyx
 1. [ ] A feat(bash): Create `alias`es for special comments
 1. [ ] A feat(bash): Enhance command-line argument handling
+1. [ ] A feat(bash): Enhance tracing to skip stable functions
 1. [ ] A feat(bash): Implement support for scripts to properly use `trap` to cleanup
-1. [ ] Z chore(bash): For each variant of Bash syntax, chose a preference
+1. [ ] A refactor(bash): Rename module scripts to `MODULE.bash`
 1. [ ] Z feat(bash): Check for unwanted naming or syntax
 1. [ ] Z feat(bash): Check for unwanted special comment keywords
 1. [ ] Z feat(bash): Check for uppercase letter right after special comment keyword
+1. [ ] Z feat(bash): For each variant of Bash syntax, chose a preference
 1. [ ] Z feat(bash): Show invocables (alias, builtin, command, function, script)
 1. [ ] Z feat(lua): Rewrite code generation in Lua
 1. [ ] Z refactor(bash): Extract BriteOnyx from other project repositories
@@ -64,6 +62,8 @@ following my Conventional Commits.
 1. [x] chore(bash): Remove extraneous use of `builtin`
 1. [x] chore(bash): Remove extraneous use of `command`
 1. [x] chore(bash): Rename `prepareToSourceOptional`
+1. [x] doc(git): Recapture my Conventional Commits
 1. [x] feat(bash): Honor [`NO_COLOR`](https://no-color.org)
 1. [x] feat(bash): Implement `NO_TIME` to disable nonessential timestamps in output
 1. [x] feat(bash): Implement `boNO` to disable BriteOnyx
+1. [x] feat(git): Reimplement `git` commit template
