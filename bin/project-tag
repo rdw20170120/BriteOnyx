@@ -37,7 +37,8 @@ _main() {
             execute git tag \
                 --annotate \
                 --message="'Tag ${_Tag}'" \
-                "${_Tag}"
+                "${_Tag}" \
+                HEAD
 
             logDone 'Repository tagged'
         else
