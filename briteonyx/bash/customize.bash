@@ -21,10 +21,12 @@ maybeCreateDirectoryTree "${boProjectDirTmp}"
 ###################################################################################################
 # Test a replacement definition
 execute2() {
-    # Execute command-with-arguments $@, wrapping it for error handling
+    # Execute command-with-arguments $@, with error handling
     requireArguments "${FUNCNAME[0]}" $# 1 -1
 
     logTrace "Executing: $*"
+    set -o verbose
+    set -o xtrace
     # shellcheck disable=SC2068
     $@ || abortOnFail $? "from: $*"
 
