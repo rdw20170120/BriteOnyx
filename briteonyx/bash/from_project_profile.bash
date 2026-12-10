@@ -48,6 +48,4 @@ if [[ -v boIsTesting ]]; then
     # NO: project-pull
     # NO: project-push
     # NO: project-tag
-
-    exit 0
 fi

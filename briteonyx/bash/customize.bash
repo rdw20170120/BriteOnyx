@@ -17,3 +17,16 @@ assembleAll
 import filesystem/maybeCreateDirectoryTree
 declare -gr boProjectDirTmp=${boProjectHome}/tmp
 maybeCreateDirectoryTree "${boProjectDirTmp}"
+
+###################################################################################################
+# Test a replacement definition
+execute2() {
+    # Execute command-with-arguments $@, wrapping it for error handling
+    requireArguments "${FUNCNAME[0]}" $# 1 -1
+
+    logTrace "Executing: $*"
+    # shellcheck disable=SC2068
+    $@ || abortOnFail $? "from: $*"
+
+    return 0
+}

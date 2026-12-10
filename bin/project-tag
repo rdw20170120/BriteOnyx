@@ -34,7 +34,7 @@ _main() {
         logActivity "Tagging Git repository as ${_Tag}"
 
         if gitStatusIsClean "${boProjectHome}"; then
-            execute git tag \
+            execute2 git tag \
                 --annotate \
                 --message="'Tag ${_Tag}'" \
                 "${_Tag}" \
@@ -47,7 +47,7 @@ _main() {
     else
         # shellcheck disable=SC2154
         logInfo "Existing Git tags on this repository: ${boProjectHome}"
-        execute git tag
+        execute2 git tag
     fi
 
     return 0
