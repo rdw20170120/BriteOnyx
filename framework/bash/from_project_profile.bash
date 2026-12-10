@@ -5,7 +5,7 @@ set -euo pipefail
 
 sourced "$0" "${BASH_SOURCE[0]-}"
 requireBriteOnyx
-logActivity 'Activating BriteOnyx for this project in this Bash session'
+logActivity 'Activating BriteOnyx for this project'
 
 # Freeze & export reference to project's home
 declare -grx boProjectHome
@@ -14,13 +14,7 @@ declare -grx boProjectHome
 # shellcheck disable=SC2154
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash
 
-# Customize for account
-sourceRequiredScript "${HOME}"/.config/briteonyx/bash/customize.bash
-
-# Customize for project
-sourceRequiredScript "${boProjectHome}"/briteonyx/bash/customize.bash
-
 import filesystem/changeDirectoryIn
 changeDirectoryIn boProjectHome
 
-logDone "BriteOnyx successfully activated for project '${boProjectHome}'"
+logDone "Successfully activated BriteOnyx for project '${boProjectHome}'"

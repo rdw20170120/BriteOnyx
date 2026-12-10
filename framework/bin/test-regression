@@ -16,6 +16,7 @@ executed "$0" "${BASH_SOURCE[0]-}"
 ###################################################################################################
 # FIX: Must rewrite to fully implement this
 # Result directory structure should become (in order):
+# user name
 # host architecture
 # host name
 # OS name & version
@@ -23,6 +24,7 @@ executed "$0" "${BASH_SOURCE[0]-}"
 # shell name & version
 # INTERACTIVE-LOGIN
 #
+# User name = USER
 # Host name = hostname -s
 # OS name = uname -s
 # OS version = uname -r
@@ -37,643 +39,644 @@ executed "$0" "${BASH_SOURCE[0]-}"
 ###################################################################################################
 
 _checkKeyword() {
-	# Check keyword $6
-	# in previous testing output for shell $1,
-	# configured for (non)interactive $2 and (non)login $3
-	# recording output within parent directory $4
-	# in a file having $5 in its name
-	# potentially with additional 'grep' options $7
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 6 7
-	local -r _Shell=$1
-	local -r _Interactive=$2
-	local -r _Login=$3
-	local -r _Parent=$4
-	local -r _Name=$5
-	local -r _Text=$6
-	if (($# == 7)); then
-		local -r _Options=$7
-	else
-		local -r _Options=
-	fi
+    # Check keyword $6
+    # in previous testing output for shell $1,
+    # configured for (non)interactive $2 and (non)login $3
+    # recording output within parent directory $4
+    # in a file having $5 in its name
+    # potentially with additional 'grep' options $7
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 6 7
+    local -r _Shell=$1
+    local -r _Interactive=$2
+    local -r _Login=$3
+    local -r _Parent=$4
+    local -r _Name=$5
+    local -r _Text=$6
+    if (($# == 7)); then
+        local -r _Options=$7
+    else
+        local -r _Options=
+    fi
 
-	local -r _Dir=${_Parent}/${_Shell}/${_Interactive}-${_Login}
-	if [[ -d ${_Dir}/command ]]; then
-		if cd "${_Dir}"/command; then
-			[[ -e "${_Dir}"/keyword ]] || mkdir -p "${_Dir}"/keyword
-			local -r _File=${_Name}.out
-			{
-				# Exclude shell variable references '$'
-				# ${_filterExcludeDollar} |
-				# Exclude results of shell idiomatic assignment ': ${...}' commands
-				# grep -Fv ' : ' |
-				# shellcheck disable=SC2086
-				grep -Eh ${_Options} "${_Text}" ./*.out |
-					sort --unique
-			} >"${_Dir}"/keyword/"${_File}"
-		else
-			logError "Failed to 'cd' to directory ${_Dir}/command"
-		fi
-	else
-		logWarn "Missing directory ${_Dir}/command"
-	fi
+    local -r _Dir=${_Parent}/${_Shell}/${_Interactive}-${_Login}
+    if [[ -d ${_Dir}/command ]]; then
+        if cd "${_Dir}"/command; then
+            [[ -e "${_Dir}"/keyword ]] || mkdir -p "${_Dir}"/keyword
+            local -r _File=${_Name}.out
+            {
+                # Exclude shell variable references '$'
+                # ${_filterExcludeDollar} |
+                # Exclude results of shell idiomatic assignment ': ${...}' commands
+                # grep -Fv ' : ' |
+                # shellcheck disable=SC2086
+                grep -Eh ${_Options} "${_Text}" ./*.out |
+                    sort --unique
+            } >"${_Dir}"/keyword/"${_File}"
+        else
+            logError "Failed to 'cd' to directory ${_Dir}/command"
+        fi
+    else
+        logWarn "Missing directory ${_Dir}/command"
+    fi
 
-	return 0
+    return 0
 }
 
 _checkKeywords() {
-	# Check all keywords,
-	# recording output within parent directory $1
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 1
-	local -r _Parent=$1
+    # Check all keywords,
+    # recording output within parent directory $1
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 1
+    local -r _Parent=$1
 
-	logInfo "Checking keywords in '${_Parent}'"
+    logInfo "Checking keywords in '${_Parent}'"
 
-	# _shells _modes _checkKeyword "${_Parent}" Bash-BoL '^bash: '
-	# _shells _modes _checkKeyword "${_Parent}" Bash-lower '\<bash\>'
-	# _shells _modes _checkKeyword "${_Parent}" Bash-proper '\<Bash\>'
-	# _shells _modes _checkKeyword "${_Parent}" Bash-upper BASH
-	# _shells _modes _checkKeyword "${_Parent}" Bourne-ALL '\<sh\>'
-	# _shells _modes _checkKeyword "${_Parent}" Bourne-BoL '^sh: '
-	# _shells _modes _checkKeyword "${_Parent}" BriteOnyx-lower briteonyx
-	# _shells _modes _checkKeyword "${_Parent}" BriteOnyx-proper BriteOnyx
-	# _shells _modes _checkKeyword "${_Parent}" Ghostty-lower ghostty
-	# _shells _modes _checkKeyword "${_Parent}" Ghostty-proper Ghostty
-	# _shells _modes _checkKeyword "${_Parent}" Ghostty-upper GHOSTTY
-	# _shells _modes _checkKeyword "${_Parent}" HISTFILE HISTFILE
-	# _shells _modes _checkKeyword "${_Parent}" Homebrew-lower homebrew
-	# _shells _modes _checkKeyword "${_Parent}" Homebrew-proper Homebrew
-	# _shells _modes _checkKeyword "${_Parent}" Homebrew-upper HOMEBREW
-	# _shells _modes _checkKeyword "${_Parent}" LANG '\<LANG\>'
-	# _shells _modes _checkKeyword "${_Parent}" MANPATH '\<MANPATH\>'
-	# _shells _modes _checkKeyword "${_Parent}" Posix-lower posix
-	# _shells _modes _checkKeyword "${_Parent}" Posix-upper POSIX
-	# _shells _modes _checkKeyword "${_Parent}" RipGrep-lower ripgrep
-	# _shells _modes _checkKeyword "${_Parent}" RipGrep-proper RipGrep
-	# _shells _modes _checkKeyword "${_Parent}" RipGrep-upper RIPGREP
-	# _shells _modes _checkKeyword "${_Parent}" SHELL_SESSION SHELL_SESSION
-	# _shells _modes _checkKeyword "${_Parent}" XDG-lower xdg
-	# _shells _modes _checkKeyword "${_Parent}" XDG-proper Xdg
-	# _shells _modes _checkKeyword "${_Parent}" XDG-upper XDG
-	# _shells _modes _checkKeyword "${_Parent}" ZDOTDIR ZDOTDIR
-	# _shells _modes _checkKeyword "${_Parent}" Zsh-BoL '^zsh: '
-	# _shells _modes _checkKeyword "${_Parent}" Zsh-lower '\<zsh\>'
-	# _shells _modes _checkKeyword "${_Parent}" Zsh-proper Zsh
-	# _shells _modes _checkKeyword "${_Parent}" Zsh-upper ZSH
-	# _shells _modes _checkKeyword "${_Parent}" alias '\<alias\>'
-	# _shells _modes _checkKeyword "${_Parent}" argument_count '$#' '-F'
-	# _shells _modes _checkKeyword "${_Parent}" bash_history bash_history
-	# _shells _modes _checkKeyword "${_Parent}" bash_sessions bash_sessions
-	# _shells _modes _checkKeyword "${_Parent}" bashrc '\<bashrc\>'
-	# _shells _modes _checkKeyword "${_Parent}" boIsTesting '\<boIsTesting\>'
-	# _shells _modes _checkKeyword "${_Parent}" boNO '\<boNO\>'
-	# _shells _modes _checkKeyword "${_Parent}" brew '\<brew\>'
-	# _shells _modes _checkKeyword "${_Parent}" builtin '\<builtin\>'
-	# _shells _modes _checkKeyword "${_Parent}" builtins '\<builtins\>'
-	# _shells _modes _checkKeyword "${_Parent}" cd '\<cd\>'
-	# _shells _modes _checkKeyword "${_Parent}" command '\<command\>'
-	# _shells _modes _checkKeyword "${_Parent}" cp '\<cp\>'
-	# _shells _modes _checkKeyword "${_Parent}" declare '\<declare\>'
-	# _shells _modes _checkKeyword "${_Parent}" echo '\<echo\>'
-	# _shells _modes _checkKeyword "${_Parent}" etc '\<etc\>'
-	# _shells _modes _checkKeyword "${_Parent}" eval '\<eval\>'
-	# _shells _modes _checkKeyword "${_Parent}" exec '\<exec\>'
-	# _shells _modes _checkKeyword "${_Parent}" exit '\<exit\>'
-	# _shells _modes _checkKeyword "${_Parent}" export '\<export\>'
-	# _shells _modes _checkKeyword "${_Parent}" false '\<false\>'
-	# _shells _modes _checkKeyword "${_Parent}" function '\<function\>'
-	# _shells _modes _checkKeyword "${_Parent}" getopts '\<getopts\>'
-	# _shells _modes _checkKeyword "${_Parent}" git '\<git\>'
-	# _shells _modes _checkKeyword "${_Parent}" hash '\<hash\>'
-	# _shells _modes _checkKeyword "${_Parent}" job '\<job\>'
-	# _shells _modes _checkKeyword "${_Parent}" kill '\<kill\>'
-	# _shells _modes _checkKeyword "${_Parent}" limit '\<limit\>'
-	# _shells _modes _checkKeyword "${_Parent}" local '\<local\>'
-	# _shells _modes _checkKeyword "${_Parent}" locale '\<locale\>'
-	# _shells _modes _checkKeyword "${_Parent}" login 'login'
-	# _shells _modes _checkKeyword "${_Parent}" logout 'logout'
-	# _shells _modes _checkKeyword "${_Parent}" mkdir '\<mkdir\>'
-	# _shells _modes _checkKeyword "${_Parent}" mktemp '\<mktemp\>'
-	# _shells _modes _checkKeyword "${_Parent}" mv '\<mv\>'
-	# _shells _modes _checkKeyword "${_Parent}" nice '\<nice\>'
-	# _shells _modes _checkKeyword "${_Parent}" parameter '\<parameter\>'
-	# _shells _modes _checkKeyword "${_Parent}" popd '\<popd\>'
-	# _shells _modes _checkKeyword "${_Parent}" print '\<print\>'
-	# _shells _modes _checkKeyword "${_Parent}" printenv '\<printenv\>'
-	# _shells _modes _checkKeyword "${_Parent}" printf '\<printf\>'
-	# _shells _modes _checkKeyword "${_Parent}" pushd '\<pushd\>'
-	# _shells _modes _checkKeyword "${_Parent}" pwd '\<pwd\>'
-	# _shells _modes _checkKeyword "${_Parent}" read '\<read\>'
-	# _shells _modes _checkKeyword "${_Parent}" readonly '\<readonly\>'
-	# _shells _modes _checkKeyword "${_Parent}" return '\<return\>'
-	# _shells _modes _checkKeyword "${_Parent}" rm '\<rm\>'
-	# _shells _modes _checkKeyword "${_Parent}" set '\<set\>'
-	# _shells _modes _checkKeyword "${_Parent}" setenv '\<setenv\>'
-	# _shells _modes _checkKeyword "${_Parent}" setopt '\<setopt\>'
-	# _shells _modes _checkKeyword "${_Parent}" setvar '\<setvar\>'
-	# _shells _modes _checkKeyword "${_Parent}" shell-lower '\<shell\>'
-	# _shells _modes _checkKeyword "${_Parent}" shell-upper '\<SHELL\>'
-	# _shells _modes _checkKeyword "${_Parent}" shift '\<shift\>'
-	# _shells _modes _checkKeyword "${_Parent}" shopt '\<shopt\>'
-	# _shells _modes _checkKeyword "${_Parent}" source '\<source\>'
-	# _shells _modes _checkKeyword "${_Parent}" stop '\<stop\>'
-	# _shells _modes _checkKeyword "${_Parent}" suspend '\<suspend\>'
-	# _shells _modes _checkKeyword "${_Parent}" test '\<test\>'
-	# _shells _modes _checkKeyword "${_Parent}" time '\<time\>'
-	# _shells _modes _checkKeyword "${_Parent}" times '\<times\>'
-	# _shells _modes _checkKeyword "${_Parent}" touch '\<touch\>'
-	# _shells _modes _checkKeyword "${_Parent}" trap '\<trap\>'
-	# _shells _modes _checkKeyword "${_Parent}" true '\<true\>'
-	# _shells _modes _checkKeyword "${_Parent}" type-lower '\<type\>'
-	# _shells _modes _checkKeyword "${_Parent}" type-upper TYPE
-	# _shells _modes _checkKeyword "${_Parent}" typeset '\<typeset\>'
-	# _shells _modes _checkKeyword "${_Parent}" ulimit '\<ulimit\>'
-	# _shells _modes _checkKeyword "${_Parent}" umask '\<umask\>'
-	# _shells _modes _checkKeyword "${_Parent}" unalias '\<unalias\>'
-	# _shells _modes _checkKeyword "${_Parent}" unbound '\<unbound\>'
-	# _shells _modes _checkKeyword "${_Parent}" unset '\<unset\>'
-	# _shells _modes _checkKeyword "${_Parent}" unsetenv '\<unsetenv\>'
-	# _shells _modes _checkKeyword "${_Parent}" unsetopt '\<unsetopt\>'
-	# _shells _modes _checkKeyword "${_Parent}" wait '\<wait\>'
-	# _shells _modes _checkKeyword "${_Parent}" which '\<which\>'
-	# _shells _modes _checkKeyword "${_Parent}" zsh_history zsh_history
-	# _shells _modes _checkKeyword "${_Parent}" zsh_sessions zsh_sessions
-	# _shells _modes _checkKeyword "${_Parent}" PATH '\<PATH\>'
-	_shells _modes _checkKeyword "${_Parent}" boFramework '\<boFramework\>'
-	_shells _modes _checkKeyword "${_Parent}" command_not_found 'command not found'
-	_shells _modes _checkKeyword "${_Parent}" defined 'defined' '-i'
-	_shells _modes _checkKeyword "${_Parent}" doctor '\<doctor\>'
-	_shells _modes _checkKeyword "${_Parent}" error '\<error\>'
-	_shells _modes _checkKeyword "${_Parent}" invalid '\<invalid\>'
-	_shells _modes _checkKeyword "${_Parent}" operation_not_permitted 'Operation not permitted'
-	_shells _modes _checkKeyword "${_Parent}" output '^\+' '-v'
-	_shells _modes _checkKeyword "${_Parent}" path-insensitive 'path' '-i'
-	_shells _modes _checkKeyword "${_Parent}" permission_denied 'Permission denied'
-	_shells _modes _checkKeyword "${_Parent}" standalone '\<standalone\>'
-	_shells _modes _checkKeyword "${_Parent}" syntax '\<syntax\>'
-	_shells _modes _checkKeyword "${_Parent}" unbound '\<unbound\>'
+    # _shells _modes _checkKeyword "${_Parent}" Bash-BoL '^bash: '
+    # _shells _modes _checkKeyword "${_Parent}" Bash-lower '\<bash\>'
+    # _shells _modes _checkKeyword "${_Parent}" Bash-proper '\<Bash\>'
+    # _shells _modes _checkKeyword "${_Parent}" Bash-upper BASH
+    # _shells _modes _checkKeyword "${_Parent}" Bourne-ALL '\<sh\>'
+    # _shells _modes _checkKeyword "${_Parent}" Bourne-BoL '^sh: '
+    # _shells _modes _checkKeyword "${_Parent}" BriteOnyx-lower briteonyx
+    # _shells _modes _checkKeyword "${_Parent}" BriteOnyx-proper BriteOnyx
+    # _shells _modes _checkKeyword "${_Parent}" Ghostty-lower ghostty
+    # _shells _modes _checkKeyword "${_Parent}" Ghostty-proper Ghostty
+    # _shells _modes _checkKeyword "${_Parent}" Ghostty-upper GHOSTTY
+    # _shells _modes _checkKeyword "${_Parent}" HISTFILE HISTFILE
+    # _shells _modes _checkKeyword "${_Parent}" Homebrew-lower homebrew
+    # _shells _modes _checkKeyword "${_Parent}" Homebrew-proper Homebrew
+    # _shells _modes _checkKeyword "${_Parent}" Homebrew-upper HOMEBREW
+    # _shells _modes _checkKeyword "${_Parent}" LANG '\<LANG\>'
+    # _shells _modes _checkKeyword "${_Parent}" MANPATH '\<MANPATH\>'
+    # _shells _modes _checkKeyword "${_Parent}" Posix-lower posix
+    # _shells _modes _checkKeyword "${_Parent}" Posix-upper POSIX
+    # _shells _modes _checkKeyword "${_Parent}" RipGrep-lower ripgrep
+    # _shells _modes _checkKeyword "${_Parent}" RipGrep-proper RipGrep
+    # _shells _modes _checkKeyword "${_Parent}" RipGrep-upper RIPGREP
+    # _shells _modes _checkKeyword "${_Parent}" SHELL_SESSION SHELL_SESSION
+    # _shells _modes _checkKeyword "${_Parent}" XDG-lower xdg
+    # _shells _modes _checkKeyword "${_Parent}" XDG-proper Xdg
+    # _shells _modes _checkKeyword "${_Parent}" XDG-upper XDG
+    # _shells _modes _checkKeyword "${_Parent}" ZDOTDIR ZDOTDIR
+    # _shells _modes _checkKeyword "${_Parent}" Zsh-BoL '^zsh: '
+    # _shells _modes _checkKeyword "${_Parent}" Zsh-lower '\<zsh\>'
+    # _shells _modes _checkKeyword "${_Parent}" Zsh-proper Zsh
+    # _shells _modes _checkKeyword "${_Parent}" Zsh-upper ZSH
+    # _shells _modes _checkKeyword "${_Parent}" alias '\<alias\>'
+    # _shells _modes _checkKeyword "${_Parent}" argument_count '$#' '-F'
+    # _shells _modes _checkKeyword "${_Parent}" bash_history bash_history
+    # _shells _modes _checkKeyword "${_Parent}" bash_sessions bash_sessions
+    # _shells _modes _checkKeyword "${_Parent}" bashrc '\<bashrc\>'
+    # _shells _modes _checkKeyword "${_Parent}" boIsTesting '\<boIsTesting\>'
+    # _shells _modes _checkKeyword "${_Parent}" boNO '\<boNO\>'
+    # _shells _modes _checkKeyword "${_Parent}" brew '\<brew\>'
+    # _shells _modes _checkKeyword "${_Parent}" builtin '\<builtin\>'
+    # _shells _modes _checkKeyword "${_Parent}" builtins '\<builtins\>'
+    # _shells _modes _checkKeyword "${_Parent}" cd '\<cd\>'
+    # _shells _modes _checkKeyword "${_Parent}" command '\<command\>'
+    # _shells _modes _checkKeyword "${_Parent}" cp '\<cp\>'
+    # _shells _modes _checkKeyword "${_Parent}" declare '\<declare\>'
+    # _shells _modes _checkKeyword "${_Parent}" echo '\<echo\>'
+    # _shells _modes _checkKeyword "${_Parent}" etc '\<etc\>'
+    # _shells _modes _checkKeyword "${_Parent}" eval '\<eval\>'
+    # _shells _modes _checkKeyword "${_Parent}" exec '\<exec\>'
+    # _shells _modes _checkKeyword "${_Parent}" exit '\<exit\>'
+    # _shells _modes _checkKeyword "${_Parent}" export '\<export\>'
+    # _shells _modes _checkKeyword "${_Parent}" false '\<false\>'
+    # _shells _modes _checkKeyword "${_Parent}" function '\<function\>'
+    # _shells _modes _checkKeyword "${_Parent}" getopts '\<getopts\>'
+    # _shells _modes _checkKeyword "${_Parent}" git '\<git\>'
+    # _shells _modes _checkKeyword "${_Parent}" hash '\<hash\>'
+    # _shells _modes _checkKeyword "${_Parent}" job '\<job\>'
+    # _shells _modes _checkKeyword "${_Parent}" kill '\<kill\>'
+    # _shells _modes _checkKeyword "${_Parent}" limit '\<limit\>'
+    # _shells _modes _checkKeyword "${_Parent}" local '\<local\>'
+    # _shells _modes _checkKeyword "${_Parent}" locale '\<locale\>'
+    # _shells _modes _checkKeyword "${_Parent}" login 'login'
+    # _shells _modes _checkKeyword "${_Parent}" logout 'logout'
+    # _shells _modes _checkKeyword "${_Parent}" mkdir '\<mkdir\>'
+    # _shells _modes _checkKeyword "${_Parent}" mktemp '\<mktemp\>'
+    # _shells _modes _checkKeyword "${_Parent}" mv '\<mv\>'
+    # _shells _modes _checkKeyword "${_Parent}" nice '\<nice\>'
+    # _shells _modes _checkKeyword "${_Parent}" parameter '\<parameter\>'
+    # _shells _modes _checkKeyword "${_Parent}" popd '\<popd\>'
+    # _shells _modes _checkKeyword "${_Parent}" print '\<print\>'
+    # _shells _modes _checkKeyword "${_Parent}" printenv '\<printenv\>'
+    # _shells _modes _checkKeyword "${_Parent}" printf '\<printf\>'
+    # _shells _modes _checkKeyword "${_Parent}" pushd '\<pushd\>'
+    # _shells _modes _checkKeyword "${_Parent}" pwd '\<pwd\>'
+    # _shells _modes _checkKeyword "${_Parent}" read '\<read\>'
+    # _shells _modes _checkKeyword "${_Parent}" readonly '\<readonly\>'
+    # _shells _modes _checkKeyword "${_Parent}" return '\<return\>'
+    # _shells _modes _checkKeyword "${_Parent}" rm '\<rm\>'
+    # _shells _modes _checkKeyword "${_Parent}" set '\<set\>'
+    # _shells _modes _checkKeyword "${_Parent}" setenv '\<setenv\>'
+    # _shells _modes _checkKeyword "${_Parent}" setopt '\<setopt\>'
+    # _shells _modes _checkKeyword "${_Parent}" setvar '\<setvar\>'
+    # _shells _modes _checkKeyword "${_Parent}" shell-lower '\<shell\>'
+    # _shells _modes _checkKeyword "${_Parent}" shell-upper '\<SHELL\>'
+    # _shells _modes _checkKeyword "${_Parent}" shift '\<shift\>'
+    # _shells _modes _checkKeyword "${_Parent}" shopt '\<shopt\>'
+    # _shells _modes _checkKeyword "${_Parent}" source '\<source\>'
+    # _shells _modes _checkKeyword "${_Parent}" stop '\<stop\>'
+    # _shells _modes _checkKeyword "${_Parent}" suspend '\<suspend\>'
+    # _shells _modes _checkKeyword "${_Parent}" test '\<test\>'
+    # _shells _modes _checkKeyword "${_Parent}" time '\<time\>'
+    # _shells _modes _checkKeyword "${_Parent}" times '\<times\>'
+    # _shells _modes _checkKeyword "${_Parent}" touch '\<touch\>'
+    # _shells _modes _checkKeyword "${_Parent}" trap '\<trap\>'
+    # _shells _modes _checkKeyword "${_Parent}" true '\<true\>'
+    # _shells _modes _checkKeyword "${_Parent}" type-lower '\<type\>'
+    # _shells _modes _checkKeyword "${_Parent}" type-upper TYPE
+    # _shells _modes _checkKeyword "${_Parent}" typeset '\<typeset\>'
+    # _shells _modes _checkKeyword "${_Parent}" ulimit '\<ulimit\>'
+    # _shells _modes _checkKeyword "${_Parent}" umask '\<umask\>'
+    # _shells _modes _checkKeyword "${_Parent}" unalias '\<unalias\>'
+    # _shells _modes _checkKeyword "${_Parent}" unbound '\<unbound\>'
+    # _shells _modes _checkKeyword "${_Parent}" unset '\<unset\>'
+    # _shells _modes _checkKeyword "${_Parent}" unsetenv '\<unsetenv\>'
+    # _shells _modes _checkKeyword "${_Parent}" unsetopt '\<unsetopt\>'
+    # _shells _modes _checkKeyword "${_Parent}" wait '\<wait\>'
+    # _shells _modes _checkKeyword "${_Parent}" which '\<which\>'
+    # _shells _modes _checkKeyword "${_Parent}" zsh_history zsh_history
+    # _shells _modes _checkKeyword "${_Parent}" zsh_sessions zsh_sessions
+    # _shells _modes _checkKeyword "${_Parent}" PATH '\<PATH\>'
+    _shells _modes _checkKeyword "${_Parent}" boFramework '\<boFramework\>'
+    _shells _modes _checkKeyword "${_Parent}" command_not_found 'command not found'
+    _shells _modes _checkKeyword "${_Parent}" defined 'defined' '-i'
+    _shells _modes _checkKeyword "${_Parent}" doctor '\<doctor\>'
+    _shells _modes _checkKeyword "${_Parent}" error '\<error\>'
+    _shells _modes _checkKeyword "${_Parent}" invalid '\<invalid\>'
+    _shells _modes _checkKeyword "${_Parent}" operation_not_permitted 'Operation not permitted'
+    _shells _modes _checkKeyword "${_Parent}" output '^\+' '-v'
+    _shells _modes _checkKeyword "${_Parent}" path-insensitive 'path' '-i'
+    _shells _modes _checkKeyword "${_Parent}" permission_denied 'Permission denied'
+    _shells _modes _checkKeyword "${_Parent}" standalone '\<standalone\>'
+    _shells _modes _checkKeyword "${_Parent}" syntax '\<syntax\>'
+    _shells _modes _checkKeyword "${_Parent}" unbound '\<unbound\>'
 
-	return 0
+    return 0
 }
 
 # shellcheck disable=SC2120
 _elide() {
-	# Filter useless (transient) details
-	# NO: called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 0
+    # Filter useless (transient) details
+    # NO: called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0
 
-	# "Private" variables: grep -v '^_[[:alnum:]|_]*='
-	# Comment lines: grep -Ev '^[:space:]*#'
-	# Empty lines: grep -Fvx ''
-	# Noisy with nondeterministic ordering: grep -Ev '^.+> grep --fixed-strings --word-regexp off$'
-	# Noisy with nondeterministic ordering: grep -Ev '^.+> grep --fixed-strings --word-regexp on$'
-	# Noisy with nondeterministic ordering: grep -Ev '^.+> set -o$'
-	# Noisy with nondeterministic ordering: grep -Ev '^.+> shopt$'
-	# Special variable: grep -Fv "'$'="
-	# Special variable: grep -Fv ' PPID='
-	# Special variable: grep -Fv ' RANDOM='
-	# Special variable: grep -v '^PPID='
-	# Special variable: grep -v '^RANDOM='
-	# Transient variable: grep -Fv ' OLDPWD='
-	# Transient variable: grep -Fv ' PWD='
-	# Transient variable: grep -Fv ' TTY='
-	# Transient variable: grep -Fv ' TTYIDLE='
-	# Transient variable: grep -v '^BASH_LINENO='
-	# Transient variable: grep -v '^OLDPWD='
-	# Transient variable: grep -v '^PWD='
-	# Transient variable: grep -v '^TTY='
-	# Transient variable: grep -v '^TTYIDLE='
-	# Transient variable: grep -v '^ZSH_EXECUTION_STRING='
-	# Transient variable: grep -v '^declare -a BASH_LINENO='
-	grep -Ev '^[[:space:]]*#' |
-		grep -Ev '^.+> grep --fixed-strings --word-regexp off$' |
-		grep -Ev '^.+> grep --fixed-strings --word-regexp on$' |
-		grep -Ev '^.+> set -o$' |
-		grep -Ev '^.+> shopt$' |
-		grep -Fv "'$'=" |
-		grep -Fv ' OLDPWD=' |
-		grep -Fv ' PPID=' |
-		grep -Fv ' PWD=' |
-		grep -Fv ' RANDOM=' |
-		grep -Fv ' TTY=' |
-		grep -Fv ' TTYIDLE=' |
-		grep -Fvx '' |
-		grep -v '^BASH_LINENO=' |
-		grep -v '^OLDPWD=' |
-		grep -v '^PPID=' |
-		grep -v '^PWD=' |
-		grep -v '^RANDOM=' |
-		grep -v '^TTY=' |
-		grep -v '^TTYIDLE=' |
-		grep -v '^_[[:alnum:]|_]*=' |
-		grep -v '^ZSH_EXECUTION_STRING=' |
-		grep -v '^declare -a BASH_LINENO='
+    # "Private" variables: grep -v '^_[[:alnum:]|_]*='
+    # Comment lines: grep -Ev '^[:space:]*#'
+    # Empty lines: grep -Fvx ''
+    # Noisy with nondeterministic ordering: grep -Ev '^.+> grep --fixed-strings --word-regexp off$'
+    # Noisy with nondeterministic ordering: grep -Ev '^.+> grep --fixed-strings --word-regexp on$'
+    # Noisy with nondeterministic ordering: grep -Ev '^.+> set -o$'
+    # Noisy with nondeterministic ordering: grep -Ev '^.+> shopt$'
+    # Special variable: grep -Fv "'$'="
+    # Special variable: grep -Fv ' PPID='
+    # Special variable: grep -Fv ' RANDOM='
+    # Special variable: grep -v '^PPID='
+    # Special variable: grep -v '^RANDOM='
+    # Transient variable: grep -Fv ' OLDPWD='
+    # Transient variable: grep -Fv ' PWD='
+    # Transient variable: grep -Fv ' TTY='
+    # Transient variable: grep -Fv ' TTYIDLE='
+    # Transient variable: grep -v '^BASH_LINENO='
+    # Transient variable: grep -v '^OLDPWD='
+    # Transient variable: grep -v '^PWD='
+    # Transient variable: grep -v '^TTY='
+    # Transient variable: grep -v '^TTYIDLE='
+    # Transient variable: grep -v '^ZSH_EXECUTION_STRING='
+    # Transient variable: grep -v '^declare -a BASH_LINENO='
+    grep -Ev '^[[:space:]]*#' |
+        grep -Ev '^.+> grep --fixed-strings --word-regexp off$' |
+        grep -Ev '^.+> grep --fixed-strings --word-regexp on$' |
+        grep -Ev '^.+> set -o$' |
+        grep -Ev '^.+> shopt$' |
+        grep -Fv "'$'=" |
+        grep -Fv ' OLDPWD=' |
+        grep -Fv ' PPID=' |
+        grep -Fv ' PWD=' |
+        grep -Fv ' RANDOM=' |
+        grep -Fv ' TTY=' |
+        grep -Fv ' TTYIDLE=' |
+        grep -Fvx '' |
+        grep -v '^BASH_LINENO=' |
+        grep -v '^OLDPWD=' |
+        grep -v '^PPID=' |
+        grep -v '^PWD=' |
+        grep -v '^RANDOM=' |
+        grep -v '^TTY=' |
+        grep -v '^TTYIDLE=' |
+        grep -v '^_[[:alnum:]|_]*=' |
+        grep -v '^ZSH_EXECUTION_STRING=' |
+        grep -v '^declare -a BASH_LINENO='
 }
 
 _modes() {
-	# Prepare to call function $2
-	# with all remaining arguments
-	# for shell $1
-	# with every combination of (non)interactive and (non)login shell options
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 5 -1
-	local -r _Shell=$1
-	local -r _Function=$2
-	shift 2
+    # Prepare to call function $2
+    # with all remaining arguments
+    # for shell $1
+    # with every combination of (non)interactive and (non)login shell options
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 5 -1
+    local -r _Shell=$1
+    local -r _Function=$2
+    shift 2
 
-	# TODO: "${_Function}" "${_Shell}" 'int' 'log' "$@"
-	"${_Function}" "${_Shell}" 'int' 'non' "$@"
-	# TODO: "${_Function}" "${_Shell}" 'non' 'log' "$@"
-	# TODO: "${_Function}" "${_Shell}" 'non' 'non' "$@"
+    # TODO: "${_Function}" "${_Shell}" 'int' 'log' "$@"
+    "${_Function}" "${_Shell}" 'int' 'non' "$@"
+    # TODO: "${_Function}" "${_Shell}" 'non' 'log' "$@"
+    # TODO: "${_Function}" "${_Shell}" 'non' 'non' "$@"
 
-	return 0
+    return 0
 }
 
 _recordHostCharacteristics() {
-	# recording output within parent directory $1
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 1
-	local -r _Parent=$1
+    # recording output within parent directory $1
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 1
+    local -r _Parent=$1
 
-	logInfo "Recording host characteristics"
-	{
-		local -rx NO_COLOR=defined
-		local -rx NO_TIME=defined
+    logInfo "Recording host characteristics"
+    {
+        local -rx NO_COLOR=defined
+        local -rx NO_TIME=defined
 
-		logInfo "Recording host characteristics"
+        logInfo "Recording host characteristics"
 
-		# Try these:
-		logInfo "Bash HOSTNAME = ${HOSTNAME}"
-		logInfo "Bash HOSTTYPE = ${HOSTTYPE}"
-		logInfo "Bash MACHTYPE = ${MACHTYPE}"
-		logInfo "Bash OSTYPE = ${OSTYPE}"
+        # Try these:
+        logInfo "Bash HOSTNAME = ${HOSTNAME}"
+        logInfo "Bash HOSTTYPE = ${HOSTTYPE}"
+        logInfo "Bash MACHTYPE = ${MACHTYPE}"
+        logInfo "Bash OSTYPE = ${OSTYPE}"
 
-		# And these:
-		# shellcheck disable=SC2312
-		{
-			logInfo "hostname -d = $(hostname -d)"
-			logInfo "hostname -f = $(hostname -f)"
-			logInfo "hostname -s = $(hostname -s)"
-		}
+        # And these:
+        # shellcheck disable=SC2312
+        {
+            logInfo "hostname -d = $(hostname -d)"
+            logInfo "hostname -f = $(hostname -f)"
+            logInfo "hostname -s = $(hostname -s)"
+        }
 
-		# And these:
-		# shellcheck disable=SC2312
-		{
-			logInfo "uname -a = $(uname -a)"
-			logInfo "uname -m = $(uname -m)"
-			logInfo "uname -n = $(uname -n)"
-			logInfo "uname -o = $(uname -o)"
-			logInfo "uname -p = $(uname -p)"
-			logInfo "uname -r = $(uname -r)"
-			logInfo "uname -s = $(uname -s)"
-			logInfo "uname -v = $(uname -v)"
-		}
-	} &>"${_Parent}"/host.out
+        # And these:
+        # shellcheck disable=SC2312
+        {
+            logInfo "uname -a = $(uname -a)"
+            logInfo "uname -m = $(uname -m)"
+            logInfo "uname -n = $(uname -n)"
+            logInfo "uname -o = $(uname -o)"
+            logInfo "uname -p = $(uname -p)"
+            logInfo "uname -r = $(uname -r)"
+            logInfo "uname -s = $(uname -s)"
+            logInfo "uname -v = $(uname -v)"
+        }
+    } &>"${_Parent}"/host.out
 }
 
 _recordTerminalCharacteristics() {
-	# recording output within parent directory $1
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 1
-	local -r _Parent=$1
+    # recording output within parent directory $1
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 1
+    local -r _Parent=$1
 
-	logInfo "Recording terminal characteristics"
-	{
-		# shellcheck disable=SC2030
-		local -rx NO_COLOR=defined
-		# shellcheck disable=SC2030
-		local -rx NO_TIME=defined
+    logInfo "Recording terminal characteristics"
+    {
+        # shellcheck disable=SC2030
+        local -rx NO_COLOR=defined
+        # shellcheck disable=SC2030
+        local -rx NO_TIME=defined
 
-		logInfo "Recording: declare -p | grep TERM ..."
-		declare -p | grep 'TERM'
-	} 2>&1 | _elide | _sanitize >"${_Parent}"/terminal.out
+        logInfo "Recording: declare -p | grep TERM ..."
+        declare -p | grep 'TERM'
+    } 2>&1 | _elide | _sanitize >"${_Parent}"/terminal.out
 }
 
 # shellcheck disable=SC2120
 _sanitize() {
-	# Filter sensitive details
-	# NO: called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 0
+    # Filter sensitive details
+    # NO: called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0
 
-	grep -v '_AUTH' | grep -v '_ID='
+    grep -v '_AUTH' | grep -v '_ID='
 }
 
 _shell() {
-	# Prepare to call function $2
-	# with all remaining arguments
-	# for shell $1
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 6 7
-	local -r _Shell=$1
-	local -r _Function=$2
-	shift 2
+    # Prepare to call function $2
+    # with all remaining arguments
+    # for shell $1
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 6 7
+    local -r _Shell=$1
+    local -r _Function=$2
+    shift 2
 
-	${_Function} "${_Shell}" "$@"
+    ${_Function} "${_Shell}" "$@"
 
-	return 0
+    return 0
 }
 
 _shells() {
-	# Prepare to call function $1
-	# with all remaining arguments
-	# for every shell
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 5 6
-	local -r _Function=$1
-	shift 1
+    # Prepare to call function $1
+    # with all remaining arguments
+    # for every shell
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 5 6
+    local -r _Function=$1
+    shift 1
 
-	_shell bash "${_Function}" "$@"
-	# TODO: _shell sh "${_Function}" "$@"
-	# TODO: _shell zsh "${_Function}" "$@"
+    _shell bash "${_Function}" "$@"
+    # TODO: _shell sh "${_Function}" "$@"
+    # TODO: _shell zsh "${_Function}" "$@"
 
-	return 0
+    return 0
 }
 
 _testCommand() {
-	# Test execution of command $7 in shell $1,
-	# configured for (non)interactive $2 and (non)login $3
-	# and any optional tracing $4 options,
-	# recording output within parent directory $5
-	# in a file having $6 in its name
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 7
-	local -r _Shell=$1
-	local -r _Interactive=$2
-	local -r _Login=$3
-	local -r _Tracing=$4
-	local -r _Parent=$5
-	local -r _Name=$6
-	local -r _Command="$7 ; exit 0"
+    # Test execution of command $7 in shell $1,
+    # configured for (non)interactive $2 and (non)login $3
+    # and any optional tracing $4 options,
+    # recording output within parent directory $5
+    # in a file having $6 in its name
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 7
+    local -r _Shell=$1
+    local -r _Interactive=$2
+    local -r _Login=$3
+    local -r _Tracing=$4
+    local -r _Parent=$5
+    local -r _Name=$6
+    local -r _Command="$7 ; exit 0"
 
-	local -r _Dir=${_Parent}/${_Shell}/${_Interactive}-${_Login}/command
-	[[ -e "${_Dir}" ]] || mkdir -p "${_Dir}"
-	local -r _File=${_Name}.out
+    local -r _Dir=${_Parent}/${_Shell}/${_Interactive}-${_Login}/command
+    [[ -e "${_Dir}" ]] || mkdir -p "${_Dir}"
+    local -r _File=${_Name}.out
 
-	local _Environment="HOME=${HOME}"
-	_Environment+=" COLORTERM=${COLORTERM}"
-	_Environment+=" LANG=${LANG}"
-	_Environment+=" MANPATH=${MANPATH}"
-	_Environment+=" NO_COLOR=defined"
-	_Environment+=" NO_TIME=defined"
-	_Environment+=" PATH=${PATH}"
-	_Environment+=" TERM=${TERM}"
-	_Environment+=" TERMINFO=${TERMINFO}"
-	_Environment+=" TERM_PROGRAM=${TERM_PROGRAM}"
-	_Environment+=" TERM_PROGRAM_VERSION=${TERM_PROGRAM_VERSION}"
-	_Environment+=" TMPDIR=${TMPDIR}"
-	[[ -v boIsDebugging ]] && _Environment+=" boIsDebugging=${boIsDebugging}"
-	[[ -v boIsTesting ]] && _Environment+=" boIsTesting=${boIsTesting}"
-	[[ -v boIsTracing ]] && _Environment+=" boIsTracing=${boIsTracing}"
-	[[ -v boNO ]] && _Environment+=" boNO=${boNO}"
+    local _Environment="HOME=${HOME}"
+    _Environment+=" COLORTERM=${COLORTERM}"
+    _Environment+=" LANG=${LANG}"
+    _Environment+=" MANPATH=${MANPATH}"
+    _Environment+=" NO_COLOR=defined"
+    _Environment+=" NO_TIME=defined"
+    _Environment+=" PATH=${PATH}"
+    _Environment+=" TERM=${TERM}"
+    _Environment+=" TERMINFO=${TERMINFO}"
+    _Environment+=" TERM_PROGRAM=${TERM_PROGRAM}"
+    _Environment+=" TERM_PROGRAM_VERSION=${TERM_PROGRAM_VERSION}"
+    _Environment+=" TMPDIR=${TMPDIR}"
+    [[ -v boIsDebugging ]] && _Environment+=" boIsDebugging=${boIsDebugging}"
+    [[ -v boIsTesting ]] && _Environment+=" boIsTesting=${boIsTesting}"
+    [[ -v boIsTracing ]] && _Environment+=" boIsTracing=${boIsTracing}"
+    [[ -v boNO ]] && _Environment+=" boNO=${boNO}"
 
-	local _Options
-	_Options=$(_translateOptions "${_Interactive}" "${_Login}" "${_Tracing}")
+    local _Options
+    _Options=$(_translateOptions "${_Interactive}" "${_Login}" "${_Tracing}")
 
-	logInfo "Testing command: env -i ... ${_Shell} ${_Options} '${_Command}'"
-	{
-		# shellcheck disable=SC2030,SC2031
-		local -rx NO_COLOR=defined
-		# shellcheck disable=SC2030,SC2031
-		local -rx NO_TIME=defined
+    logInfo "Testing command: env -i ... ${_Shell} ${_Options} '${_Command}'"
+    {
+        # shellcheck disable=SC2030,SC2031
+        local -rx NO_COLOR=defined
+        # shellcheck disable=SC2030,SC2031
+        local -rx NO_TIME=defined
 
-		logInfo "Testing command: env -i ... ${_Shell} ${_Options} '${_Command}'"
-		# TODO: Spread out environment over multiple lines
-		>&2 echo "Environment: ${_Environment}"
-		# shellcheck disable=SC2086,SC2090
-		env -i ${_Environment} \
-			${_Shell} ${_Options} \
-			"${_Command}"
-	} 2>&1 | _elide | _sanitize >"${_Dir}"/"${_File}"
+        logInfo "Testing command: env -i ... ${_Shell} ${_Options} '${_Command}'"
+        # TODO: Spread out environment over multiple lines
+        >&2 echo "Environment: ${_Environment}"
+        # shellcheck disable=SC2086,SC2090
+        env -i ${_Environment} \
+            ${_Shell} ${_Options} \
+            "${_Command}"
+    } 2>&1 | _elide | _sanitize >"${_Dir}"/"${_File}"
 }
 
 _testCommands() {
-	# Test execution of various commands across various shells and modes
-	# recording output within parent directory $1
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 1
-	local -r _Parent=$1
+    # Test execution of various commands across various shells and modes
+    # recording output within parent directory $1
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 1
+    local -r _Parent=$1
 
-	# FIX: Need a way to execute some commands in only 'non-non' mode
-	_shells _withoutTracing _testCommand "${_Parent}" 'test_sh_import' 'man -h'
+    # FIX: Need a way to execute some commands in only 'non-non' mode
+    _shells _withoutTracing _testCommand "${_Parent}" 'test_sh_import' 'man -h'
 
-	# Lighter stuff
-	# shellcheck disable=SC2016
-	# _shell zsh _withoutTracing _testCommand "${_Parent}" 'function' 'print -rl -- ${(k)functions}'
-	# _shell zsh _withoutTracing _testCommand "${_Parent}" 'setopt' 'setopt'
-	# _shell zsh _withoutTracing _testCommand "${_Parent}" 'unsetopt' 'unsetopt'
-	_shells _withoutTracing _testCommand "${_Parent}" 'alias' 'alias'
-	_shells _withoutTracing _testCommand "${_Parent}" 'declare-F' 'declare -F'
-	_shells _withoutTracing _testCommand "${_Parent}" 'declare-gx' 'declare -gx'
-	_shells _withoutTracing _testCommand "${_Parent}" 'declare-p' 'declare -p'
-	_shells _withoutTracing _testCommand "${_Parent}" 'do_nothing' 'echo nothing'
-	_shells _withoutTracing _testCommand "${_Parent}" 'export' 'export'
-	_shells _withoutTracing _testCommand "${_Parent}" 'readonly' 'readonly'
-	_shells _withoutTracing _testCommand "${_Parent}" 'set-o' 'set -o'
-	_shells _withoutTracing _testCommand "${_Parent}" 'shopt' 'shopt'
+    # Lighter stuff
+    # shellcheck disable=SC2016
+    # _shell zsh _withoutTracing _testCommand "${_Parent}" 'function' 'print -rl -- ${(k)functions}'
+    # _shell zsh _withoutTracing _testCommand "${_Parent}" 'setopt' 'setopt'
+    # _shell zsh _withoutTracing _testCommand "${_Parent}" 'unsetopt' 'unsetopt'
+    _shells _withoutTracing _testCommand "${_Parent}" 'alias' 'alias'
+    _shells _withoutTracing _testCommand "${_Parent}" 'declare-F' 'declare -F'
+    _shells _withoutTracing _testCommand "${_Parent}" 'declare-gx' 'declare -gx'
+    _shells _withoutTracing _testCommand "${_Parent}" 'declare-p' 'declare -p'
+    _shells _withoutTracing _testCommand "${_Parent}" 'do_nothing' 'echo nothing'
+    _shells _withoutTracing _testCommand "${_Parent}" 'export' 'export'
+    _shells _withoutTracing _testCommand "${_Parent}" 'readonly' 'readonly'
+    _shells _withoutTracing _testCommand "${_Parent}" 'set-o' 'set -o'
+    _shells _withoutTracing _testCommand "${_Parent}" 'shopt' 'shopt'
 
-	# Heavier stuff
-	_shells _withTracing _testCommand "${_Parent}" 'account_startup' 'echo account startup'
-	_shells _withoutTracing _testCommand "${_Parent}" 'doctor' 'doctor'
-	_shells _withoutTracing _testCommand "${_Parent}" 'show-startup' 'show-startup'
-	_shells _withoutTracing _testCommand "${_Parent}" 'standalone' 'standalone'
+    # Heavier stuff
+    _shells _withTracing _testCommand "${_Parent}" 'account_startup' 'echo account startup'
+    _shells _withoutTracing _testCommand "${_Parent}" 'doctor' 'doctor'
+    _shells _withoutTracing _testCommand "${_Parent}" 'show-startup' 'show-startup'
+    _shells _withoutTracing _testCommand "${_Parent}" 'standalone' 'standalone'
 
-	# Heaviest stuff
-	_shells _withoutTracing _testCommand "${_Parent}" 'import_ALL' "import ALL"
-	_shells _withoutTracing _testCommand "${_Parent}" 'import_logging' "import logging"
-	[[ -n "${_ScriptProject}" ]] && {
-		_shells _withoutTracing _testCommand "${_Parent}" 'project_as_executable' "${_ScriptProject}"
-		_shells _withoutTracing _testCommand "${_Parent}" 'project_via_bash' "bash ${_ScriptProject}"
-		_shells _withTracing _testCommand "${_Parent}" 'project_via_source' "source ${_ScriptProject}"
-	}
-	# NO: _shells _withoutTracing _testCommand "${_Parent}" 'build-wisp' 'build-wisp'
+    # Heaviest stuff
+    _shells _withoutTracing _testCommand "${_Parent}" 'import_ALL' "import ALL"
+    _shells _withoutTracing _testCommand "${_Parent}" 'import_logging' "import logging"
+    [[ -n "${_ScriptProject}" ]] && {
+        _shells _withoutTracing _testCommand "${_Parent}" 'project_as_executable' "${_ScriptProject}"
+        _shells _withoutTracing _testCommand "${_Parent}" 'project_via_bash' "bash ${_ScriptProject}"
+        _shells _withTracing _testCommand "${_Parent}" 'project_via_source' "source ${_ScriptProject}"
+    }
+    # NO: _shells _withoutTracing _testCommand "${_Parent}" 'build-wisp' 'build-wisp'
 
-	return 0
+    return 0
 }
 
 _testDirect() {
-	# Test direct (from the existing shell) execution of command $3,
-	# recording output within parent directory $1
-	# in a file having $2 in its name
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 3
-	local -r _Parent=$1
-	local -r _Name=$2
-	local -r _Command=$3
+    # Test direct (from the existing shell) execution of command $3,
+    # recording output within parent directory $1
+    # in a file having $2 in its name
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 3
+    local -r _Parent=$1
+    local -r _Name=$2
+    local -r _Command=$3
 
-	local -r _Dir=${_Parent}/direct
-	[[ -e "${_Dir}" ]] || mkdir -p "${_Dir}"
-	local -r _File=${_Name}.out
+    local -r _Dir=${_Parent}/direct
+    [[ -e "${_Dir}" ]] || mkdir -p "${_Dir}"
+    local -r _File=${_Name}.out
 
-	logInfo "Testing direct: '${_Command}'"
-	{
-		# shellcheck disable=SC2031
-		local -rx NO_COLOR=defined
-		# shellcheck disable=SC2031
-		local -rx NO_TIME=defined
-		# set -o verbose
-		# set -o functrace
-		# set -o xtrace
-		logInfo "Testing direct: '${_Command}'"
-		# logDebug "PATH='${PATH}'"
-		${_Command}
-	} 2>&1 | _elide | _sanitize >"${_Dir}"/"${_File}"
+    logInfo "Testing direct: '${_Command}'"
+    {
+        # shellcheck disable=SC2031
+        local -rx NO_COLOR=defined
+        # shellcheck disable=SC2031
+        local -rx NO_TIME=defined
+        # set -o verbose
+        # set -o functrace
+        # set -o xtrace
+        logInfo "Testing direct: '${_Command}'"
+        # logDebug "PATH='${PATH}'"
+        ${_Command}
+    } 2>&1 | _elide | _sanitize >"${_Dir}"/"${_File}"
 }
 
 _testSuite() {
-	# Run all tests
-	# recording output within parent directory $1
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 1
-	local -r _Parent=$1
+    # Run all tests
+    # recording output within parent directory $1
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 1
+    local -r _Parent=$1
 
-	# Recreate output directory subtree
-	[[ -d "${_Parent}" ]] && rm -fr "${_Parent}"
-	[[ -e "${_Parent}" ]] || mkdir -p "${_Parent}"
+    # Recreate output directory subtree
+    [[ -d "${_Parent}" ]] && rm -fr "${_Parent}"
+    [[ -e "${_Parent}" ]] || mkdir -p "${_Parent}"
 
-	_recordHostCharacteristics "${_Parent}"
-	_recordTerminalCharacteristics "${_Parent}"
+    _recordHostCharacteristics "${_Parent}"
+    _recordTerminalCharacteristics "${_Parent}"
 
-	_testCommands "${_Parent}"
-	_checkKeywords "${_Parent}"
+    _testCommands "${_Parent}"
+    _checkKeywords "${_Parent}"
 
-	# Lighter stuff
-	_testDirect "${_Parent}" 'alias' 'alias'
-	_testDirect "${_Parent}" 'declare-F' 'declare -F'
-	_testDirect "${_Parent}" 'declare-gx' 'declare -gx'
-	_testDirect "${_Parent}" 'declare-p' 'declare -p'
-	_testDirect "${_Parent}" 'do_nothing' 'echo nothing'
-	_testDirect "${_Parent}" 'export' 'export'
-	_testDirect "${_Parent}" 'test_sh_import' 'man -h'
-	_testDirect "${_Parent}" 'readonly' 'readonly'
-	_testDirect "${_Parent}" 'set-o' 'set -o'
-	_testDirect "${_Parent}" 'shopt' 'shopt'
+    # Lighter stuff
+    _testDirect "${_Parent}" 'alias' 'alias'
+    _testDirect "${_Parent}" 'declare-F' 'declare -F'
+    _testDirect "${_Parent}" 'declare-gx' 'declare -gx'
+    _testDirect "${_Parent}" 'declare-p' 'declare -p'
+    _testDirect "${_Parent}" 'do_nothing' 'echo nothing'
+    _testDirect "${_Parent}" 'export' 'export'
+    _testDirect "${_Parent}" 'test_sh_import' 'man -h'
+    _testDirect "${_Parent}" 'readonly' 'readonly'
+    _testDirect "${_Parent}" 'set-o' 'set -o'
+    _testDirect "${_Parent}" 'shopt' 'shopt'
 
-	# Heavier stuff
-	_testDirect "${_Parent}" 'doctor' 'doctor'
-	_testDirect "${_Parent}" 'show-startup' 'show-startup'
-	_testDirect "${_Parent}" 'standalone' 'standalone'
+    # Heavier stuff
+    _testDirect "${_Parent}" 'doctor' 'doctor'
+    _testDirect "${_Parent}" 'show-startup' 'show-startup'
+    _testDirect "${_Parent}" 'standalone' 'standalone'
 
-	# Heaviest stuff
-	# NO: _testDirect "${_Parent}" 'build-wisp' 'build-wisp'
-	_testDirect "${_Parent}" 'import_ALL' 'import ALL'
-	_testDirect "${_Parent}" 'import_logging' 'import logging'
-	[[ -n "${_ScriptProject}" ]] && {
-		_testDirect "${_Parent}" 'project_as_executable' "${_ScriptProject}"
-		_testDirect "${_Parent}" 'project_via_bash' "bash ${_ScriptProject}"
-		_testDirect "${_Parent}" 'project_via_source' "source ${_ScriptProject}"
-	}
+    # Heaviest stuff
+    # NO: _testDirect "${_Parent}" 'build-wisp' 'build-wisp'
+    _testDirect "${_Parent}" 'import_ALL' 'import ALL'
+    _testDirect "${_Parent}" 'import_logging' 'import logging'
+    [[ -n "${_ScriptProject}" ]] && {
+        _testDirect "${_Parent}" 'project_as_executable' "${_ScriptProject}"
+        _testDirect "${_Parent}" 'project_via_bash' "bash ${_ScriptProject}"
+        _testDirect "${_Parent}" 'project_via_source' "source ${_ScriptProject}"
+    }
 
-	return 0
+    return 0
 }
 
 _translateOptions() {
-	# Translate
-	# indicators for (non)interactive $1 and (non)login $2 shell modes
-	# plus any optional shell tracing options $3
-	# into their proper short-form shell options
-	# with a final 'c' for a command
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 3
-	local -r _Interactive=$1
-	local -r _Login=$2
-	local -r _Tracing=$3
+    # Translate
+    # indicators for (non)interactive $1 and (non)login $2 shell modes
+    # plus any optional shell tracing options $3
+    # into their proper short-form shell options
+    # with a final 'c' for a command
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 3
+    local -r _Interactive=$1
+    local -r _Login=$2
+    local -r _Tracing=$3
 
-	local _Options=-
-	[[ "${_Interactive}" == 'int' ]] && _Options+=i
-	[[ "${_Login}" == 'log' ]] && _Options+=l
-	[[ "${_Tracing}" != 'NONE' ]] && _Options+=${_Tracing}
-	_Options+=c
-	printf '%s' "${_Options}"
+    local _Options=-
+    [[ "${_Interactive}" == 'int' ]] && _Options+=i
+    [[ "${_Login}" == 'log' ]] && _Options+=l
+    [[ "${_Tracing}" != 'NONE' ]] && _Options+=${_Tracing}
+    _Options+=c
+    printf '%s' "${_Options}"
 }
 
 _withoutTracing() {
-	# Prepare to call function $2
-	# with all remaining arguments
-	# for shell $1
-	# withOUT shell options for tracing
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 5
-	local -r _Shell=$1
-	local -r _Function=$2
-	shift 2
+    # Prepare to call function $2
+    # with all remaining arguments
+    # for shell $1
+    # withOUT shell options for tracing
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 5
+    local -r _Shell=$1
+    local -r _Function=$2
+    shift 2
 
-	# Note that passing an empty string would result in a missing positional argument,
-	# so I pass 'NONE' instead and let the receiver handle it.
-	_modes "${_Shell}" "${_Function}" 'NONE' "$@"
+    # Note that passing an empty string would result in a missing positional argument,
+    # so I pass 'NONE' instead and let the receiver handle it.
+    _modes "${_Shell}" "${_Function}" 'NONE' "$@"
 }
 
 _withTracing() {
-	# Prepare to call function $2
-	# with all remaining arguments
-	# for shell $1
-	# with shell options for tracing
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 5
-	local -r _Shell=$1
-	local -r _Function=$2
-	shift 2
+    # Prepare to call function $2
+    # with all remaining arguments
+    # for shell $1
+    # with shell options for tracing
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 5
+    local -r _Shell=$1
+    local -r _Function=$2
+    shift 2
 
-	# Shell options for tracing:
-	#   Bash and Zsh:
-	#     v=verbose
-	#     x=xtrace
-	#   Bash only:
-	#     E=errtrace
-	#     T=functrace
-	if [[ "${_Shell}" == bash ]]; then
-		# _modes "${_Shell}" "${_Function}" vxET "$@"
-		_modes "${_Shell}" "${_Function}" vx "$@"
-		# _modes "${_Shell}" "${_Function}" x "$@"
-	else
-		_modes "${_Shell}" "${_Function}" vx "$@"
-		# _modes "${_Shell}" "${_Function}" x "$@"
-	fi
+    # Shell options for tracing:
+    #   Bash and Zsh:
+    #     v=verbose
+    #     x=xtrace
+    #   Bash only:
+    #     E=errtrace
+    #     T=functrace
+    if [[ "${_Shell}" == bash ]]; then
+        # _modes "${_Shell}" "${_Function}" vxET "$@"
+        _modes "${_Shell}" "${_Function}" vx "$@"
+        # _modes "${_Shell}" "${_Function}" x "$@"
+    else
+        _modes "${_Shell}" "${_Function}" vx "$@"
+        # _modes "${_Shell}" "${_Function}" x "$@"
+    fi
 }
 
 _main() {
-	# Test (again) my shell startup scripts, capturing the output
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 0
+    # Test (again) my shell startup scripts, capturing the output
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0
 
-	# Establish host characteristics
-	# shellcheck disable=SC2312
-	{
-		local -r _Arch=$(uname -m)
-		local -r _Host=$(hostname -s)
-		local -r _OsName=$(uname -s)
-		local -r _OsVersion=$(uname -r)
-		local -r _TerminalName=${TERM_PROGRAM}
-		local -r _TerminalVersion=${TERM_PROGRAM_VERSION}
-	}
+    # Establish host characteristics
+    # shellcheck disable=SC2312
+    {
+        local -r _Arch=$(uname -m)
+        local -r _Host=$(hostname -s)
+        local -r _OsName=$(uname -s)
+        local -r _OsVersion=$(uname -r)
+        local -r _TerminalName=${TERM_PROGRAM}
+        local -r _TerminalVersion=${TERM_PROGRAM_VERSION}
+    }
 
-	# Establish output directories
-	_Sub=${_Arch}
-	_Sub+=/${_Host}
-	_Sub+=/${_OsName}_${_OsVersion}
-	_Sub+=/${_TerminalName}_${_TerminalVersion}
-	local -r _Sub=${_Sub}
-	local -r _DirOut=${HOME}/out/actual/${_Sub}
+    # Establish output directories
+    _Sub=${USER}
+    _Sub+=/${_Arch}
+    _Sub+=/${_Host}
+    _Sub+=/${_OsName}_${_OsVersion}
+    _Sub+=/${_TerminalName}_${_TerminalVersion}
+    local -r _Sub=${_Sub}
+    local -r _DirOut=${HOME}/out/actual/${_Sub}
 
-	# Reconfigure shell for testing
-	configureShellForInteracting
-	local -rx boIsTesting=defined
+    # Reconfigure shell for testing
+    configureShellForInteracting
+    local -rx boIsTesting=defined
 
-	# local -rx boIsDebugging=defined
-	# local -rx boIsTracing=defined
+    # local -rx boIsDebugging=defined
+    # local -rx boIsTracing=defined
 
-	local _ScriptProject=${HOME}/repo/wip/GitHub/BriteOnyx/source_me.bash
-	# local _ScriptProject=
+    local _ScriptProject=${HOME}/repo/wip/GitHub/BriteOnyx/source_me.bash
+    # local _ScriptProject=
 
-	# Test with BriteOnyx
-	unset boNO
-	_testSuite "${_DirOut}/boYes"
+    # Test with BriteOnyx
+    unset boNO
+    _testSuite "${_DirOut}/boYes"
 
-	# Test without BriteOnyx
-	local -r boNO=defined
-	_testSuite "${_DirOut}/boNO"
+    # Test without BriteOnyx
+    local -r boNO=defined
+    _testSuite "${_DirOut}/boNO"
 
-	return 0
+    return 0
 }
 
 time _main "$@"

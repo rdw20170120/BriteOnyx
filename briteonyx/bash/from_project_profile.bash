@@ -3,6 +3,9 @@
 # vim: set ft=bash:
 set -euo pipefail
 
+# shellcheck disable=SC2034
+[[ -v boIsTesting ]] && declare -g boLogLevel=7
+
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 # shellcheck disable=SC2312
 source "$(cd "$(dirname "${BASH_SOURCE[0]-}")" && pwd -P)"/kickstart.bash
@@ -23,22 +26,23 @@ sourceRequiredScript "${boFramework}"/bash/from_project_profile.bash
 configureShellForInteracting
 
 ###################################################################################################
-# Execute project scripts when testing BriteOnyx
 if [[ -v boIsTesting ]]; then
-	logInfo "boIsTesting is defined, executing project scripts"
-	# NO: project-commit
-	# NO: project-pull
-	# NO: project-push
-	# NO: project-tag
-	# project-clean
-	# project-compile
-	# project-ctags
-	# project-doctor
-	# project-format
-	# project-generate
-	# project-lint
-	# project-quality
-	project-test
+    logWarn "boIsTesting is defined, executing project scripts"
+    # project-clean
+    # project-compile
+    # project-ctags
+    # project-doctor
+    # project-format
+    # project-generate
+    # project-lint
+    # project-quality
+    execute project-test
 
-	exit 0
+    # Note that some project scripts have side-effects unsuited for testing
+    # NO: project-commit
+    # NO: project-pull
+    # NO: project-push
+    # NO: project-tag
+
+    exit 0
 fi

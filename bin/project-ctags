@@ -6,15 +6,10 @@ set -euo pipefail
 ###################################################################################################
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 [[ -v boProjectHome ]] || {
-	>&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
-	exit 1
+    >&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
+    exit 1
 }
 source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
-
-###################################################################################################
-# Uncomment for debugging/development
-# boLogLevel=7
-# export boLogLevel
 
 # Dependencies:
 import filesystem/requireCommand
@@ -23,38 +18,38 @@ import filesystem/requireDirectoryIn
 ###################################################################################################
 
 _main() {
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 0
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0
 
-	logActivity 'Tagging project source files (using Universal CTags)'
+    logActivity 'Tagging project source files (using Universal CTags)'
 
-	requireCommand ctags
-	requireDirectoryIn boProjectHome
-	requireDirectoryIn boProjectDirTmp
+    requireCommand ctags
+    requireDirectoryIn boProjectHome
+    requireDirectoryIn boProjectDirTmp
 
-	# TODO: Consider eliminating log file
-	# shellcheck disable=SC2154
-	local -r FileLog=${boProjectDirTmp}/ctags.log
+    # TODO: Consider eliminating log file
+    # shellcheck disable=SC2154
+    local -r FileLog=${boProjectDirTmp}/ctags.log
 
-	# shellcheck disable=SC2154
-	execute ctags \
-		--exclude=.git \
-		--exclude=.gitignore \
-		--exclude=.ignore \
-		--exclude=.mailmap \
-		--exclude=tags \
-		--exclude=tmp \
-		--guess-language-eagerly \
-		--kinds-Sh=-h \
-		--languages=-JSON,-Markdown,-TOML \
-		--recurse=yes \
-		--verbose \
-		"${boProjectHome}" \
-		>/dev/null \
-		2>"${FileLog}"
+    # shellcheck disable=SC2154
+    execute ctags \
+        --exclude=.git \
+        --exclude=.gitignore \
+        --exclude=.ignore \
+        --exclude=.mailmap \
+        --exclude=tags \
+        --exclude=tmp \
+        --guess-language-eagerly \
+        --kinds-Sh=-h \
+        --languages=-JSON,-Markdown,-TOML \
+        --recurse=yes \
+        --verbose \
+        "${boProjectHome}" \
+        >/dev/null \
+        2>"${FileLog}"
 
-	logDone 'Project source files tagged'
-	return 0
+    logDone 'Project source files tagged'
+    return 0
 }
 
 _main "$@"
