@@ -35,8 +35,9 @@ _main() {
 
         if gitStatusIsClean "${boProjectHome}"; then
             execute git tag \
-                --annotate="'${_Tag}'" \
-                --message="'Tag ${_Tag}'"
+                --annotate \
+                --message="'Tag ${_Tag}'" \
+                "${_Tag}"
 
             logDone 'Repository tagged'
         else
