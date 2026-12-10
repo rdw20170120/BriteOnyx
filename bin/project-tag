@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1091
+# shellcheck disable=SC1091,SC2034
 # vim: set ft=bash:
 set -euo pipefail
+
+declare -g boLogLevel=7
 
 ###################################################################################################
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
