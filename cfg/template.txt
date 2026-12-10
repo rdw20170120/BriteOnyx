@@ -1,0 +1,15 @@
+####
+# Please see doc/ConventionalCommits.md for details
+#
+# Examples:
+#
+# chore(workflow): Update output from development workflow
+# doc(ToDo): Update `ToDo.md`
+# doc(git): Update Git commit template and/or conventions
+# feat(bash): Redesign BriteOnyx
+# fix(SCOPE): DESCRIPTION
+# perf(SCOPE): DESCRIPTION
+# refactor(SCOPE): DESCRIPTION
+# style(SCOPE): Adjust source for consistency and usability
+# test(SCOPE): DESCRIPTION
+####
