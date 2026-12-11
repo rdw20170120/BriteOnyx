@@ -8,7 +8,6 @@ requireBriteOnyx
 functionIsStable _log && return 0
 
 ###################################################################################################
-# TODO: Implement logOutput that logs the output of a command with arguments
 
 [[ -v boLogLevel ]] || declare -g boLogLevel=5
 

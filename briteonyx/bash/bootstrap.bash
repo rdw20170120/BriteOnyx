@@ -1,0 +1,249 @@
+#!/usr/bin/env bash
+# shellcheck disable=SC1090,SC2004,SC2034
+# vim: set ft=bash:
+set -euo pipefail
+
+[[ -v boIsTesting ]] && declare -gx boLogLevel=7
+
+_log() { >&2 printf '%s\n' "$1"; }
+logDebug() { _log "DEBUG: $1"; }
+logError() { _log "ERROR: $1"; }
+logInfo() { _log "INFO:  $1"; }
+logTrace() { _log "TRACE: $1"; }
+logWarn() { _log "WARN:  $1"; }
+
+logTrace "Running ${BASH_SOURCE[0]-}"
+
+###################################################################################################
+if [[ -v boNO ]]; then
+    logWarn "Found boNO defined, BriteOnyx is explicitly disabled"
+    return 0
+fi
+
+_requireToBeExecuted() {
+    # Require the calling script to be executed, NOT 'source'd
+    # $1 = name of executable (e.g., from "$0")
+    # $2 = pathname of calling script (e.g., from "${BASH_SOURCE[0]-}")
+    local -r Executable=$1
+    local -r Script=$2
+
+    if [[ -z "${Script}" ]]; then
+        abort "'BASH_SOURCE' is empty in script '${Executable}'"
+    fi
+    if [[ "${Script}" != "${Executable}" ]]; then
+        abort "Cannot 'source', MUST execute script '${Executable}'"
+    fi
+}
+
+_requireToBeSourced() {
+    # Require the calling script to be 'source'd, NOT executed
+    # $1 = name of executable (e.g., from "$0")
+    # $2 = pathname of calling script (e.g., from "${BASH_SOURCE[0]-}")
+    local -r Executable=$1
+    local -r Script=$2
+
+    if [[ "${Executable}" != bash ]]; then
+        [[ -v boIsDebugging ]] &&
+            logDebug "Executable '$0' is NOT 'bash' in '${Script}'"
+    fi
+    if [[ -z "${Script}" ]]; then
+        abort "'BASH_SOURCE' is empty in script '${Executable}'"
+    fi
+    if [[ "${Script}" == "${Executable}" ]]; then
+        abort "Cannot execute, MUST 'source' script '${Executable}'"
+    fi
+}
+
+abort() {
+    # Abort, with message $1 and optional error/exit/status code $2
+    # $1 = message to print
+    # $2 = error/exit/status code
+    local -r Message=$1
+    if (($# == 2)); then
+        local -ir Status=$2
+    else
+        local -ir Status=1
+    fi
+    # TODO: Test for codes too high?
+    if ((${Status} == 0)); then
+        logError "'abort' should NEVER be called with code '0'"
+        exit 1
+    elif ((${Status} < 0)); then
+        logError "'abort' should NEVER be called with a code < 0"
+        exit 1
+    fi
+    logError "Aborting (${Status}): ${Message}"
+    exit "${Status}"
+}
+
+abortOnFail() {
+    # Abort ONLY on failure of previous command
+    # $1 = error/exit/status code of previous command (from $?)
+    # $2 = message to print on fail (optional)
+    # NOTE: Use 'abort' when it is unconditional
+    if (($# < 1)) || ((2 < $#)); then
+        abort "'${FUNCNAME[0]}' requires 1-2 argument(s) instead of $#"
+    fi
+    local -ir Status=$1
+    if (($# == 2)); then
+        local -r Message=$2
+    else
+        local -r Message='Last command failed'
+    fi
+
+    if ((${Status} != 0)); then
+        abort "${Message}" ${Status}
+    fi
+}
+
+defined() {
+    # Acknowledge that function $2 was defined in script $1
+    # $1 = current script (from ${BASH_SOURCE[0]-})
+    # $2 = name of function that was just defined
+    local -r Script=$1
+    local -r Function=$2
+    local -r Flags=fx
+
+    # shellcheck disable=SC2086
+    declare -${Flags} ${Function} >/dev/null
+    [[ -v boIsDebugging ]] &&
+        logTrace "Defined ('${Flags}') '${Function}' in '${Script}'"
+}
+
+definedStable() {
+    # Acknowledge that function $2 was defined as "stable" in script $1
+    # $1 = current script (from ${BASH_SOURCE[0]-})
+    # $2 = name of function that was just defined
+    local -r Script=$1
+    local -r Function=$2
+    local -r Flags=frx
+
+    # shellcheck disable=SC2086
+    declare -${Flags} ${Function} >/dev/null
+    [[ -v boIsDebugging ]] &&
+        logTrace "Defined ('${Flags}') '${Function}' in '${Script}'"
+}
+
+executed() {
+    # Acknowledge that script was executed, verified from arguments
+    # $1 = current executable (from $0)
+    # $2 = current script name (from ${BASH_SOURCE[0]-})
+    local -r Executable=$1
+    local -r Script=$2
+
+    _requireToBeExecuted "${Executable}" "${Script}"
+    logTrace "Executed '${Script}'"
+    # TODO: configureShellForScripting
+}
+
+functionIsStable() {
+    # Return whether function $1 is stable,
+    # according to BriteOnyx 'import' convention
+    # $1 = function name
+    local Function=$1
+
+    # NOTE: A function is considered "stable" ONLY if it is defined AND 'readonly'
+    # If a function is NOT 'readonly', then it may be replaced (unstable)
+    # So stable replacements MUST 'declare' with at least the '-fr' flags
+    # shellcheck disable=SC2086
+    if declare -F | grep -w ${Function} >/dev/null; then
+        if declare -Fr | grep -w ${Function} >/dev/null; then
+            [[ -v boIsDebugging ]] &&
+                logDebug "Function '${Function}' is defined and stable"
+            return 0
+        else
+            [[ -v boIsDebugging ]] &&
+                logDebug "Function '${Function}' is defined but NOT stable"
+        fi
+    else
+        [[ -v boIsDebugging ]] &&
+            logWarn "Name '${Function}' is NOT recognized as a defined function"
+    fi
+
+    return 1
+}
+
+requireFile() {
+    # Require file $1
+    # $1 = pathname that is required to be a file
+    local _Pathname=$1
+
+    # _Pathname=$(absolute "${_Pathname}")
+    requirePathname "${_Pathname}"
+    [[ -f "${_Pathname}" ]] || abort "Missing file '${_Pathname}'"
+}
+
+requirePathname() {
+    # Require pathname $1
+    # $1 = pathname that is required to exist
+    local _Pathname=$1
+
+    # _Pathname=$(absolute "${_Pathname}")
+    [[ -e "${_Pathname}" ]] || abort "Missing pathname '${_Pathname}'"
+}
+
+requireScript() {
+    # Require script $1, invocable via 'source'
+    # $1 = pathname that is required to be a readable script file
+    local Pathname=$1
+
+    # Pathname=$(absolute "${Pathname}")
+    requireFile "${Pathname}"
+    [[ -r "${Pathname}" ]] || abort "Unreadable file '${Pathname}'"
+}
+
+sourceRequiredScript() {
+    # 'source' required script $1, with remaining arguments
+    # $1 = script pathname
+    local Script=$1
+    shift 1
+
+    # Script=$(absolute "${Script}")
+    requireScript "${Script}"
+    [[ -v boIsDebugging ]] &&
+        logTrace "Sourcing script '${Script}'"
+    source "${Script}" "$@"
+}
+
+sourced() {
+    # Acknowledge that script was sourced, verified from arguments
+    # $1 = current executable (from $0)
+    # $2 = current script name (from ${BASH_SOURCE[0]-})
+    local -r Executable=$1
+    local Script=$2
+
+    # Script=$(absolute "${Script}")
+    _requireToBeSourced "${Executable}" "${Script}"
+    [[ -v boIsDebugging ]] &&
+        logTrace "Sourced  script '${Script}'"
+    # configureShellForScripting
+}
+
+###################################################################################################
+# Define these functions, but do NOT declare them stable (readonly)
+defined "${BASH_SOURCE[0]-}" _log
+defined "${BASH_SOURCE[0]-}" _requireToBeExecuted
+defined "${BASH_SOURCE[0]-}" _requireToBeSourced
+defined "${BASH_SOURCE[0]-}" abort
+defined "${BASH_SOURCE[0]-}" abortOnFail
+defined "${BASH_SOURCE[0]-}" defined
+defined "${BASH_SOURCE[0]-}" definedStable
+defined "${BASH_SOURCE[0]-}" executed
+defined "${BASH_SOURCE[0]-}" functionIsStable
+defined "${BASH_SOURCE[0]-}" logDebug
+defined "${BASH_SOURCE[0]-}" logError
+defined "${BASH_SOURCE[0]-}" logInfo
+defined "${BASH_SOURCE[0]-}" logTrace
+defined "${BASH_SOURCE[0]-}" logWarn
+defined "${BASH_SOURCE[0]-}" requireFile
+defined "${BASH_SOURCE[0]-}" requirePathname
+defined "${BASH_SOURCE[0]-}" requireScript
+defined "${BASH_SOURCE[0]-}" sourceRequiredScript
+defined "${BASH_SOURCE[0]-}" sourced
+
+###################################################################################################
+# FIX: Install framework rather than hard-code it, after redesign
+boHome=${HOME}/repo/wip/GitHub/BriteOnyx
+boFramework=${boHome}/framework
+
+sourceRequiredScript "${boFramework}"/bash/entry_point.bash
