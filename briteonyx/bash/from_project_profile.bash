@@ -14,7 +14,7 @@ fi
 
 ###################################################################################################
 # shellcheck disable=SC2312
-source "$(cd "$(dirname "${BASH_SOURCE[0]-}")" && pwd -P)"/kickstart-r1.bash
+source "$(cd "$(dirname "${BASH_SOURCE[0]-}")" && pwd -P)"/kickstart-r2.bash
 
 ###################################################################################################
 # Establish project home directory
@@ -30,22 +30,12 @@ logDebug "boFramework=${boFramework}"
 ###################################################################################################
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash
 
-###################################################################################################
-if [[ -v boIsTesting ]]; then
-    logWarn "boIsTesting is defined, executing project scripts"
-    # project-clean
-    # project-compile
-    # project-ctags
-    # project-doctor
-    # project-format
-    # project-generate
-    # project-lint
-    # project-quality
-    execute project-test
-
-    # Note that some project scripts have side-effects unsuited for testing
-    # NO: project-commit
-    # NO: project-pull
-    # NO: project-push
-    # NO: project-tag
+if (($# > 0)); then
+    # I was given some arguments, execute them as a command
+    # For example,
+    # 'exit' while testing
+    # or a project script for one-off execution
+    set -o verbose
+    set -o xtrace
+    "$@"
 fi

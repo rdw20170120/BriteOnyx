@@ -26,14 +26,22 @@ fi
 _Script=$(cd "$(dirname "${BASH_SOURCE[0]-}")" && pwd -P)/briteonyx/bash/from_project_profile.bash
 if [[ -f "${_Script}" ]]; then
     # Order of Bash options matters (long first, short last)
-    # shellcheck disable=SC2037
-    _Cmd="bash --noprofile --rcfile ${_Script} -i"
+    _Cmd="bash --noprofile --rcfile ${_Script}"
+    if (($# > 0)); then
+        # Pass along any arguments provided, executing them as a command
+        _Cmd+="-c '$*'"
+    else
+        # Execute interactively, since no arguments were provided
+        _Cmd+="-i"
+    fi
     if [[ -v boIsTesting ]]; then
         >&2 echo "DEBUG: boIsTesting is defined, skipping 'exec'"
-        >&2 echo "TRACE: Launching subshell with script '${_Script}'"
+        >&2 echo "DEBUG: Launching subshell with script '${_Script}'"
+        >&2 echo "TRACE: Executing: ${_Cmd}"
         ${_Cmd}
     else
         >&2 echo "WARN: 'exec'ing into new shell with script '${_Script}'"
+        >&2 echo "TRACE: Executing: exec ${_Cmd}"
         exec ${_Cmd}
         # NOTE: In typical use, nothing past this line will execute due to 'exec'
     fi

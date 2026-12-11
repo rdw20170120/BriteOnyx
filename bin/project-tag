@@ -3,8 +3,6 @@
 # vim: set ft=bash:
 set -euo pipefail
 
-declare -g boLogLevel=7
-
 ###################################################################################################
 >&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
 [[ -v boProjectHome ]] || {
@@ -36,7 +34,7 @@ _main() {
         logActivity "Tagging Git repository as ${_Tag}"
 
         if gitStatusIsClean "${boProjectHome}"; then
-            execute2 git tag \
+            execute git tag \
                 --annotate \
                 --message="'Tag ${_Tag}'" \
                 "${_Tag}" \
@@ -49,7 +47,7 @@ _main() {
     else
         # shellcheck disable=SC2154
         logInfo "Existing Git tags on this repository: ${boProjectHome}"
-        execute2 git tag
+        execute git tag
     fi
 
     return 0

@@ -13,5 +13,5 @@ if [[ -v boNO ]]; then
 fi
 
 ###################################################################################################
-source "${boProjectHome}"/briteonyx/bash/kickstart-r1.bash
+source "${boProjectHome}"/briteonyx/bash/kickstart-r2.bash
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash
