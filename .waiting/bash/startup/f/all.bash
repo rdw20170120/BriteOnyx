@@ -16,7 +16,7 @@ source "$(parentOf "${BASH_SOURCE[0]}")"/machine.bash
 source "$(parentOf "${BASH_SOURCE[0]}")"/temp.bash
 
 ###################################################################################################
-: << 'DisabledContent'
+: <<'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

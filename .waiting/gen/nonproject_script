@@ -42,23 +42,23 @@ source "${boDirLib}"/showRan.bash
 logExecuting "${BASH_SOURCE[0]}"
 
 _main() {
-	executing "${BASH_SOURCE[0]}" "${FUNCNAME[0]}"
-	# TODO: DESCRIPTION
-	# TODO: requireArguments $# 0
-	# TODO: logArgument "$1" 1 'DESCRIPTION'
+    executing "${BASH_SOURCE[0]}" "${FUNCNAME[0]}"
+    # TODO: DESCRIPTION
+    # TODO: requireArguments $# 0
+    # TODO: logArgument "$1" 1 'DESCRIPTION'
 
-	logActivity 'DESCRIBE'
+    logActivity 'DESCRIBE'
 
-	# TODO: implement
+    # TODO: implement
 
-	logDone 'DESCRIBE'
-	return 0
+    logDone 'DESCRIBE'
+    return 0
 }
 
 _main "$@"
 
 ###################################################################################################
-: << 'DisabledContent'
+: <<'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

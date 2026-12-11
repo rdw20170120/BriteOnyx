@@ -44,18 +44,18 @@ declare -x PATH
 # TODO: separate MANPATH to its own script
 # TODO: Research whether I can remove some of Apple's MANPATH entries
 [[ -v boManOriginal ]] ||
-	boManOriginal=${MANPATH} &&
-	declare -x boManOriginal
+    boManOriginal=${MANPATH} &&
+    declare -x boManOriginal
 [[ -v boManNative ]] ||
-	boManNative=${boManOriginal} &&
-	declare -x boManNative
+    boManNative=${boManOriginal} &&
+    declare -x boManNative
 
 # Final MANPATH
 MANPATH=${boManNative}
 declare -x MANPATH
 
 ###################################################################################################
-: << 'DisabledContent'
+: <<'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

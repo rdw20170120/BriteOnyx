@@ -11,14 +11,14 @@ source "$(require "${boDirLib}"/requireDirectoryIn.bash)"
 source "$(require "${boDirLib}"/requireFileIn.bash)"
 
 if [[ ! -v boFileTemplateGit ]]; then
-	requireDirectoryIn XDG_CONFIG_HOME
-	boFileTemplateGit=${XDG_CONFIG_HOME}/git/template.txt
-	declare -x boFileTemplateGit
+    requireDirectoryIn XDG_CONFIG_HOME
+    boFileTemplateGit=${XDG_CONFIG_HOME}/git/template.txt
+    declare -x boFileTemplateGit
 fi
 requireFileIn boFileTemplateGit
 
 ###################################################################################################
-: << 'DisabledContent'
+: <<'DisabledContent'
 # TODO: Consider how I might address this commands
 alias git_branch_delete='git branch --delete'
 alias git_branch_list='git branch --list'

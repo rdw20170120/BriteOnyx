@@ -10,34 +10,34 @@ executed "$0" "${BASH_SOURCE[0]-}"
 ###################################################################################################
 
 _main() {
-	# Show logging examples
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 0
+    # Show logging examples
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0
 
-	# shellcheck disable=SC2034
-	local -r boLogLevel=7
+    # shellcheck disable=SC2034
+    local -r boLogLevel=7
 
-	logActivity "Showing logging"
+    logActivity "Showing logging"
 
-	logDebug "Temporarily overrode boLogLevel to show all message kinds"
-	logDebug "'boLogLevel=0' will disable all logging messages"
-	logDebug "'boLogLevel=5' is the default"
-	logDebug "'boLogLevel=7' will enable all logging messages"
-	logVariable boLogLevel
+    logDebug "Temporarily overrode boLogLevel to show all message kinds"
+    logDebug "'boLogLevel=0' will disable all logging messages"
+    logDebug "'boLogLevel=5' is the default"
+    logDebug "'boLogLevel=7' will enable all logging messages"
+    logVariable boLogLevel
 
-	logBad "(1) This is a BAD message (big failure)."
-	logError "(2) This is an error message."
-	logWarn "(3) This is a warning message."
-	logInfo "(4) This is an informational message."
-	logGood "(5) This is a GOOD message (big success)."
-	logTrace "(6) This is a tracing message."
-	logDebug "(7) This is a debugging message."
+    logBad "(1) This is a BAD message (big failure)."
+    logError "(2) This is an error message."
+    logWarn "(3) This is a warning message."
+    logInfo "(4) This is an informational message."
+    logGood "(5) This is a GOOD message (big success)."
+    logTrace "(6) This is a tracing message."
+    logDebug "(7) This is a debugging message."
 
-	logAction "For when a script executes some action, typically with significant side-effects"
-	logActivity "For when a script begins some activity"
-	logDone "For when a script successfully completes some activity"
+    logAction "For when a script executes some action, typically with significant side-effects"
+    logActivity "For when a script begins some activity"
+    logDone "For when a script successfully completes some activity"
 
-	return 0
+    return 0
 }
 
 _main "$@"

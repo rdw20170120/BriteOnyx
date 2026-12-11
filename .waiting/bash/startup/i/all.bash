@@ -20,7 +20,7 @@ source "$(parentOf "${BASH_SOURCE[0]}")"/nvim.bash
 source "$(parentOf "${BASH_SOURCE[0]}")"/rg.bash
 
 ###################################################################################################
-: << 'DisabledContent'
+: <<'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

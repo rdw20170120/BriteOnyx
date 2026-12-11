@@ -7,14 +7,14 @@ remember "${BASH_SOURCE[0]}"
 
 # shellcheck disable=SC2154
 if [[ "${boOS}" = macOS ]]; then
-	if [[ -v COLORTERM ]]; then
-		# Activate color for `ls` output on Apple macOS
-		export CLICOLOR=1
-	fi
+    if [[ -v COLORTERM ]]; then
+        # Activate color for `ls` output on Apple macOS
+        export CLICOLOR=1
+    fi
 fi
 
 ###################################################################################################
-: << 'DisabledContent'
+: <<'DisabledContent'
 # NOTE: I don't seem to need any of this.
 # Address it if I ever have a need.
 

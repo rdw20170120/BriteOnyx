@@ -18,20 +18,15 @@ import filesystem/requireDirectoryIn
 
 _formatBash() {
     # Format Bash source files in directory $1
+    # TODO: Consider implementing a mode using '--find'
+    # TODO: Test whether '--detect all' is necessary/useful
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 1
     local -r Directory=$1
 
     requireCommand shfmt
     requireDirectoryIn Directory
-    # TODO: consider configuring via EditorConfig
-    # TODO: consider `--simplify`
-    execute shfmt \
-        --apply-ignore \
-        --detect all \
-        --language-dialect bash \
-        --write \
-        "${Directory}"
+    execute shfmt --write "${Directory}"
 }
 
 _main() {

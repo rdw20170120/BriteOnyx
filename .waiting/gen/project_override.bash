@@ -10,7 +10,7 @@ logExecuting "${BASH_SOURCE[0]}"
 # since each executes in a new subshell
 
 ###############################################################################
-: << 'DisabledContent'
+: <<'DisabledContent'
 logDebug 'Overriding some configuration for this project for this Bash session'
 
 # Modify PATH for this project

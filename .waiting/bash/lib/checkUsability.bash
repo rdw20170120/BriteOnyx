@@ -5,7 +5,7 @@ set -EeTuo pipefail
 
 remember "${BASH_SOURCE[0]}"
 
->/dev/null declare -F checkUsability && return 0
+declare -F checkUsability >/dev/null && return 0
 
 _checkUsabilityAllowBoth() {
     # Show status of 'set' option $1, allowing both enabled or disabled

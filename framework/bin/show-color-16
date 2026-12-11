@@ -10,34 +10,34 @@ executed "$0" "${BASH_SOURCE[0]-}"
 ###################################################################################################
 
 _main() {
-	# Show 16-color palette in current terminal color theme
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 0
+    # Show 16-color palette in current terminal color theme
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0
 
-	logActivity "Showing 16-color palette for current theme, foreground/background"
-	logWarn "Note that some color combinations are not honored--and are altered--by the terminal"
+    logActivity "Showing 16-color palette for current theme, foreground/background"
+    logWarn "Note that some color combinations are not honored--and are altered--by the terminal"
 
-	requireCommand seq
-	requireCommand tput
+    requireCommand seq
+    requireCommand tput
 
-	local colors
-	local -r n=$(tput sgr0) # Reset to normal colors
-	for i in $(seq --separator ' ' 0 15); do
-		# shellcheck disable=SC2086,SC2155
-		local b=$(tput setab ${i})
-		local text=""
-		for j in $(seq --separator ' ' 0 15); do
-			# shellcheck disable=SC2086,SC2155
-			local f=$(tput setaf ${j})
-			# shellcheck disable=SC2086
-			printf -v colors '%02d/%02d' ${j} ${i}
-			text+="${b}${f}${colors} ${n}"
-		done
-		echo -e "${f}${b}${text}${n}"
-	done
+    local colors
+    local -r n=$(tput sgr0) # Reset to normal colors
+    for i in $(seq --separator ' ' 0 15); do
+        # shellcheck disable=SC2086,SC2155
+        local b=$(tput setab ${i})
+        local text=""
+        for j in $(seq --separator ' ' 0 15); do
+            # shellcheck disable=SC2086,SC2155
+            local f=$(tput setaf ${j})
+            # shellcheck disable=SC2086
+            printf -v colors '%02d/%02d' ${j} ${i}
+            text+="${b}${f}${colors} ${n}"
+        done
+        echo -e "${f}${b}${text}${n}"
+    done
 
-	logDone "Showed 16-color palette"
-	return 0
+    logDone "Showed 16-color palette"
+    return 0
 }
 
 _main "$@"

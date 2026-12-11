@@ -1,0 +1,29 @@
+#!/usr/bin/env cat
+# https://editorconfig.org
+
+# Root EditorConfig for this project Git repository
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_size = 4
+indent_style = space
+insert_final_newline = true
+max_line_length = 99
+spelling_language = en-US
+trim_trailing_whitespace = true
+
+[[bash]]
+# For 'shfmt'
+# DEPRECATED: keep_padding = false
+binary_next_line = false
+function_next_line = false
+minify = false
+shell_variant = bash
+simplify = false
+space_redirects = false
+switch_case_indent = false
+
+[*.md]
+max_line_length = 119

@@ -5,27 +5,27 @@ set -EeTuo pipefail
 
 remember "${BASH_SOURCE[0]}"
 
-if type gdircolors &> /dev/null; then
-	# shellcheck disable=SC2154
-	source "${boDirLib}"/logging.bash
-	source "${boDirLib}"/prepareToSourceOptional.bash
+if type gdircolors &>/dev/null; then
+    # shellcheck disable=SC2154
+    source "${boDirLib}"/logging.bash
+    source "${boDirLib}"/prepareToSourceOptional.bash
 
-	# NOTE: I manually copied and edited `dircolors-database-custom.out`
-	> "$(parentOf "${BASH_SOURCE[0]}")"/dircolors-LS_COLORS-custom.out gdircolors \
-		--bourne-shell \
-		"$(parentOf "${BASH_SOURCE[0]}")"/dircolors-database-custom.out
+    # NOTE: I manually copied and edited `dircolors-database-custom.out`
+    >"$(parentOf "${BASH_SOURCE[0]}")"/dircolors-LS_COLORS-custom.out gdircolors \
+        --bourne-shell \
+        "$(parentOf "${BASH_SOURCE[0]}")"/dircolors-database-custom.out
 
-	_Script="$(parentOf "${BASH_SOURCE[0]}")"/dircolors-LS_COLORS-custom.out
-	prepareToSourceOptional "${_Script}" && source "${_Script}"
+    _Script="$(parentOf "${BASH_SOURCE[0]}")"/dircolors-LS_COLORS-custom.out
+    prepareToSourceOptional "${_Script}" && source "${_Script}"
 
-	# Valid `$LS_COLORS` syntax for `gls` is invalid syntax for Apple macOS `ls`
-	# NO: export LSCOLORS="${LS_COLORS}"
+    # Valid `$LS_COLORS` syntax for `gls` is invalid syntax for Apple macOS `ls`
+    # NO: export LSCOLORS="${LS_COLORS}"
 else
-	logUnavailable gdircolors
+    logUnavailable gdircolors
 fi
 
 ###################################################################################################
-: << 'DisabledContent'
+: <<'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

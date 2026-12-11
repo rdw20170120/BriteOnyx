@@ -7,15 +7,15 @@ requireBriteOnyx
 functionIsStable forbidPathname && return 0
 
 forbidPathname() {
-	# Forbid pathname $1
-	# $1 = pathname that must not exist
-	requireArguments "${FUNCNAME[0]}" $# 1
-	local -r _Pathname=$1
+    # Forbid pathname $1
+    # $1 = pathname that must not exist
+    requireArguments "${FUNCNAME[0]}" $# 1
+    local -r _Pathname=$1
 
-	[[ -e "${_Pathname}" ]] &&
-		fail 1 "Forbidden pathname '${_Pathname}' exists"
+    [[ -e "${_Pathname}" ]] &&
+        fail 1 "Forbidden pathname '${_Pathname}' exists"
 
-	return 0
+    return 0
 }
 definedStable "${BASH_SOURCE[0]-}" forbidPathname
 

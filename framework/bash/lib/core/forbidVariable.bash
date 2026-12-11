@@ -7,17 +7,17 @@ requireBriteOnyx
 functionIsStable forbidVariable && return 0
 
 forbidVariable() {
-	# Forbid variable $1
-	# $1 = variable name that is forbidden
-	# TODO: Improve
-	requireArguments "${FUNCNAME[0]}" $# 1
-	local -r _Name=$1
+    # Forbid variable $1
+    # $1 = variable name that is forbidden
+    # TODO: Improve
+    requireArguments "${FUNCNAME[0]}" $# 1
+    local -r _Name=$1
 
-	local -r _Value=${!_Name:-undefined_variable}
-	[[ "${_Value}" != "undefined_variable" ]] &&
-		fail 1 "Forbidden variable '${_Name}' exists"
+    local -r _Value=${!_Name:-undefined_variable}
+    [[ "${_Value}" != "undefined_variable" ]] &&
+        fail 1 "Forbidden variable '${_Name}' exists"
 
-	return 0
+    return 0
 }
 definedStable "${BASH_SOURCE[0]-}" forbidVariable
 

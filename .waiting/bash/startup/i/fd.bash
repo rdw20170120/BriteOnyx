@@ -8,7 +8,7 @@ remember "${BASH_SOURCE[0]}"
 alias fd='fd --follow --hidden --ignore-vcs --one-file-system'
 
 ###################################################################################################
-: << 'DisabledContent'
+: <<'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

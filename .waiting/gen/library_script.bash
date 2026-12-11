@@ -8,7 +8,7 @@ set -EeTuo pipefail
 # export boLogLevel
 
 # Skip if already declared
->/dev/null declare -F FUNCTION_NAME && return 0
+declare -F FUNCTION_NAME >/dev/null && return 0
 
 remember "${BASH_SOURCE[0]}"
 

@@ -22,60 +22,60 @@ executed "$0" "${BASH_SOURCE[0]-}"
 
 # shellcheck disable=SC2120
 _build() {
-	# Build Wisp
-	# References 'boHomeWisp'
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 0
+    # Build Wisp
+    # References 'boHomeWisp'
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0
 
-	local -r _Dir=${HOME}/tmp/Wisp
+    local -r _Dir=${HOME}/tmp/Wisp
 
-	maybeDeleteDirectoryTree "${_Dir}"
-	maybeCreateDirectoryTree "${_Dir}"
-	execute cp -R "${boHomeWisp}"/ "${_Dir}"
-	execute chmod -R u+w "${_Dir}"
-	changeDirectoryIn _Dir
-	env -i PATH="${PATH}" sh -c 'pwd -P'
-	abortOnFail $? "from: env ..."
+    maybeDeleteDirectoryTree "${_Dir}"
+    maybeCreateDirectoryTree "${_Dir}"
+    execute cp -R "${boHomeWisp}"/ "${_Dir}"
+    execute chmod -R u+w "${_Dir}"
+    changeDirectoryIn _Dir
+    env -i PATH="${PATH}" sh -c 'pwd -P'
+    abortOnFail $? "from: env ..."
 
-	# logInfo "Listing directory"
-	# env -i PATH="${PATH}" sh -c 'ls -l'
-	# abortOnFail $? "from: env ..."
+    # logInfo "Listing directory"
+    # env -i PATH="${PATH}" sh -c 'ls -l'
+    # abortOnFail $? "from: env ..."
 
-	logInfo "Checking for make"
-	env -i PATH="${PATH}" sh -c 'which make'
-	abortOnFail $? "from: env ..."
+    logInfo "Checking for make"
+    env -i PATH="${PATH}" sh -c 'which make'
+    abortOnFail $? "from: env ..."
 
-	logInfo "Invoking make"
-	env -i PATH="${PATH}" sh -c 'make | tee make.log'
-	abortOnFail $? "from: env ..."
+    logInfo "Invoking make"
+    env -i PATH="${PATH}" sh -c 'make | tee make.log'
+    abortOnFail $? "from: env ..."
 
-	# logInfo "Invoking make test"
-	# env -i PATH="${PATH}" sh -c 'make test | tee make-test.log'
-	# abortOnFail $? "from: env ..."
+    # logInfo "Invoking make test"
+    # env -i PATH="${PATH}" sh -c 'make test | tee make-test.log'
+    # abortOnFail $? "from: env ..."
 
-	logInfo "Invoking wisp"
-	./wisp -c 'ls | wc -l'
-	abortOnFail $? "from: ./wisp ..."
+    logInfo "Invoking wisp"
+    ./wisp -c 'ls | wc -l'
+    abortOnFail $? "from: ./wisp ..."
 
-	return 0
+    return 0
 }
 
 _main() {
-	# Do some stand-alone stuff here, in a stand-alone way.
-	called "${FUNCNAME[0]}" "$@"
-	requireArguments "${FUNCNAME[0]}" $# 0
+    # Do some stand-alone stuff here, in a stand-alone way.
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0
 
-	sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/bash/install-source.bash \
-		Wisp v3.0.0 \
-		https://github.com/Hinikaa/wisp
-	# Installation script "returns" installed directory as boInstalledInto
-	# shellcheck disable=SC2154
-	local -r boHomeWisp=${boInstalledInto}
-	logDebug "boHomeWisp=${boHomeWisp}"
+    sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/bash/install-source.bash \
+        Wisp v3.0.0 \
+        https://github.com/Hinikaa/wisp
+    # Installation script "returns" installed directory as boInstalledInto
+    # shellcheck disable=SC2154
+    local -r boHomeWisp=${boInstalledInto}
+    logDebug "boHomeWisp=${boHomeWisp}"
 
-	_build
+    _build
 
-	return 0
+    return 0
 }
 
 _main "$@"

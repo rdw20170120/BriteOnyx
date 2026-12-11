@@ -17,17 +17,17 @@ remember "${BASH_SOURCE[0]}"
 # REF: https://ghostty.org/docs/features/theme
 # REF: https://iterm2colorschemes.com/
 
-if type ghostty &> /dev/null; then
-	# Set in `${XDG_CONFIG_HOME}/ghostty/config`:
-	# Reported by `ghostty +show-config` as `theme`
-	# TODO: Do I actually need this?  What do I need?
-	export boColorTheme='Solarized Dark Higher Contrast'
+if type ghostty &>/dev/null; then
+    # Set in `${XDG_CONFIG_HOME}/ghostty/config`:
+    # Reported by `ghostty +show-config` as `theme`
+    # TODO: Do I actually need this?  What do I need?
+    export boColorTheme='Solarized Dark Higher Contrast'
 else
-	logUnavailable ghostty
+    logUnavailable ghostty
 fi
 
 ###################################################################################################
-: << 'DisabledContent'
+: <<'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

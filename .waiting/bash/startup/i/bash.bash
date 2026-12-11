@@ -25,20 +25,20 @@ export HISTSIZE=500
 # and /etc/profile sources /etc/bash.bashrc.
 # TODO: Consider installing Bash completions via `brew`
 if shopt -oq posix; then
-	logWarn "Running in POSIX mode, so skipping Bash completions"
+    logWarn "Running in POSIX mode, so skipping Bash completions"
 else
-	source "${boDirLib}"/prepareToSourceOptional.bash
+    source "${boDirLib}"/prepareToSourceOptional.bash
 
-	_Script=/usr/share/bash-completion/bash_completion
-	if prepareToSourceOptional ${_Script}; then
-		source ${_Script}
-	else
-		_Script=/etc/bash_completion
-		if prepareToSourceOptional ${_Script}; then
-			source ${_Script}
-		fi
-	fi
-	unset _Script
+    _Script=/usr/share/bash-completion/bash_completion
+    if prepareToSourceOptional ${_Script}; then
+        source ${_Script}
+    else
+        _Script=/etc/bash_completion
+        if prepareToSourceOptional ${_Script}; then
+            source ${_Script}
+        fi
+    fi
+    unset _Script
 fi
 
 alias restart='exec bash'
@@ -46,7 +46,7 @@ alias retest='boLogLevel=6 bash -i; echo "Status = $?"'
 alias status='echo "Status = $?"'
 
 ###################################################################################################
-: << 'DisabledContent'
+: <<'DisabledContent'
 Troubleshooting Bash:
   set -o verbose; set -o xtrace
   # Code to troubleshoot

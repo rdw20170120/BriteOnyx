@@ -42,7 +42,7 @@ set -o monitor
 set -o errexit
 
 ###################################################################################################
-: << 'DisabledContent'
+: <<'DisabledContent'
 # Show Bash's currently-active short options: `printf %s\\n "$-"`
 # Show Bash's currently-active options: `set -o | grep -Fw on`
 
