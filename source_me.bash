@@ -29,10 +29,10 @@ if [[ -f "${_Script}" ]]; then
     _Cmd="bash --noprofile --rcfile ${_Script}"
     if (($# > 0)); then
         # Pass along any arguments provided, executing them as a command
-        _Cmd+="-c '$*'"
+        _Cmd+=" -c '$*'"
     else
         # Execute interactively, since no arguments were provided
-        _Cmd+="-i"
+        _Cmd+=" -i"
     fi
     if [[ -v boIsTesting ]]; then
         >&2 echo "DEBUG: boIsTesting is defined, skipping 'exec'"

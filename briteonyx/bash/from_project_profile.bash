@@ -31,11 +31,9 @@ logDebug "boFramework=${boFramework}"
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash
 
 if (($# > 0)); then
-    # I was given some arguments, execute them as a command
-    # For example,
+    # Arguments provided, execute them as a command
+    # For example:
     # 'exit' while testing
     # or a project script for one-off execution
-    set -o verbose
-    set -o xtrace
     "$@"
 fi
