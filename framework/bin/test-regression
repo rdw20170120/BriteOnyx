@@ -446,6 +446,15 @@ _testCommands() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
+    # Traced, with full logging
+    _shells _withTracing _testCommand 'account_startup' 'echo account startup'
+    [[ -n "${ScriptProject}" ]] && {
+        _shells _withTracing _testCommand 'project_via_source' "source ${ScriptProject} exit"
+    }
+
+    # Not traced, with production logging
+    declare -gx boLogLevel=6
+
     # Lighter stuff
     _shells _withoutTracing _testCommand 'alias' 'alias'
     _shells _withoutTracing _testCommand 'declare-F' 'declare -F'
@@ -463,7 +472,6 @@ _testCommands() {
     false && _shell zsh _withoutTracing _testCommand 'unsetopt' 'unsetopt'
 
     # Heavier stuff
-    _shells _withTracing _testCommand 'account_startup' 'echo account startup'
     _shells _withoutTracing _testCommand 'doctor' 'doctor'
     # FIX: Need a way to execute some commands in only 'non-non' mode
     _shells _withoutTracing _testCommand 'test_sh_import' 'man -h'
@@ -474,7 +482,6 @@ _testCommands() {
     [[ -n "${ScriptProject}" ]] && {
         _shells _withoutTracing _testCommand 'project_as_executable' "${ScriptProject}"
         _shells _withoutTracing _testCommand 'project_via_bash' "bash ${ScriptProject}"
-        _shells _withTracing _testCommand 'project_via_source' "source ${ScriptProject} exit"
     }
 
     # Last
@@ -525,11 +532,19 @@ _testSuite() {
     [[ -d "${Parent}" ]] && rm -fr "${Parent}"
     [[ -e "${Parent}" ]] || mkdir -p "${Parent}"
 
-    _recordHostCharacteristics
-    _recordTerminalCharacteristics
-
     _testCommands
     _checkKeywords
+
+    # Full logging
+    [[ -n "${ScriptProject}" ]] && {
+        _testDirect 'project_via_source' "source ${ScriptProject} exit"
+    }
+
+    # Production logging
+    declare -gx boLogLevel=6
+
+    _recordHostCharacteristics
+    _recordTerminalCharacteristics
 
     # Lighter stuff
     _testDirect 'alias' 'alias'
@@ -552,7 +567,6 @@ _testSuite() {
     [[ -n "${ScriptProject}" ]] && {
         _testDirect 'project_as_executable' "${ScriptProject}"
         _testDirect 'project_via_bash' "bash ${ScriptProject}"
-        _testDirect 'project_via_source' "source ${ScriptProject} exit"
     }
 
     # Last
@@ -658,7 +672,7 @@ _main() {
     local ScriptProject=${HOME}/repo/wip/GitHub/BriteOnyx/source_me.bash
     # local ScriptProject=
 
-    declare -grx boLogLevel=6
+    declare -gx boLogLevel=6
 
     # Test with BriteOnyx
     unset boNO

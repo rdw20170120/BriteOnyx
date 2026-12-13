@@ -5,6 +5,8 @@ set -euo pipefail
 
 sourced "$0" "${BASH_SOURCE[0]-}"
 
+functionIsStable called && return 0
+
 called() {
     # Acknowledge that function $1 was called with remaining arguments
     # $1 = function name from FUNCNAME[0]

@@ -5,6 +5,8 @@ set -euo pipefail
 
 sourced "$0" "${BASH_SOURCE[0]-}"
 
+functionIsStable configurePath && return 0
+
 configurePath() {
     # Configure PATH environment variable
 

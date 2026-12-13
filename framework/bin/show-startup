@@ -46,6 +46,9 @@ _main() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
+    # Allow search to fail if there is no matching data
+    set +o errexit
+
     command rg \
         --fixed-strings \
         --no-config \
@@ -61,6 +64,7 @@ _main() {
             --no-fixed-strings \
             'mode$' |
         sort --unique
+    return 0
 }
 
 if [[ -v boFramework ]]; then

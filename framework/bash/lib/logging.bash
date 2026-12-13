@@ -5,6 +5,8 @@ set -euo pipefail
 
 sourced "$0" "${BASH_SOURCE[0]-}"
 
+functionIsStable _log && return 0
+
 ###################################################################################################
 # Define essential variables
 

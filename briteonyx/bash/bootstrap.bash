@@ -3,22 +3,28 @@
 # vim: set ft=bash:
 set -euo pipefail
 
-_log() { printf '%s\n' "$1" >&2; }
-logDebug() { _log "DEBUG: $1"; }
-logError() { _log "ERROR: $1"; }
-logInfo() { _log "INFO:  $1"; }
-logTrace() { _log "TRACE: $1"; }
-logWarn() { _log "WARN:  $1"; }
-
-logTrace "Running ${BASH_SOURCE[0]-}"
+###################################################################################################
+# Capture incoming environment
+# NOTE: That it is not stable while redesigning and testing
+env | sort >"${HOME}"/initial.env
 
 ###################################################################################################
 # NOTE: The 'bo' prefix means "BriteOnyx",
 # and is intended as a namespace for the framework's variables
+echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 if [[ -v boNO ]]; then
-    logWarn "Found boNO defined, BriteOnyx is explicitly disabled"
+    echo "WARN: Found boNO defined, BriteOnyx is explicitly disabled" >&2
     return 0
 fi
+
+###################################################################################################
+[[ -v boLogLevel ]] || declare -gx boLogLevel=6
+
+_log() {
+    if (("$1" <= "${boLogLevel}")); then
+        printf '%s\n' "$2" >&2
+    fi
+}
 
 _requireToBeExecuted() {
     # Require the calling script to be executed, NOT 'source'd
@@ -157,6 +163,12 @@ functionIsStable() {
     return 1
 }
 
+logDebug() { _log 7 "DEBUG: $1"; }
+logError() { _log 3 "ERROR: $1"; }
+logInfo() { _log 6 "INFO:  $1"; }
+logTrace() { _log 8 "TRACE: $1"; }
+logWarn() { _log 4 "WARN:  $1"; }
+
 requireFile() {
     # Require file $1
     # $1 = pathname that is required to be a file
@@ -212,7 +224,7 @@ sourced() {
 }
 
 ###################################################################################################
-# Define these functions, but do NOT declare them stable (readonly)
+# Define these functions, but do NOT declare them stable
 defined "${BASH_SOURCE[0]-}" _log
 defined "${BASH_SOURCE[0]-}" _requireToBeExecuted
 defined "${BASH_SOURCE[0]-}" _requireToBeSourced
