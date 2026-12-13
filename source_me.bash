@@ -2,27 +2,28 @@
 # vim: set ft=bash:
 set -euo pipefail
 
->&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
+echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 
 ###################################################################################################
 # MUST be properly 'source'd, NOT executed
 if [[ -z "${BASH_SOURCE[0]-}" ]]; then
-    >&2 echo "ERROR: BASH_SOURCE[0] is empty in script '$0'"
+    echo "ERROR: BASH_SOURCE[0] is empty in script '$0'" >&2
     return 1
 fi
 if [[ "${BASH_SOURCE[0]-}" == "$0" ]]; then
-    >&2 echo "ERROR: Aborting, cannot execute, MUST source script '$0'"
+    echo "ERROR: Aborting, cannot execute, MUST source script '$0'" >&2
     exit 1
 fi
 
 ###################################################################################################
 if [[ -v boNO ]]; then
-    >&2 echo "WARN: Found boNO defined, BriteOnyx is explicitly disabled"
+    echo "WARN: Found boNO defined, BriteOnyx is explicitly disabled" >&2
     return 0
 fi
 
 ###################################################################################################
 # Launch a new interactive Bash shell, configured by the project's profile script
+# If we don't, the project's configuration may collide with the account's configuration
 _Script=$(cd "$(dirname "${BASH_SOURCE[0]-}")" && pwd -P)/briteonyx/bash/from_project_profile.bash
 if [[ -f "${_Script}" ]]; then
     # Order of Bash options matters (long first, short last)
@@ -35,17 +36,17 @@ if [[ -f "${_Script}" ]]; then
         _Cmd+=" -i"
     fi
     if [[ -v boIsTesting ]]; then
-        >&2 echo "DEBUG: boIsTesting is defined, skipping 'exec'"
-        >&2 echo "DEBUG: Launching subshell with script '${_Script}'"
-        >&2 echo "TRACE: Executing: ${_Cmd}"
+        echo "DEBUG: boIsTesting is defined, skipping 'exec'" >&2
+        echo "DEBUG: Launching subshell with script '${_Script}'" >&2
+        echo "TRACE: Executing: ${_Cmd}" >&2
         ${_Cmd}
     else
-        >&2 echo "WARN: 'exec'ing into new shell with script '${_Script}'"
-        >&2 echo "TRACE: Executing: exec ${_Cmd}"
+        echo "WARN: 'exec'ing into new shell with script '${_Script}'" >&2
+        echo "TRACE: Executing: exec ${_Cmd}" >&2
         exec ${_Cmd}
         # NOTE: In typical use, nothing past this line will execute due to 'exec'
     fi
 else
-    >&2 echo "ERROR: Missing script '${_Script}'"
+    echo "ERROR: Missing script '${_Script}'" >&2
     return 1
 fi

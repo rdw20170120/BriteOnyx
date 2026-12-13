@@ -3,9 +3,6 @@
 # vim: set ft=bash:
 set -euo pipefail
 
->&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
-source "${HOME}"/.config/briteonyx/bash/from_executable_script.bash
-
 ###################################################################################################
 # Note that I do NOT have a .bash_profile script
 # Note that I do NOT have a .profile script
@@ -39,12 +36,13 @@ source "${HOME}"/.config/briteonyx/bash/from_executable_script.bash
 # int non     Yes        NO    Yes      NO       NO
 # non log     Yes       Yes     NO     Yes      NO?
 # non non     Yes        NO     NO      NO       NO
-# NO? - Zsh does not seem to execute .zlogout in a noninteractive shell,
+# NO? - Zsh does not execute .zlogout in a noninteractive shell,
 # which seems surprising since it does execute .zlogin
 
 _main() {
     # Show information captured during shell startup
     # from execution of script ~/.config/bash/bin/retest
+    # Note that this must match what happens in 'test-regression' script
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
@@ -55,16 +53,18 @@ _main() {
         --no-heading \
         --no-ignore \
         --no-line-number \
-        --glob '**/command/account_startup.out' \
-        detected \
-        "${HOME}"/out |
+        --glob='**/command/account_startup.out' \
+        'detected' \
+        "${HOME}"/out/actual |
         command rg \
             --no-config \
             --no-fixed-strings \
-            ^DEBUG: |
+            'mode$' |
         sort --unique
-
-    return 0
 }
 
-_main "$@"
+if [[ -v boFramework ]]; then
+    executed "$0" "${BASH_SOURCE[0]-}"
+    import functionality
+    _main "$@"
+fi

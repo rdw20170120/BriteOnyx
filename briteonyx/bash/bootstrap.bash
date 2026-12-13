@@ -3,9 +3,7 @@
 # vim: set ft=bash:
 set -euo pipefail
 
-[[ -v boIsTesting ]] && declare -gx boLogLevel=7
-
-_log() { >&2 printf '%s\n' "$1"; }
+_log() { printf '%s\n' "$1" >&2; }
 logDebug() { _log "DEBUG: $1"; }
 logError() { _log "ERROR: $1"; }
 logInfo() { _log "INFO:  $1"; }
@@ -15,6 +13,8 @@ logWarn() { _log "WARN:  $1"; }
 logTrace "Running ${BASH_SOURCE[0]-}"
 
 ###################################################################################################
+# NOTE: The 'bo' prefix means "BriteOnyx",
+# and is intended as a namespace for the framework's variables
 if [[ -v boNO ]]; then
     logWarn "Found boNO defined, BriteOnyx is explicitly disabled"
     return 0
@@ -43,8 +43,7 @@ _requireToBeSourced() {
     local -r Script=$2
 
     if [[ "${Executable}" != bash ]]; then
-        [[ -v boIsDebugging ]] &&
-            logDebug "Executable '$0' is NOT 'bash' in '${Script}'"
+        logTrace "Executable '$0' is NOT 'bash' in '${Script}'"
     fi
     if [[ -z "${Script}" ]]; then
         abort "'BASH_SOURCE' is empty in script '${Executable}'"
@@ -106,8 +105,7 @@ defined() {
 
     # shellcheck disable=SC2086
     declare -${Flags} ${Function} >/dev/null
-    [[ -v boIsDebugging ]] &&
-        logTrace "Defined ('${Flags}') '${Function}' in '${Script}'"
+    logTrace "Defined ('${Flags}') '${Function}' in '${Script}'"
 }
 
 definedStable() {
@@ -120,8 +118,7 @@ definedStable() {
 
     # shellcheck disable=SC2086
     declare -${Flags} ${Function} >/dev/null
-    [[ -v boIsDebugging ]] &&
-        logTrace "Defined ('${Flags}') '${Function}' in '${Script}'"
+    logTrace "Defined ('${Flags}') '${Function}' in '${Script}'"
 }
 
 executed() {
@@ -148,16 +145,13 @@ functionIsStable() {
     # shellcheck disable=SC2086
     if declare -F | grep -w ${Function} >/dev/null; then
         if declare -Fr | grep -w ${Function} >/dev/null; then
-            [[ -v boIsDebugging ]] &&
-                logDebug "Function '${Function}' is defined and stable"
+            logTrace "Function '${Function}' is defined and stable"
             return 0
         else
-            [[ -v boIsDebugging ]] &&
-                logDebug "Function '${Function}' is defined but NOT stable"
+            logTrace "Function '${Function}' is defined but NOT stable"
         fi
     else
-        [[ -v boIsDebugging ]] &&
-            logWarn "Name '${Function}' is NOT recognized as a defined function"
+        logTrace "Name '${Function}' is NOT recognized as a defined function"
     fi
 
     return 1
@@ -200,8 +194,7 @@ sourceRequiredScript() {
 
     # Script=$(absolute "${Script}")
     requireScript "${Script}"
-    [[ -v boIsDebugging ]] &&
-        logTrace "Sourcing script '${Script}'"
+    logTrace "Sourcing script '${Script}'"
     source "${Script}" "$@"
 }
 
@@ -214,8 +207,7 @@ sourced() {
 
     # Script=$(absolute "${Script}")
     _requireToBeSourced "${Executable}" "${Script}"
-    [[ -v boIsDebugging ]] &&
-        logTrace "Sourced  script '${Script}'"
+    logTrace "Sourced  script '${Script}'"
     # configureShellForScripting
 }
 
