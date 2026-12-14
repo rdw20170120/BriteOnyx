@@ -101,6 +101,32 @@ abortOnFail() {
     fi
 }
 
+configureShellForInteracting() {
+    reportShellOptions
+
+    # Keep 'pipefail' enabled at all times
+    set -o pipefail
+
+    # NOTE: These are crucial to BriteOnyx design
+    set +o errexit
+    set +o nounset
+
+    reportShellOptions
+}
+
+configureShellForScripting() {
+    reportShellOptions
+
+    # Keep 'pipefail' enabled at all times
+    set -o pipefail
+
+    # NOTE: These are crucial to BriteOnyx design
+    set -o errexit
+    set -o nounset
+
+    reportShellOptions
+}
+
 defined() {
     # Acknowledge that function $2 was defined in script $1
     # $1 = current script (from ${BASH_SOURCE[0]-})
@@ -136,7 +162,7 @@ executed() {
 
     _requireToBeExecuted "${Executable}" "${Script}"
     logTrace "Executed '${Script}'"
-    # TODO: configureShellForScripting
+    configureShellForScripting
 }
 
 functionIsStable() {
@@ -168,6 +194,10 @@ logError() { _log 3 "ERROR: $1"; }
 logInfo() { _log 6 "INFO:  $1"; }
 logTrace() { _log 8 "TRACE: $1"; }
 logWarn() { _log 4 "WARN:  $1"; }
+
+reportShellOptions() {
+    logDebug "Shell options: \$-='$-' and SHELLOPTS='${SHELLOPTS}'"
+}
 
 requireFile() {
     # Require file $1
@@ -220,7 +250,7 @@ sourced() {
     # Script=$(absolute "${Script}")
     _requireToBeSourced "${Executable}" "${Script}"
     logTrace "Sourced  script '${Script}'"
-    # configureShellForScripting
+    configureShellForScripting
 }
 
 ###################################################################################################
@@ -230,6 +260,8 @@ defined "${BASH_SOURCE[0]-}" _requireToBeExecuted
 defined "${BASH_SOURCE[0]-}" _requireToBeSourced
 defined "${BASH_SOURCE[0]-}" abort
 defined "${BASH_SOURCE[0]-}" abortOnFail
+defined "${BASH_SOURCE[0]-}" configureShellForInteracting
+defined "${BASH_SOURCE[0]-}" configureShellForScripting
 defined "${BASH_SOURCE[0]-}" defined
 defined "${BASH_SOURCE[0]-}" definedStable
 defined "${BASH_SOURCE[0]-}" executed
@@ -239,6 +271,7 @@ defined "${BASH_SOURCE[0]-}" logError
 defined "${BASH_SOURCE[0]-}" logInfo
 defined "${BASH_SOURCE[0]-}" logTrace
 defined "${BASH_SOURCE[0]-}" logWarn
+defined "${BASH_SOURCE[0]-}" reportShellOptions
 defined "${BASH_SOURCE[0]-}" requireFile
 defined "${BASH_SOURCE[0]-}" requirePathname
 defined "${BASH_SOURCE[0]-}" requireScript
@@ -246,8 +279,10 @@ defined "${BASH_SOURCE[0]-}" sourceRequiredScript
 defined "${BASH_SOURCE[0]-}" sourced
 
 ###################################################################################################
+# if [[ -v boIsTesting ]]; then
 # FIX: Install framework rather than hard-code it, after redesign
 boHome=${HOME}/repo/wip/GitHub/BriteOnyx
 boFramework=${boHome}/framework
-
+# else
+# fi
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash

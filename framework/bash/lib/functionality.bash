@@ -19,6 +19,17 @@ called() {
     fi
 }
 
+logArgument() {
+    # Log argument with value $1, index $2, described as $3
+    # $1 = argument value
+    # $2 = argument positional index
+    # $3 = description of that value
+    if (($# != 3)); then
+        abort "'${FUNCNAME[0]}' requires 3 arguments instead of $#"
+    fi
+    logTrace "$2 $3 = '$1'"
+}
+
 requireArguments() {
     # Require that function $1 received expected number of arguments
     # $1 = function name (from FUNCNAME[0])
@@ -52,6 +63,7 @@ requireArguments() {
 }
 
 definedStable "${BASH_SOURCE[0]-}" called
+definedStable "${BASH_SOURCE[0]-}" logArgument
 definedStable "${BASH_SOURCE[0]-}" requireArguments
 
 # Dependencies:

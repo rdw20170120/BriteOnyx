@@ -3,44 +3,32 @@
 # vim: set ft=bash:
 set -euo pipefail
 
-# TODO: Refactor to something like 'shell.bash'
-
 sourced "$0" "${BASH_SOURCE[0]-}"
-functionIsStable configureShellForScripting && return 0
+functionIsStable execute && return 0
 
-configureShellForInteracting() {
-    reportShellOptions
+execute() {
+    # Execute command-with-arguments $@, with error handling
 
-    # Keep 'pipefail' enabled all the time
-    set -o pipefail
-
-    # NOTE: These are crucial to BriteOnyx design
-    set +o errexit
-    set +o nounset
-
-    reportShellOptions
+    logDebug "Executing: $*"
+    "$@" || abortOnFail $? "from: $*"
 }
 
-configureShellForScripting() {
-    reportShellOptions
+definedStable "${BASH_SOURCE[0]-}" execute
 
-    # Keep 'pipefail' enabled all the time
-    set -o pipefail
-
-    # NOTE: These are crucial to BriteOnyx design
-    set -o errexit
-    set -o nounset
-
-    reportShellOptions
-}
-
-reportShellOptions() {
-    logDebug "Shell options: \$-='$-' and SHELLOPTS='${SHELLOPTS}'"
-}
-
+# Declare these to be stable now, redefine them here as necessary
+# TODO: What about the rest of the 'bootstrap.bash' functions?
+definedStable "${BASH_SOURCE[0]-}" _requireToBeExecuted
+definedStable "${BASH_SOURCE[0]-}" _requireToBeSourced
+definedStable "${BASH_SOURCE[0]-}" abort
+definedStable "${BASH_SOURCE[0]-}" abortOnFail
 definedStable "${BASH_SOURCE[0]-}" configureShellForInteracting
 definedStable "${BASH_SOURCE[0]-}" configureShellForScripting
+definedStable "${BASH_SOURCE[0]-}" defined
+definedStable "${BASH_SOURCE[0]-}" definedStable
+definedStable "${BASH_SOURCE[0]-}" executed
+definedStable "${BASH_SOURCE[0]-}" functionIsStable
 definedStable "${BASH_SOURCE[0]-}" reportShellOptions
+definedStable "${BASH_SOURCE[0]-}" sourced
 
 # Dependencies:
 # import logging
