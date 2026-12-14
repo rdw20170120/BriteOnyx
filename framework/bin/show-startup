@@ -49,6 +49,8 @@ _main() {
     # Allow search to fail if there is no matching data
     set +o errexit
 
+    logActivity 'Showing Bash startup modes found in test output'
+
     command rg \
         --fixed-strings \
         --no-config \
@@ -64,7 +66,8 @@ _main() {
             --no-fixed-strings \
             'mode$' |
         sort --unique
-    return 0
+
+    logDone 'Showed Bash startup modes found in test output'
 }
 
 if [[ -v boFramework ]]; then

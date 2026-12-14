@@ -196,7 +196,7 @@ logTrace() { _log 8 "TRACE: $1"; }
 logWarn() { _log 4 "WARN:  $1"; }
 
 reportShellOptions() {
-    logDebug "Shell options: \$-='$-' and SHELLOPTS='${SHELLOPTS}'"
+    logTrace "Shell options: \$-='$-' and SHELLOPTS='${SHELLOPTS}'"
 }
 
 requireFile() {

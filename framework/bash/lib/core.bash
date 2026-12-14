@@ -9,7 +9,7 @@ functionIsStable execute && return 0
 execute() {
     # Execute command-with-arguments $@, with error handling
 
-    logDebug "Executing: $*"
+    logAction "Executing: $*"
     "$@" || abortOnFail $? "from: $*"
 }
 

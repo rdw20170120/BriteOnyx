@@ -100,6 +100,18 @@ isTracing() {
     ((boLogLevel >= 8))
 }
 
+logAction() {
+    # Log message $1 about a script action
+    # $1 = message
+    logInfo "$1"
+}
+
+logActivity() {
+    # Log message $1 about a script activity
+    # $1 = message
+    logInfo "$1..."
+}
+
 logBad() {
     # Log message $1 at BAD severity level
     # $1 = message to log
@@ -118,18 +130,41 @@ logGood() {
     _log "$1" "G" 5 "${_boColorGood}"
 }
 
+logValue() {
+    # Log the value $1 described as $2
+    # $1 = value to log
+    # $2 = description of that value
+    logDebug "'$2' = '$1'"
+}
+
+logVariable() {
+    # Log the name and value of variable $1
+    # $1 = name of variable to log
+    local -r Name=$1
+
+    requireVariable "${Name}"
+    logValue "${!Name}" "${Name}"
+}
+
 definedStable "${BASH_SOURCE[0]-}" _log
 definedStable "${BASH_SOURCE[0]-}" isTracing
+definedStable "${BASH_SOURCE[0]-}" logAction
+definedStable "${BASH_SOURCE[0]-}" logActivity
 definedStable "${BASH_SOURCE[0]-}" logBad
 definedStable "${BASH_SOURCE[0]-}" logDebug
+definedStable "${BASH_SOURCE[0]-}" logDone
 definedStable "${BASH_SOURCE[0]-}" logError
 definedStable "${BASH_SOURCE[0]-}" logGood
 definedStable "${BASH_SOURCE[0]-}" logInfo
 definedStable "${BASH_SOURCE[0]-}" logTrace
+definedStable "${BASH_SOURCE[0]-}" logValue
+definedStable "${BASH_SOURCE[0]-}" logVariable
 definedStable "${BASH_SOURCE[0]-}" logWarn
 
 # Dependencies:
-# TODO: requireCommand date
+import requireCommand
+import requireVariable
+requireCommand date
 
 ###################################################################################################
 # We are imitating Syslog, to some degree.

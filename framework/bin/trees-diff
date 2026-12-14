@@ -3,11 +3,7 @@
 # vim: set ft=bash:
 set -euo pipefail
 
->&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
-source "${HOME}"/.config/briteonyx/bash/from_executable_script.bash
-executed "$0" "${BASH_SOURCE[0]-}"
-
-###################################################################################################
+# TODO: Rename to reflect that this script checks that Dir2 is a clone (plus) of Dir1
 
 _compare() {
     # Compare file contents of directories $1 & $2, recursively
@@ -16,8 +12,6 @@ _compare() {
     requireArguments "${FUNCNAME[0]}" $# 2
     logArgument "$1" 1 'first directory'
     logArgument "$2" 2 'second directory'
-
-    requireCommand diff
 
     requireDirectory "$1"
     requireDirectory "$2"
@@ -29,32 +23,30 @@ _compare() {
     # FIX: This glob fails on an empty directory (since I changed my shell options for globbing)
     for Node in "$1"/*; do
         logDebug "Found node:  ${Node}"
-        Base=$(baseOf "${Node}")
+        Base=$(basename "${Node}")
         if [[ -d "${Node}" ]]; then
             logDebug "Found directory:  ${Node}"
             if [[ -d "$2/${Base}" ]]; then
                 _compare "$1/${Base}" "$2/${Base}"
                 logDebug "Directories match:  $1/${Base} & $2/${Base}"
             else
-                fail 1 "Unmatched directory:  $1/${Base}"
+                abort "Unmatched directory:  $1/${Base}"
             fi
         elif [[ -f "${Node}" ]]; then
             logDebug "Found file:  ${Node}"
             if [[ -f "$2/${Base}" ]]; then
                 if ! diff "$1/${Base}" "$2/${Base}" >/dev/null; then
-                    fail 1 "Files differ:  $1/${Base} & $2/${Base}"
+                    abort "Files differ:  $1/${Base} & $2/${Base}"
                 else
                     logDebug "Files match:  $1/${Base} & $2/${Base}"
                 fi
             else
-                fail 1 "Unmatched file:  $1/${Base}"
+                abort "Unmatched file:  $1/${Base}"
             fi
         else
-            fail 99 "Found unrecognized node:  ${Node}"
+            abort "Found unrecognized node:  ${Node}" 99
         fi
     done
-
-    return 0
 }
 
 _parseArguments() {
@@ -62,7 +54,6 @@ _parseArguments() {
     called "${FUNCNAME[0]}" "$@"
     # NO: requireArguments $# 0
 
-    logTrace "Received $# command-line argument(s):  $*"
     if (($# == 0)); then
         _showUsage
     else
@@ -80,25 +71,22 @@ _parseArguments() {
                     Dir2=$1
                     logInfo "DIRECTORY2 = ${Dir2}"
                 else
-                    fail 1 "Extra positional arguments:  $*"
+                    abort "Extra positional arguments:  $*"
                 fi
                 shift
                 ;;
             esac
         done
     fi
-
-    return 0
 }
 
 # shellcheck disable=SC2120
 _showUsage() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
-    requireCommand cat
 
     logWarn "Usage:  trees-diff [OPTION...] DIRECTORY1 DIRECTORY2"
-    # TODO: Add version
+    # TODO: Show version of BriteOnyx
     cat <<'USAGE'
   Compare file contents in DIRECTORY1 & DIRECTORY2 trees, recursively
 
@@ -117,24 +105,28 @@ _showUsage() {
      1 -> Differences were found
     >1 -> An error occurred
 USAGE
-
-    return 0
 }
 
 _main() {
-    # NO: requireArguments "${FUNCNAME[0]}" $# 0
+    called "${FUNCNAME[0]}" "$@"
+    # NO: requireArguments "${FUNCNAME[0]}" $# 2
     local Dir1=
     local Dir2=
-    called "${FUNCNAME[0]}" "$@"
     _parseArguments "$@"
 
     [[ -n "${Dir1}" ]] && [[ -n "${Dir2}" ]] && {
         logActivity "Comparing file contents in two directory trees"
         _compare "${Dir1}" "${Dir2}"
-        logDone "Directory trees have same contents, no differences found."
+        logDone "Directory trees have same contents, no differences found"
     }
-
-    return 0
 }
 
-_main "$@"
+if [[ -v boFramework ]]; then
+    executed "$0" "${BASH_SOURCE[0]-}"
+    import functionality
+    requireCommand basename
+    requireCommand cat
+    requireCommand diff
+    import requireDirectory
+    _main "$@"
+fi

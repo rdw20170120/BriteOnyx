@@ -3,11 +3,7 @@
 # vim: set ft=bash:
 set -euo pipefail
 
->&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
-source "${HOME}"/.config/briteonyx/bash/from_executable_script.bash
-executed "$0" "${BASH_SOURCE[0]-}"
-
-###################################################################################################
+# TODO: Change output to match 'show-color-16'
 
 _main() {
     # Show 256-color palette in current terminal color theme
@@ -16,15 +12,13 @@ _main() {
     # $3 = optional maximum background color index (at most 255)
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0 3
+    # TODO: logArgument
     local -r text=${1:-Hello world!}
     local -r min=${2:-0}
     local -r max=${3:-255}
 
-    logActivity "Showing 256-color palette for current theme, foreground/background"
-    logWarn "Note that some color combinations are not honored--and are altered--by the terminal"
-
-    requireCommand seq
-    requireCommand tput
+    logActivity 'Showing 256-color palette for current theme (foreground/background)'
+    logWarn 'Note that some color combinations are not honored--and are altered--by the terminal'
 
     local -r n=$(tput sgr0) # Reset to normal colors
     # shellcheck disable=SC2086
@@ -38,7 +32,13 @@ _main() {
         done
     done
 
-    logDone "Showed 256-color palette"
+    logDone 'Showed 256-color palette'
 }
 
-_main "$@"
+if [[ -v boFramework ]]; then
+    executed "$0" "${BASH_SOURCE[0]-}"
+    import functionality
+    requireCommand seq
+    requireCommand tput
+    _main "$@"
+fi

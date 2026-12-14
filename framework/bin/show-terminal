@@ -3,11 +3,8 @@
 # vim: set ft=bash:
 set -euo pipefail
 
->&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
-source "${HOME}"/.config/briteonyx/bash/from_executable_script.bash
-executed "$0" "${BASH_SOURCE[0]-}"
-
-###################################################################################################
+# TODO: Add hexadecimal values to output
+# TODO: Right-align numbers in output
 
 _describeColor() {
     # Write a line describing a terminal color
@@ -21,8 +18,6 @@ _describeColor() {
     # TODO: logArgument "$1" 1 'DESCRIPTION'
     # TODO: logArgument "$1" 1 'DESCRIPTION'
     # TODO: logArgument "$1" 1 'DESCRIPTION'
-
-    requireCommand tput
 
     local -r Normal=$(tput sgr0)
     local -r Postfix="$3"
@@ -38,16 +33,12 @@ _main() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
-    requireCommand ghostty
-    requireCommand rg
-    requireCommand tput
-    requireCommand tset
-
     # Temporarily override logging level
     # shellcheck disable=SC2034
-    local -r boLogLevel=7
+    # TODO: Call a new function to set logging level to AT LEAST Debug
+    local -grx boLogLevel=7
 
-    logActivity 'Showing terminal'
+    logActivity 'Showing terminal characteristics'
 
     logInfo 'Terminal identification:'
     logVariable COLORTERM
@@ -55,9 +46,10 @@ _main() {
     logVariable TERM_PROGRAM
     logValue "$(tput longname)" 'tput longname'
     logValue "$(tset -q)" 'tset -q'
+    # TODO: Check for current terminal and show more as appropriate
     logValue "$(ghostty +show-config | rg theme)" 'Ghostty theme'
 
-    logInfo 'Current 16-color palette:'
+    logInfo 'Current 16-color (foreground) palette:'
     _describeColor 0 30 'black'
     _describeColor 1 31 'dark red'
     _describeColor 2 32 'dark green'
@@ -74,6 +66,17 @@ _main() {
     _describeColor 13 95 'light magenta'
     _describeColor 14 96 'light cyan'
     _describeColor 15 97 'light gray'
+
+    logInfo "Execute 'show-color-16' and/or 'show-color-256' to see more about the palette"
+    logDone 'Showed terminal characteristics'
 }
 
-_main "$@"
+if [[ -v boFramework ]]; then
+    executed "$0" "${BASH_SOURCE[0]-}"
+    import functionality
+    requireCommand ghostty
+    requireCommand rg
+    requireCommand tput
+    requireCommand tset
+    _main "$@"
+fi
