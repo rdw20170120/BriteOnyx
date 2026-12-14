@@ -10,9 +10,7 @@ declare -grx boFrameworkPath
 declare -grx boFramework
 
 sourceRequiredScript "${boFramework}"/bash/import.bash
-
 import core
-import logging
-configurePath
+configureShellForScripting
 
 logDone "Successfully activated BriteOnyx for framework '${boFramework}'"

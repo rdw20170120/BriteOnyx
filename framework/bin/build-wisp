@@ -27,13 +27,13 @@ _build() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
-    local -r _Dir=${HOME}/tmp/Wisp
+    local -r Dir=${HOME}/tmp/Wisp
 
-    maybeDeleteDirectoryTree "${_Dir}"
-    maybeCreateDirectoryTree "${_Dir}"
-    execute cp -R "${boHomeWisp}"/ "${_Dir}"
-    execute chmod -R u+w "${_Dir}"
-    changeDirectoryIn _Dir
+    maybeDeleteDirectoryTree "${Dir}"
+    maybeCreateDirectoryTree "${Dir}"
+    execute cp -R "${boHomeWisp}"/ "${Dir}"
+    execute chmod -R u+w "${Dir}"
+    changeDirectoryIn Dir
     env -i PATH="${PATH}" sh -c 'pwd -P'
     abortOnFail $? "from: env ..."
 
@@ -56,8 +56,6 @@ _build() {
     logInfo "Invoking wisp"
     ./wisp -c 'ls | wc -l'
     abortOnFail $? "from: ./wisp ..."
-
-    return 0
 }
 
 _main() {
@@ -74,8 +72,6 @@ _main() {
     logDebug "boHomeWisp=${boHomeWisp}"
 
     _build
-
-    return 0
 }
 
 _main "$@"

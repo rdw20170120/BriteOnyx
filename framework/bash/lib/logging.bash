@@ -4,7 +4,6 @@
 set -euo pipefail
 
 sourced "$0" "${BASH_SOURCE[0]-}"
-
 functionIsStable _log && return 0
 
 ###################################################################################################
@@ -41,25 +40,25 @@ _log() {
     if (($# != 4)); then
         abort "'${FUNCNAME[0]}' requires 4 arguments instead of $#"
     fi
-    local -r _Text="$1"
-    local -r _severity="$2"
-    local -ir _Level="$3"
-    local -r _Control="$4"
+    local -r Text="$1"
+    local -r Severity="$2"
+    local -ir Level="$3"
+    local -r Control="$4"
 
-    if (("${_Level}" <= "${boLogLevel}")); then
+    if (("${Level}" <= "${boLogLevel}")); then
         if [[ -v NO_TIME ]]; then
-            local -r _Timestamp=NO_TIME
+            local -r Timestamp=NO_TIME
         else
             # TODO: Implement a "time" module
             # shellcheck disable=SC2312
-            local -r _Timestamp=$(date -u +"%Y%m%d %H%M%SZ")
+            local -r Timestamp=$(date -u +"%Y%m%d %H%M%SZ")
         fi
-        local -r _Output="${_Timestamp} ${_severity}| ${_Text}"
+        local -r Output="${Timestamp} ${Severity}| ${Text}"
         if [[ -v NO_COLOR ]]; then
-            echo "${_Output}" >&2
+            printf '%s\n' "${Output}" >&2
         else
             # TODO: Consider displaying prefix in a different color
-            echo "${_Control}${_Output}${_boColorReset}" >&2
+            printf '%s\n' "${Control}${Output}${_boColorReset}" >&2
         fi
     fi
 }
@@ -119,7 +118,6 @@ logGood() {
     _log "$1" "G" 5 "${_boColorGood}"
 }
 
-###################################################################################################
 definedStable "${BASH_SOURCE[0]-}" _log
 definedStable "${BASH_SOURCE[0]-}" isTracing
 definedStable "${BASH_SOURCE[0]-}" logBad
@@ -129,6 +127,9 @@ definedStable "${BASH_SOURCE[0]-}" logGood
 definedStable "${BASH_SOURCE[0]-}" logInfo
 definedStable "${BASH_SOURCE[0]-}" logTrace
 definedStable "${BASH_SOURCE[0]-}" logWarn
+
+# Dependencies:
+# TODO: requireCommand date
 
 ###################################################################################################
 # We are imitating Syslog, to some degree.

@@ -36,8 +36,6 @@ _main() {
     logAction "For when a script executes some action, typically with significant side-effects"
     logActivity "For when a script begins some activity"
     logDone "For when a script successfully completes some activity"
-
-    return 0
 }
 
 _main "$@"

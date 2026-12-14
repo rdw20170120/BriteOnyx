@@ -11,7 +11,7 @@ env | sort >"${HOME}"/initial.env
 ###################################################################################################
 # NOTE: The 'bo' prefix means "BriteOnyx",
 # and is intended as a namespace for the framework's variables
-echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
+# echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 if [[ -v boNO ]]; then
     echo "WARN: Found boNO defined, BriteOnyx is explicitly disabled" >&2
     return 0
@@ -172,20 +172,20 @@ logWarn() { _log 4 "WARN:  $1"; }
 requireFile() {
     # Require file $1
     # $1 = pathname that is required to be a file
-    local _Pathname=$1
+    local Pathname=$1
 
-    # _Pathname=$(absolute "${_Pathname}")
-    requirePathname "${_Pathname}"
-    [[ -f "${_Pathname}" ]] || abort "Missing file '${_Pathname}'"
+    # Pathname=$(absolute "${Pathname}")
+    requirePathname "${Pathname}"
+    [[ -f "${Pathname}" ]] || abort "Missing file '${Pathname}'"
 }
 
 requirePathname() {
     # Require pathname $1
     # $1 = pathname that is required to exist
-    local _Pathname=$1
+    local Pathname=$1
 
-    # _Pathname=$(absolute "${_Pathname}")
-    [[ -e "${_Pathname}" ]] || abort "Missing pathname '${_Pathname}'"
+    # Pathname=$(absolute "${Pathname}")
+    [[ -e "${Pathname}" ]] || abort "Missing pathname '${Pathname}'"
 }
 
 requireScript() {

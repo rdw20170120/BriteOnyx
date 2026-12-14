@@ -23,10 +23,14 @@ import() {
         logTrace "Function '${Name}' is stable, NOT attempting to import a replacement"
     else
         _maybeSource "${boFramework}"/bash/lib/"${Name}".bash ||
+            _maybeSource "${boFramework}"/bash/lib/filesystem/"${Name}".bash ||
             abortOnFail $? "Could not import for name '${Name}'"
     fi
 }
 
-###################################################################################################
 definedStable "${BASH_SOURCE[0]-}" _maybeSource
 definedStable "${BASH_SOURCE[0]-}" import
+
+# Dependencies:
+# import core
+import logging

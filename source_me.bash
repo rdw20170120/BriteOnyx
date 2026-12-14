@@ -2,7 +2,7 @@
 # vim: set ft=bash:
 set -euo pipefail
 
-echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
+# echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 
 ###################################################################################################
 # MUST be properly 'source'd, NOT executed

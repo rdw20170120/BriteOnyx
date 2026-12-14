@@ -24,13 +24,13 @@ _describeColor() {
 
     requireCommand tput
 
-    local -r _Normal=$(tput sgr0)
-    local -r _Postfix="$3"
-    local -r _Prefix="This is typically"
-    local -r _ViaAnsi="\e[0;$2m"
+    local -r Normal=$(tput sgr0)
+    local -r Postfix="$3"
+    local -r Prefix="This is typically"
+    local -r ViaAnsi="\e[0;$2m"
     # shellcheck disable=SC2086
-    local -r _ViaTput=$(tput setaf $1)
-    echo -e "${_ViaAnsi}$1  (ANSI) ${_Prefix}${_Normal} ${_ViaTput}(tput) ${_Postfix}${_Normal}"
+    local -r ViaTput=$(tput setaf $1)
+    echo -e "${ViaAnsi}$1  (ANSI) ${Prefix}${Normal} ${ViaTput}(tput) ${Postfix}${Normal}"
 }
 
 _main() {
@@ -74,8 +74,6 @@ _main() {
     _describeColor 13 95 'light magenta'
     _describeColor 14 96 'light cyan'
     _describeColor 15 97 'light gray'
-
-    return 0
 }
 
 _main "$@"

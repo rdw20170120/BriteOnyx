@@ -4,7 +4,6 @@
 set -euo pipefail
 
 sourced "$0" "${BASH_SOURCE[0]-}"
-
 functionIsStable called && return 0
 
 called() {
@@ -14,8 +13,8 @@ called() {
     if isTracing; then
         local -r Function=$1
         shift 1
-        local -r _Count=$#
-        logTrace "'${Function}'(${_Count}): '$*'"
+        local -r Count=$#
+        logTrace "'${Function}'(${Count}): '$*'"
         # TODO: Consider logging arguments here
     fi
 }
@@ -52,6 +51,8 @@ requireArguments() {
     fi
 }
 
-###################################################################################################
 definedStable "${BASH_SOURCE[0]-}" called
 definedStable "${BASH_SOURCE[0]-}" requireArguments
+
+# Dependencies:
+# import logging

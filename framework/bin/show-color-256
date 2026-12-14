@@ -39,7 +39,6 @@ _main() {
     done
 
     logDone "Showed 256-color palette"
-    return 0
 }
 
 _main "$@"
