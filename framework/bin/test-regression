@@ -642,6 +642,8 @@ _main() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
+    logActivity 'Testing for regressions'
+
     # Construct PATH for testing
     PATH=${HOME}/.config/briteonyx/bash/bin
     PATH+=:${boFrameworkPath}
@@ -683,7 +685,7 @@ _main() {
     local -r boNO=defined
     _testSuite "${Parent}/boNO"
 
-    return 0
+    logDone 'Tested for regressions'
 }
 
 if [[ -v boFramework ]]; then

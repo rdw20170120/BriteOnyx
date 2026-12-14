@@ -40,7 +40,6 @@ configurePath() {
     fi
     if [[ -n "${boPath:-}" ]]; then
         declare -g boPath
-        logDebug "boPath='${boPath}'"
     fi
     if [[ -n "${boPath:-}" ]]; then
         if [[ "${boPath:-}" != "${PATH:-}" ]]; then
