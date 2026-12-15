@@ -15,15 +15,13 @@ and second with the hope that others might find it useful.
 
 We are fully documenting
 the lessons, goals, techniques, and implementation
-that makes BriteOnyx into our essential tool
-for bootstrapping ALL our
-user accounts, development environments, and production deployments.
+that makes BriteOnyx into our essential tool for
+our user accounts, development environments, and production deployments.
 
 BriteOnyx is very volatile at the moment
 as it is under heavy development.
 Nonetheless,
-it is already quite usable
-and already serves as the foundation
+it is already quite usable and already serves as the foundation
 of our user accounts and development efforts.
 
 To use BriteOnyx (for now):
@@ -43,10 +41,10 @@ source DIRECTORY/install-source.bash \
 ```
 
 That will let you review the framework, somewhat, for now.
-The next steps are to be able to experiment with the framework
-within its own project repository
-and eventually from
-within YOUR own project repository.
+The next steps are to be able to experiment with the framework within
+its own project repository
+and eventually from within
+YOUR own project repository.
 We still have some work to do for that
 since we have redesigned the startup process.
 
