@@ -3,8 +3,6 @@
 # vim: set ft=bash:
 
 sourced "$0" "${BASH_SOURCE[0]-}"
-requireBriteOnyx
-
 functionIsStable gitStatusIsClean && return 0
 
 gitStatusIsClean() {
@@ -18,16 +16,18 @@ gitStatusIsClean() {
     requireCommand git
     requireCommand wc
 
-    changeDirectoryIn Dir
+    # TODO: changeDirectoryIn Dir
+    changeDirectory "${Dir}"
+
     logDebug "Gathering status of Git repository '${Dir}'"
     # TODO: REFACTOR: to improve error handling
     # shellcheck disable=SC2312
-    local -ir _Count=$(git status --porcelain | wc -l)
+    local -ir Count=$(git status --porcelain | wc -l)
 
-    ((${_Count} == 0))
+    ((${Count} == 0))
 }
 definedStable "${BASH_SOURCE[0]-}" gitStatusIsClean
 
 # Dependencies:
-import filesystem/changeDirectoryIn
-import filesystem/requireCommand
+import changeDirectory
+import requireCommand

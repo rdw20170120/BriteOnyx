@@ -24,6 +24,7 @@ import() {
     else
         _maybeSource "${boFramework}"/bash/lib/"${Name}".bash ||
             _maybeSource "${boFramework}"/bash/lib/filesystem/"${Name}".bash ||
+            _maybeSource "${boFramework}"/bash/lib/git/"${Name}".bash ||
             abortOnFail $? "Could not import for name '${Name}'"
     fi
 }

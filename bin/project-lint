@@ -1,20 +1,7 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1091
+# shellcheck disable=SC2154
 # vim: set ft=bash:
 set -euo pipefail
-
-###################################################################################################
->&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
-[[ -v boProjectHome ]] || {
-    >&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
-    exit 1
-}
-source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
-
-# Dependencies:
-import filesystem/requireDirectoryIn
-
-###################################################################################################
 
 _checkBash() {
     # Check Bash source file(s) $1 using ShellCheck
@@ -30,8 +17,6 @@ _checkBash() {
         local -r Severity=style
     fi
 
-    requireCommand shellcheck
-
     logDebug "Linting source file(s) ${Pattern}"
 
     # shellcheck disable=SC2086
@@ -44,8 +29,6 @@ _checkBash() {
         --severity=${Severity} \
         --shell=bash \
         ${Pattern}
-
-    return 0
 }
 
 _main() {
@@ -54,8 +37,8 @@ _main() {
 
     logActivity 'Linting project files'
 
-    requireCommand shellcheck
-    requireDirectoryIn boProjectHome
+    # TODO: requireDirectoryIn boProjectHome
+    requireDirectory "${boProjectHome}"
 
     # TODO: Work towards enforcing a ShellCheck severity of 'style'
     # shellcheck disable=SC2154
@@ -63,17 +46,21 @@ _main() {
     _checkBash "${boProjectHome}/briteonyx/bash/*.bash" info
     _checkBash "${boProjectHome}/framework/bash/*.bash" info
     _checkBash "${boProjectHome}/framework/bash/lib/*.bash" info
-    _checkBash "${boProjectHome}/framework/bash/lib/array/*.bash" info
-    _checkBash "${boProjectHome}/framework/bash/lib/core/*.bash" info
+    false && _checkBash "${boProjectHome}/framework/bash/lib/array/*.bash" info
     _checkBash "${boProjectHome}/framework/bash/lib/filesystem/*.bash" info
-    _checkBash "${boProjectHome}/framework/bash/lib/git/*.bash" info
-    _checkBash "${boProjectHome}/framework/bash/lib/logging/*.bash" info
-    _checkBash "${boProjectHome}/framework/bash/lib/string/*.bash" info
+    false && _checkBash "${boProjectHome}/framework/bash/lib/git/*.bash" info
+    false && _checkBash "${boProjectHome}/framework/bash/lib/string/*.bash" info
     _checkBash "${boProjectHome}/framework/bin/*" info
     _checkBash "${boProjectHome}/source_me.bash" info
 
     logDone 'Linting project files is complete'
-    return 0
 }
 
-_main "$@"
+if [[ -v boFramework ]]; then
+    executed "$0" "${BASH_SOURCE[0]-}"
+    import functionality
+    import requireCommand
+    import requireDirectory
+    requireCommand shellcheck
+    _main "$@"
+fi

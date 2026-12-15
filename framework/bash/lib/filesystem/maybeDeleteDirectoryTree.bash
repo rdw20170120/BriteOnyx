@@ -2,33 +2,31 @@
 # vim: set ft=bash:
 
 sourced "$0" "${BASH_SOURCE[0]-}"
-requireBriteOnyx
-
 functionIsStable maybeDeleteDirectoryTree && return 0
 
 maybeDeleteDirectoryTree() {
     # Delete directory tree $1, if it exists
     # $1 = directory tree to maybe delete
+    called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 1
-    local -r _Dir=$1
+    local -r Dir=$1
 
-    if [[ -e "${_Dir}" ]]; then
-        if [[ -d "${_Dir}" ]]; then
-            logAction "Deleting directory tree: ${_Dir}"
+    if [[ -e "${Dir}" ]]; then
+        if [[ -d "${Dir}" ]]; then
+            logAction "Deleting directory tree: ${Dir}"
             requireCommand rm
-            execute rm -fr "${_Dir}"
+            execute rm -fr "${Dir}"
         else
-            fail 1 "Did NOT delete non-directory: ${_Dir}"
+            fail 1 "Did NOT delete non-directory: ${Dir}"
         fi
     else
-        logDebug "No pathname exists: ${_Dir}"
+        logDebug "No pathname exists: ${Dir}"
     fi
-    forbidPathname "${_Dir}"
-
-    return 0
+    forbidPathname "${Dir}"
 }
 definedStable "${BASH_SOURCE[0]-}" maybeDeleteDirectoryTree
 
 # Dependencies:
-import filesystem/forbidPathname
-import filesystem/requireCommand
+import forbidPathname
+import functionality
+import requireCommand

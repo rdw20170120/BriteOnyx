@@ -1,25 +1,7 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1091
+# shellcheck disable=SC2154
 # vim: set ft=bash:
 set -euo pipefail
-
-###################################################################################################
->&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
-[[ -v boProjectHome ]] || {
-    >&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
-    exit 1
-}
-source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
-
-# Dependencies:
-# NO: import filesystem/requireFile
-import filesystem/forbidPathname
-import filesystem/maybeCreateDirectoryTree
-import filesystem/maybeDeleteDirectoryTree
-import filesystem/requireCommand
-import filesystem/requireDirectoryIn
-
-###################################################################################################
 
 _generateFile() {
     # Generate temporary source file $2 from example source file $1
@@ -32,7 +14,6 @@ _generateFile() {
     local -r FileExample=$1
 
     forbidPathname "${FileGenerated}"
-    requireCommand ln
     requireFile "${FileExample}"
 
     logDebug "Soft-linking ${FileGenerated} to ${FileExample}"
@@ -40,8 +21,6 @@ _generateFile() {
 
     requireFile "${FileExample}"
     requireFile "${FileGenerated}"
-
-    return 0
 }
 
 # shellcheck disable=SC2120
@@ -144,8 +123,6 @@ _generateFiles() {
     maybeCreateDirectoryTree "${DirTarget}/lib"
     _generateFile "${DirSource}/project_override.bash" "${DirTarget}/lib/project_override.bash"
     _generateFile "${DirSource}/project_override.bash" "${DirTarget}/lib/reference.bash"
-
-    return 0
 }
 
 _main() {
@@ -156,22 +133,31 @@ _main() {
 
     # NOTE: This script uses VisualDiffer, installed via Homebrew
     # REF: https://wiki.visualdiffer.com/
-    # TODO: consider creating a link or alias to `visdiff`
     local -r Exe=/Applications/VisualDiffer.app/Contents/Helpers/visdiff
     requireCommand "${Exe}"
 
-    requireDirectoryIn boProjectDirTmp
+    # TODO: requireDirectoryIn boProjectDirTmp
+    requireDirectory "${boProjectDirTmp}"
     # shellcheck disable=SC2154
     local -r DirGenerate="${boProjectDirTmp}/generate"
     maybeDeleteDirectoryTree "${DirGenerate}"
 
-    # TODO: _generateFiles
+    false && _generateFiles
 
     # shellcheck disable=SC2154
-    execute "${Exe}" --focus --no-warning --wait "${boProjectHome}" "${DirGenerate}"
+    false && execute "${Exe}" --focus --no-warning --wait "${boProjectHome}" "${DirGenerate}"
 
     logDone 'Generated source files synchronized (if YOU did your job)'
-    return 0
 }
 
-_main "$@"
+if [[ -v boFramework ]]; then
+    executed "$0" "${BASH_SOURCE[0]-}"
+    import forbidPathname
+    import functionality
+    import maybeCreateDirectoryTree
+    import maybeDeleteDirectoryTree
+    import requireCommand
+    import requireDirectory
+    requireCommand ln
+    _main "$@"
+fi

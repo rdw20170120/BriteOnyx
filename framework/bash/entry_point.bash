@@ -9,6 +9,8 @@ boFrameworkPath=${boFramework}/bin
 declare -grx boFrameworkPath
 declare -grx boFramework
 
+[[ -v boProjectHome ]] && declare -grx boProjectHome
+
 sourceRequiredScript "${boFramework}"/bash/import.bash
 import core
 import configureManpath

@@ -1,22 +1,7 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1091
+# shellcheck disable=SC2154
 # vim: set ft=bash:
 set -euo pipefail
-
-###################################################################################################
->&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
-[[ -v boProjectHome ]] || {
-    >&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
-    exit 1
-}
-source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
-
-# Dependencies:
-import filesystem/requireCommand
-import filesystem/requireDirectoryIn
-import git/gitStatusIsClean
-
-###################################################################################################
 
 _main() {
     called "${FUNCNAME[0]}" "$@"
@@ -27,18 +12,25 @@ _main() {
 
     logActivity 'Pushing committed project file changes to remote repository'
 
-    requireCommand git
-    requireDirectoryIn boProjectHome
+    # TODO: requireDirectoryIn boProjectHome
+    requireDirectory "${boProjectHome}"
 
     # shellcheck disable=SC2154
     if gitStatusIsClean "${boProjectHome}"; then
         execute git push
     else
-        fail 1 'Push aborted since Git working directory is dirty'
+        abort 'Push aborted since Git working directory is dirty'
     fi
 
     logDone 'Project file changes pushed to remote repository'
-    return 0
 }
 
-_main "$@"
+if [[ -v boFramework ]]; then
+    executed "$0" "${BASH_SOURCE[0]-}"
+    import functionality
+    import gitStatusIsClean
+    import requireCommand
+    import requireDirectory
+    requireCommand git
+    _main "$@"
+fi

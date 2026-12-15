@@ -1,20 +1,7 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1091
+# shellcheck disable=SC2154
 # vim: set ft=bash:
 set -euo pipefail
-
-###################################################################################################
->&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
-[[ -v boProjectHome ]] || {
-    >&2 echo "ERROR: Missing variable 'boProjectHome', project is not activated"
-    exit 1
-}
-source "${boProjectHome}"/briteonyx/bash/from_executable_script.bash
-
-# Dependencies:
-import filesystem/requireDirectoryIn
-
-###################################################################################################
 
 _formatBash() {
     # Format Bash source files in directory $1
@@ -24,8 +11,8 @@ _formatBash() {
     requireArguments "${FUNCNAME[0]}" $# 1
     local -r Directory=$1
 
-    requireCommand shfmt
-    requireDirectoryIn Directory
+    # TODO: requireDirectoryIn Directory
+    requireDirectory "${Directory}"
     execute shfmt --write "${Directory}"
 }
 
@@ -35,14 +22,21 @@ _main() {
 
     logActivity 'Formatting project source files'
 
-    requireDirectoryIn boProjectHome
+    # TODO: requireDirectoryIn boProjectHome
+    requireDirectory "${boProjectHome}"
 
     _formatBash "${boProjectHome}"/bin
     _formatBash "${boProjectHome}"/briteonyx
     _formatBash "${boProjectHome}"/framework
 
     logDone 'Project source files formatted'
-    return 0
 }
 
-_main "$@"
+if [[ -v boFramework ]]; then
+    executed "$0" "${BASH_SOURCE[0]-}"
+    import functionality
+    import requireCommand
+    import requireDirectory
+    requireCommand shfmt
+    _main "$@"
+fi
