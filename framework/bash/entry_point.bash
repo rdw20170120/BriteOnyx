@@ -12,4 +12,4 @@ declare -grx boFramework
 sourceRequiredScript "${boFramework}"/bash/import.bash
 import core
 
-logDone "Successfully activated BriteOnyx for framework '${boFramework}'"
+logDone "BriteOnyx framework successfully activated in '${boFramework}'"

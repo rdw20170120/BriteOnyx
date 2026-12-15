@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2004,SC2154
+# shellcheck disable=SC2004,SC2120,SC2154
 # vim: set ft=bash:
 set -euo pipefail
 
@@ -67,3 +67,5 @@ definedStable "${BASH_SOURCE[0]-}" configureXdg
 # Dependencies:
 import functionality
 # import logging
+
+configureXdg

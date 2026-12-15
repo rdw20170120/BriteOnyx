@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2034
 # vim: set ft=bash:
 set -euo pipefail
 
-# echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
+echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 
 ###################################################################################################
 # MUST be properly 'source'd, NOT executed
@@ -24,29 +25,32 @@ fi
 ###################################################################################################
 # Launch a new interactive Bash shell, configured by the project's profile script
 # If we don't, the project's configuration may collide with the account's configuration
-_Script=$(cd "$(dirname "${BASH_SOURCE[0]-}")" && pwd -P)/briteonyx/bash/from_project_profile.bash
-if [[ -f "${_Script}" ]]; then
+Script="$(cd "$(dirname "${BASH_SOURCE[0]-}")" && pwd -P)"/briteonyx/bash/activate.bash
+if [[ -f "${Script}" ]]; then
     # Order of Bash options matters (long first, short last)
-    _Cmd="bash --noprofile --rcfile ${_Script}"
+    Cmd='bash'
+    Cmd+=" --rcfile ${Script}"
+    Cmd+=" -i"
     if (($# > 0)); then
         # Pass along any arguments provided, executing them as a command
-        _Cmd+=" -c '$*'"
-    else
-        # Execute interactively, since no arguments were provided
-        _Cmd+=" -i"
+        # shellcheck disable=SC2089
+        Cmd+="c '$*'"
     fi
     if [[ -v boIsTesting ]]; then
         echo "DEBUG: boIsTesting is defined, skipping 'exec'" >&2
-        echo "DEBUG: Launching subshell with script '${_Script}'" >&2
-        echo "TRACE: Executing: ${_Cmd}" >&2
-        ${_Cmd}
+        echo "DEBUG: Launching subshell with script '${Script}'" >&2
+        echo "TRACE: Executing: ${Cmd}" >&2
+        # TODO: Cmd="boIsTesting=${boIsTesting} ${Cmd}"
+        # shellcheck disable=SC2090
+        ${Cmd}
     else
-        echo "WARN: 'exec'ing into new shell with script '${_Script}'" >&2
-        echo "TRACE: Executing: exec ${_Cmd}" >&2
-        exec ${_Cmd}
+        echo "WARN: 'exec'ing into new shell with script '${Script}'" >&2
+        echo "TRACE: Executing: exec ${Cmd}" >&2
+        # shellcheck disable=SC2090
+        exec ${Cmd}
         # NOTE: In typical use, nothing past this line will execute due to 'exec'
     fi
 else
-    echo "ERROR: Missing script '${_Script}'" >&2
+    echo "ERROR: Missing script '${Script}'" >&2
     return 1
 fi

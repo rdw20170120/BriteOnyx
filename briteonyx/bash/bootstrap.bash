@@ -3,6 +3,8 @@
 # vim: set ft=bash:
 set -euo pipefail
 
+echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
+
 ###################################################################################################
 # Capture incoming environment
 # NOTE: That it is not stable while redesigning and testing
@@ -11,7 +13,6 @@ env | sort >"${HOME}"/initial.env
 ###################################################################################################
 # NOTE: The 'bo' prefix means "BriteOnyx",
 # and is intended as a namespace for the framework's variables
-# echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 if [[ -v boNO ]]; then
     echo "WARN: Found boNO defined, BriteOnyx is explicitly disabled" >&2
     return 0
@@ -277,12 +278,3 @@ defined "${BASH_SOURCE[0]-}" requirePathname
 defined "${BASH_SOURCE[0]-}" requireScript
 defined "${BASH_SOURCE[0]-}" sourceRequiredScript
 defined "${BASH_SOURCE[0]-}" sourced
-
-###################################################################################################
-# if [[ -v boIsTesting ]]; then
-# FIX: Install framework rather than hard-code it, after redesign
-boHome=${HOME}/repo/wip/GitHub/BriteOnyx
-boFramework=${boHome}/framework
-# else
-# fi
-sourceRequiredScript "${boFramework}"/bash/entry_point.bash

@@ -19,10 +19,8 @@ sourceOptionalScript() {
         logTrace "Sourcing optional script '${Script}'"
         source "${Script}" "$@"
     else
-        logWarn "Optional script does NOT exist: '${Script}'"
+        logWarn "Missing optional script '${Script}'"
     fi
-
-    return 0
 }
 
 definedStable "${BASH_SOURCE[0]-}" sourceOptionalScript
