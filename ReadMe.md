@@ -17,7 +17,6 @@ We are fully documenting
 the lessons, goals, techniques, and implementation
 that makes BriteOnyx into our essential tool for
 our user accounts, development environments, and production deployments.
-
 BriteOnyx is very volatile at the moment
 as it is under heavy development.
 Nonetheless,
