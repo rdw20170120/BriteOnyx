@@ -483,6 +483,7 @@ _testCommands() {
     [[ -n "${ScriptProject}" ]] && {
         _shells _withoutTracing _testCommand 'project_as_executable' "${ScriptProject}"
         _shells _withoutTracing _testCommand 'project_via_bash' "bash ${ScriptProject}"
+        _shells _withoutTracing _testCommand 'project-clean' "source ${ScriptProject} exit"
     }
 
     # Last
@@ -568,6 +569,7 @@ _testSuite() {
     [[ -n "${ScriptProject}" ]] && {
         _testDirect 'project_as_executable' "${ScriptProject}"
         _testDirect 'project_via_bash' "bash ${ScriptProject}"
+        _testDirect 'project-clean' "source ${ScriptProject} project-clean"
     }
 
     # Last

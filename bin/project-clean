@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# shellcheck disable=SC1091
+# vim: set ft=bash:
+set -euo pipefail
+
+_main() {
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0
+
+    logActivity 'Cleaning project artifacts'
+
+    logWarn 'Nothing to clean, yet'
+
+    logDone 'Workflow project cleaned'
+}
+
+if [[ -v boFramework ]]; then
+    executed "$0" "${BASH_SOURCE[0]-}"
+    import functionality
+    _main "$@"
+fi
