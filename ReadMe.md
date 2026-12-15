@@ -1,20 +1,19 @@
 # BriteOnyx
 
 An open-source shell scripting framework
-supporting customization and robust DevOps workflows
+supporting robust DevOps workflows and shell customization
 
 We have spent entire careers
-building and rebuilding development environments
+building and rebuilding
+development and deployment environments
 for ourselves and our teams--literally hundreds of them.
 We have captured and refined our techniques
 into this project repository,
 and now we are releasing it into the world.
-First
-so that we can leverage it across our machines and projects
-and second
-with the hope that others might find it useful.
+First so that we can leverage it across our machines and projects
+and second with the hope that others might find it useful.
 
-We will be fully documenting
+We are fully documenting
 the lessons, goals, techniques, and implementation
 that makes BriteOnyx into our essential tool
 for bootstrapping ALL our
@@ -25,7 +24,7 @@ as it is under heavy development.
 Nonetheless,
 it is already quite usable
 and already serves as the foundation
-of all our user accounts and development efforts.
+of our user accounts and development efforts.
 
 To use BriteOnyx (for now):
 
@@ -37,7 +36,7 @@ To use BriteOnyx (for now):
   probably the latest (though there will never be a `latest` tag)
 - IF you trust it, use the script to install the BriteOnyx framework:
 
-```bash
+```sh
 source DIRECTORY/install-source.bash \
     BriteOnyx TAG \
     https://github.com/rdw20170120/BriteOnyx.git
