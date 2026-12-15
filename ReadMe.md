@@ -1,7 +1,7 @@
 # BriteOnyx
 
-An open-source shell scripting framework
-supporting robust DevOps workflows and shell customization
+> An open-source shell scripting framework
+> supporting robust DevOps workflows and shell customization
 
 We have spent entire careers
 building and rebuilding
