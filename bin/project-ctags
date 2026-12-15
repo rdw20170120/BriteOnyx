@@ -24,6 +24,7 @@ _main() {
         --exclude=.gitignore \
         --exclude=.ignore \
         --exclude=.mailmap \
+        --exclude=.waiting \
         --exclude=tags \
         --exclude=tmp \
         --guess-language-eagerly \

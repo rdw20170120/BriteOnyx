@@ -455,7 +455,7 @@ _testCommands() {
     }
 
     # Not traced, with production logging
-    declare -gx boLogLevel=6
+    declare -gx boLogLevel=${boLogLevelInfo}
 
     # Lighter stuff
     _shells _withoutTracing _testCommand 'alias' 'alias'
@@ -543,7 +543,7 @@ _testSuite() {
     }
 
     # Production logging
-    declare -gx boLogLevel=6
+    declare -gx boLogLevel=${boLogLevelInfo}
 
     _recordHostCharacteristics
     _recordTerminalCharacteristics
@@ -677,7 +677,7 @@ _main() {
     local ScriptProject=${HOME}/repo/wip/GitHub/BriteOnyx/source_me.bash
     # local ScriptProject=
 
-    declare -gx boLogLevel=6
+    declare -gx boLogLevel=${boLogLevelInfo}
 
     # Test with BriteOnyx
     unset boNO

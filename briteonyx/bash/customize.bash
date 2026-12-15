@@ -17,3 +17,4 @@ maybeCreateDirectoryTree "${boProjectDirTmp}"
 
 configureManpath
 configurePath
+declare -gx boLogLevel=${boLogLevelGood}

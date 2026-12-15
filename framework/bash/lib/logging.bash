@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2154
+# shellcheck disable=SC2004,SC2154
 # vim: set ft=bash:
 set -euo pipefail
 
@@ -8,25 +8,43 @@ functionIsStable _log && return 0
 
 ###################################################################################################
 # Define essential variables
+# SEE: doc/design-logging.md
+# TODO: Reimplement as associative arrays
+
+declare -girx boLogLevelBad=2
+declare -girx boLogLevelError=3
+declare -girx boLogLevelWarn=4
+declare -girx boLogLevelGood=5 # Done
+declare -girx boLogLevelInfo=6 # Action, Activity
+declare -girx boLogLevelDebug=7
+declare -girx boLogLevelTrace=8
+
+declare -girx boLogLevelOff=0
+declare -girx boLogLevelAll=9
+
+# We recommend "Info" as the default for production deployments
+declare -girx boLogLevelDefault=${boLogLevelInfo}
 
 # NOTE: This is the "master switch" for logging
 # Assign 'boLogLevel' a value to control the severity of what actually gets logged (output)
-[[ -v boLogLevel ]] || declare -gx boLogLevel=6
+[[ -v boLogLevel ]] || declare -gix boLogLevel=${boLogLevelDefault}
 
-# Note that these variables are prefixed with `_`
-# to make them "private" (by convention)
-# so that they will (less) pollute the output
-# of commands that list variables
-# These are "do nothing" placeholders
+# These logging color variables
+# will hold the necessary control codes
+# to "flavor" the logging output.
+# They are not limited to color,
+# but can also include other attributes such as bold.
+# For now, they are "do nothing" placeholders
 # which should be given real values during customization.
-[[ -v _boColorBad ]] || declare -gx _boColorBad=
-[[ -v _boColorDebug ]] || declare -gx _boColorDebug=
-[[ -v _boColorError ]] || declare -gx _boColorError=
-[[ -v _boColorGood ]] || declare -gx _boColorGood=
-[[ -v _boColorInfo ]] || declare -gx _boColorInfo=
-[[ -v _boColorReset ]] || declare -gx _boColorReset=
-[[ -v _boColorTrace ]] || declare -gx _boColorTrace=
-[[ -v _boColorWarn ]] || declare -gx _boColorWarn=
+# Note that 'boLogControlReset' is reserved for "return to normal".
+[[ -v boLogControlBad ]] || declare -gx boLogControlBad=
+[[ -v boLogControlDebug ]] || declare -gx boLogControlDebug=
+[[ -v boLogControlError ]] || declare -gx boLogControlError=
+[[ -v boLogControlGood ]] || declare -gx boLogControlGood=
+[[ -v boLogControlInfo ]] || declare -gx boLogControlInfo=
+[[ -v boLogControlReset ]] || declare -gx boLogControlReset=
+[[ -v boLogControlTrace ]] || declare -gx boLogControlTrace=
+[[ -v boLogControlWarn ]] || declare -gx boLogControlWarn=
 
 ###################################################################################################
 # Replace base logging functions (defined in 'bootstrap.bash')
@@ -58,7 +76,7 @@ _log() {
             printf '%s\n' "${Output}" >&2
         else
             # TODO: Consider displaying prefix in a different color
-            printf '%s\n' "${Control}${Output}${_boColorReset}" >&2
+            printf '%s\n' "${Control}${Output}${boLogControlReset}" >&2
         fi
     fi
 }
@@ -66,38 +84,43 @@ _log() {
 logDebug() {
     # Log message $1 at DEBUG severity level
     # $1 = message to log
-    _log "$1" "D" 7 "${_boColorDebug}"
+    # shellcheck disable=SC2086
+    _log "$1" "D" ${boLogLevelDebug} "${boLogControlDebug}"
 }
 
 logError() {
     # Log message $1 at ERROR severity level
     # $1 = message to log
-    _log "$1" "E" 3 "${_boColorError}"
+    # shellcheck disable=SC2086
+    _log "$1" "E" ${boLogLevelError} "${boLogControlError}"
 }
 
 logInfo() {
     # Log message $1 at INFO severity level
     # $1 = message to log
-    _log "$1" "I" 6 "${_boColorInfo}"
+    # shellcheck disable=SC2086
+    _log "$1" "I" ${boLogLevelInfo} "${boLogControlInfo}"
 }
 
 logTrace() {
     # Log message $1 at TRACE severity level
     # $1 = message to log
-    _log "$1" "T" 8 "${_boColorTrace}"
+    # shellcheck disable=SC2086
+    _log "$1" "T" ${boLogLevelTrace} "${boLogControlTrace}"
 }
 
 logWarn() {
     # Log message $1 at WARN severity level
     # $1 = message to log
-    _log "$1" "W" 4 "${_boColorWarn}"
+    # shellcheck disable=SC2086
+    _log "$1" "W" ${boLogLevelWarn} "${boLogControlWarn}"
 }
 
 ###################################################################################################
 # Add new logging functions
 
 isTracing() {
-    ((boLogLevel >= 8))
+    ((${boLogLevel} >= ${boLogLevelTrace}))
 }
 
 logAction() {
@@ -115,7 +138,8 @@ logActivity() {
 logBad() {
     # Log message $1 at BAD severity level
     # $1 = message to log
-    _log "$1" "B" 2 "${_boColorBad}"
+    # shellcheck disable=SC2086
+    _log "$1" "B" ${boLogLevelBad} "${boLogControlBad}"
 }
 
 logDone() {
@@ -127,7 +151,8 @@ logDone() {
 logGood() {
     # Log message $1 at GOOD severity level
     # $1 = message to log
-    _log "$1" "G" 5 "${_boColorGood}"
+    # shellcheck disable=SC2086
+    _log "$1" "G" ${boLogLevelGood} "${boLogControlGood}"
 }
 
 logValue() {
@@ -165,39 +190,3 @@ definedStable "${BASH_SOURCE[0]-}" logWarn
 import requireCommand
 import requireVariable
 requireCommand date
-
-###################################################################################################
-# We are imitating Syslog, to some degree.
-# REF: https://en.wikipedia.org/wiki/Syslog
-#
-# 0 = Emergency
-# 1 = Alert
-# 2 = Critical
-# 3 = Error
-# 4 = Warning
-# 5 = Notice
-# 6 = Informational
-# 7 = Debug
-#
-# We do not need that many levels.
-# Syslog does not have a "Trace" level.
-# We have added it,
-# but I agree with the sentiment that
-# it should be the lowest severity.
-#
-# We also agree with the sentiment that
-# programs should be silent
-# unless they really have something to say.
-#
-# My severity levels are:
-# 2 = Bad
-# 3 = Error
-# 4 = Warn
-# 5 = Good (Done)
-# 6 = Info (Action, Activity)
-# 7 = Debug
-# 8 = Trace
-#
-# We do not have levels 0 or 1.
-# Level 0 can be practically considered to be "Off"
-# as is level 1 (for now).

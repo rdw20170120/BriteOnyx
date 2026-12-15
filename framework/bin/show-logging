@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1091
+# shellcheck disable=SC1091,SC2034,SC2154
 # vim: set ft=bash:
 set -euo pipefail
 
@@ -8,15 +8,14 @@ _main() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
-    # Temporarily override logging level
-    # shellcheck disable=SC2034
-    local -r boLogLevel=8
+    local -r boLogLevel=${boLogLevelAll}
 
     logActivity "Showing logging"
 
     logDebug "Temporarily overrode boLogLevel to show all message kinds"
     logDebug "'boLogLevel=0' will disable all logging messages"
-    logDebug "'boLogLevel=6' is the default (for production use)"
+    logDebug "'boLogLevel=5' is recommended for day-to-day personal use"
+    logDebug "'boLogLevel=6' is the default (for production deployment use)"
     logDebug "'boLogLevel=8' will enable all logging messages"
     logVariable boLogLevel
 

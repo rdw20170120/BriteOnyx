@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1091,SC2312
+# shellcheck disable=SC1091,SC2034,SC2154,SC2312
 # vim: set ft=bash:
 set -euo pipefail
 
@@ -33,10 +33,7 @@ _main() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
-    # Temporarily override logging level
-    # shellcheck disable=SC2034
-    # TODO: Call a new function to set logging level to AT LEAST Debug
-    local -grx boLogLevel=7
+    local -r boLogLevel=${boLogLevelDebug}
 
     logActivity 'Showing terminal characteristics'
 
