@@ -23,17 +23,13 @@ logDebug "boFramework=${boFramework}"
 
 source "${boProjectHome}"/briteonyx/bash/bootstrap.bash
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash
-import configureXdg
-import configurePath
 
 # Customize BriteOnyx for user account
 import sourceOptionalScript
 sourceOptionalScript "${XDG_CONFIG_HOME}"/briteonyx/bash/customize.bash
-configurePath
 
 # Customize BriteOnyx for this project
 sourceOptionalScript "${boProjectHome}"/briteonyx/bash/customize.bash
-configurePath
 
 import changeDirectory
 changeDirectory "${boProjectHome}"

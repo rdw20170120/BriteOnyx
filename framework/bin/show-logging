@@ -8,6 +8,7 @@ _main() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
+    # Temporarily override logging level
     # shellcheck disable=SC2034
     local -r boLogLevel=8
 

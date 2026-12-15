@@ -2,18 +2,17 @@
 # vim: set ft=bash:
 
 sourced "$0" "${BASH_SOURCE[0]-}"
-requireBriteOnyx
-
-functionIsStable assembleManpath && return 0
+functionIsStable configureManpath && return 0
 
 # shellcheck disable=SC2120
-assembleManpath() {
-    # Assemble MANPATH environment variable
+configureManpath() {
+    # Configure MANPATH environment variable
+    called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
     if [[ -z "${boManpathInherited:-}" ]]; then
         boManpathInherited=${MANPATH:-}
-        declare -g boManpathInherited
+        declare -grx boManpathInherited
     fi
 
     # FIX: Ensure ':' are handled properly, probably using an array
@@ -29,9 +28,12 @@ assembleManpath() {
             declare -gx MANPATH
         fi
     fi
-    return 0
+    # TODO: checkManpath --strict
 }
-definedStable "${BASH_SOURCE[0]-}" assembleManpath
+definedStable "${BASH_SOURCE[0]-}" configureManpath
 
 # Dependencies:
-# NONE
+import functionality
+# import logging
+
+configureManpath

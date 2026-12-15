@@ -14,3 +14,6 @@ declare -grx boProjectPath
 declare -grx boProjectDirTmp=${boProjectHome}/tmp
 import maybeCreateDirectoryTree
 maybeCreateDirectoryTree "${boProjectDirTmp}"
+
+configureManpath
+configurePath
