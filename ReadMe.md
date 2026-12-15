@@ -1,49 +1,43 @@
 # BriteOnyx
 
-Open-source scripting framework
-supporting shell customization
-and robust DevOps workflows
+An open-source shell scripting framework
+supporting customization and robust DevOps workflows
 
-I have spent an entire multi-decade career
+We have spent entire careers
 building and rebuilding development environments
-for myself and my teams,
-literally hundreds of them.
-I have captured and refined my techniques
+for ourselves and our teams--literally hundreds of them.
+We have captured and refined our techniques
 into this project repository,
-and now
-I am releasing it into the world
-so that I can leverage it
-across my machines and projects
-as well as with the hope
-that others might find it useful.
+and now we are releasing it into the world.
+First
+so that we can leverage it across our machines and projects
+and second
+with the hope that others might find it useful.
 
-I will be fully documenting
+We will be fully documenting
 the lessons, goals, techniques, and implementation
-that makes BriteOnyx into my essential tool
-for bootstrapping ALL my
-user accounts,
-development environments,
-and production deployments.
+that makes BriteOnyx into our essential tool
+for bootstrapping ALL our
+user accounts, development environments, and production deployments.
 
 BriteOnyx is very volatile at the moment
 as it is under heavy development.
 Nonetheless,
 it is already quite usable
 and already serves as the foundation
-of all my user accounts
-and development efforts.
+of all our user accounts and development efforts.
 
 To use BriteOnyx (for now):
 
 - download the
-  [install-source.bash](https://github.com/rdw20170120/BriteOnyx/blob/main/briteonyx/bash/install-source.bash)
+  [install-source.bash](./briteonyx/bash/install-source.bash)
   script to some local `DIRECTORY`
-- read that script, understand it, OR do NOT ever trust it
+- read that script, understand it, OR do NOT ever trust it (seriously)
 - [pick a TAG](https://github.com/rdw20170120/BriteOnyx/tags)
+  probably the latest (though there will never be a `latest` tag)
 - IF you trust it, use the script to install the BriteOnyx framework:
 
 ```bash
-bash
 source DIRECTORY/install-source.bash \
     BriteOnyx TAG \
     https://github.com/rdw20170120/BriteOnyx.git
@@ -54,35 +48,19 @@ The next steps are to be able to experiment with the framework
 within its own project repository
 and eventually from
 within YOUR own project repository.
-I still have some work to do for that
-since I am redesigning the startup process.
+We still have some work to do for that
+since we have redesigned the startup process.
 
-I have been using BriteOnyx from
-[my Bash profile](https://codeberg.org/rdw6688/dotfile/src/branch/main/.bashrc),
-and I have begun to rehook the framework
-based on my redesign efforts.
+We have been using BriteOnyx from
+[our Bash profile](https://codeberg.org/rdw6688/dotfile/src/branch/main/.bashrc),
+and we have begun to rehook the framework
+based on our redesign efforts.
 You can see this for yourself in
-[my dotfiles project](https://codeberg.org/rdw6688/dotfile).
+[our dotfiles project](https://codeberg.org/rdw6688/dotfile).
 
-I still need to (re)hook the redesigned framework
-into my `source_me.bash` scripts
-across all my project repositories.
+We still need to hook the redesigned framework into our
+[`source_me.bash`](./source_me.bash)
+scripts across all my project repositories.
 That should happen over the next few weeks.
-Since this is the project repository
-for BriteOnyx itself,
+Since this is the project repository for BriteOnyx itself,
 it is a special case.
-
-I encountered some complications
-with shell inheritance
-and other nuances.
-I am doing a lot of research and redesign
-regarding the best way forward.
-
-For now,
-I am stripping down my dotfiles
-and BriteOnyx
-to a bare minimum.
-I am then building it back up
-with even-more-robust
-design choices
-and testing.
