@@ -6,9 +6,8 @@ set -euo pipefail
 echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 
 ###################################################################################################
-# Capture incoming environment
-# NOTE: That it is not stable while redesigning and testing
-env | sort >"${HOME}"/initial.env
+# Capture incoming environment (manually delete to allow update)
+[[ -e "${HOME}"/initial.env ]] || env | sort >"${HOME}"/initial.env
 
 ###################################################################################################
 # NOTE: The 'bo' prefix means "BriteOnyx",

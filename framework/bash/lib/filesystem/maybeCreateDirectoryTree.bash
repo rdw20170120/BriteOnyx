@@ -2,29 +2,29 @@
 # vim: set ft=bash:
 
 sourced "$0" "${BASH_SOURCE[0]-}"
-requireBriteOnyx
-
 functionIsStable maybeCreateDirectoryTree && return 0
 
 maybeCreateDirectoryTree() {
     # Create directory tree $1, if it does not already exist
     # $1 = directory tree to maybe create
+    called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 1
-    local -r _Dir=$1
+    local -r Dir=$1
 
-    if [[ -d "${_Dir}" ]]; then
-        logDebug "Directory already exists: ${_Dir}"
+    if [[ -d "${Dir}" ]]; then
+        logDebug "Directory already exists: ${Dir}"
     else
-        logAction "Creating directory: ${_Dir}"
+        forbidPathname "${Dir}"
         requireCommand mkdir
-        execute mkdir -p "${_Dir}"
+        execute mkdir -p "${Dir}"
     fi
-    requireDirectory "${_Dir}"
-
-    return 0
+    requireDirectory "${Dir}"
 }
 definedStable "${BASH_SOURCE[0]-}" maybeCreateDirectoryTree
 
 # Dependencies:
-import filesystem/requireCommand
-# NO: import filesystem/requireDirectory
+# import core
+import forbidPathname
+import functionality
+import requireCommand
+import requireDirectory

@@ -2,22 +2,19 @@
 # vim: set ft=bash:
 
 sourced "$0" "${BASH_SOURCE[0]-}"
-requireBriteOnyx
-
 functionIsStable forbidPathname && return 0
 
 forbidPathname() {
     # Forbid pathname $1
     # $1 = pathname that must not exist
+    called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 1
-    local -r _Pathname=$1
+    local -r Pathname=$1
 
-    [[ -e "${_Pathname}" ]] &&
-        fail 1 "Forbidden pathname '${_Pathname}' exists"
-
-    return 0
+    [[ ! -e "${Pathname}" ]] ||
+        abort "Existing forbidden pathname '${Pathname}'"
 }
 definedStable "${BASH_SOURCE[0]-}" forbidPathname
 
 # Dependencies:
-# NONE
+import functionality
