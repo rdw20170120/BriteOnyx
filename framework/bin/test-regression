@@ -78,18 +78,21 @@ _checkKeywords() {
 
     logInfo "Checking keywords in '${Parent}'"
 
-    _shells _modes _checkKeyword boFramework '\<boFramework\>'
-    _shells _modes _checkKeyword command_not_found 'command not found'
-    _shells _modes _checkKeyword defined 'defined' '-i'
-    _shells _modes _checkKeyword doctor '\<doctor\>'
-    _shells _modes _checkKeyword error '\<error\>'
-    _shells _modes _checkKeyword invalid '\<invalid\>'
-    _shells _modes _checkKeyword operation_not_permitted 'Operation not permitted'
-    _shells _modes _checkKeyword output '^\+' '-v'
-    _shells _modes _checkKeyword path-insensitive 'path' '-i'
-    _shells _modes _checkKeyword permission_denied 'Permission denied'
-    _shells _modes _checkKeyword syntax '\<syntax\>'
-    _shells _modes _checkKeyword unbound '\<unbound\>'
+    _shells _modes _checkKeyword 'boFramework' '\<boFramework\>'
+    _shells _modes _checkKeyword 'boIsTesting' '\<boIsTesting\>'
+    _shells _modes _checkKeyword 'boLogLevel' '\<boLogLevel\>'
+    _shells _modes _checkKeyword 'command_not_found' 'command not found'
+    _shells _modes _checkKeyword 'defined' 'defined' '-i'
+    _shells _modes _checkKeyword 'doctor' '\<doctor\>'
+    _shells _modes _checkKeyword 'error' '\<error\>'
+    _shells _modes _checkKeyword 'invalid' '\<invalid\>'
+    _shells _modes _checkKeyword 'operation_not_permitted' 'Operation not permitted'
+    _shells _modes _checkKeyword 'output' '^\+' '-v'
+    _shells _modes _checkKeyword 'path-insensitive' 'path' '-i'
+    _shells _modes _checkKeyword 'permission_denied' 'Permission denied'
+    _shells _modes _checkKeyword 'sourcepath' '\<sourcepath\>'
+    _shells _modes _checkKeyword 'syntax' '\<syntax\>'
+    _shells _modes _checkKeyword 'unbound' '\<unbound\>'
 
     # TODO: Reenable
     false && _shells _modes _checkKeyword Bash-BoL '^bash: '
@@ -129,7 +132,6 @@ _checkKeywords() {
     false && _shells _modes _checkKeyword bash_history bash_history
     false && _shells _modes _checkKeyword bash_sessions bash_sessions
     false && _shells _modes _checkKeyword bashrc '\<bashrc\>'
-    false && _shells _modes _checkKeyword boIsTesting '\<boIsTesting\>'
     false && _shells _modes _checkKeyword boNO '\<boNO\>'
     false && _shells _modes _checkKeyword brew '\<brew\>'
     false && _shells _modes _checkKeyword builtin '\<builtin\>'
@@ -631,15 +633,12 @@ _withTracing() {
     #   Bash and Zsh:
     #     v=verbose
     #     x=xtrace
-    #   Bash only:
-    #     E=errtrace
-    #     T=functrace
     if [[ "${Shell}" == bash ]]; then
-        _modes "${Shell}" "${Function}" vx "$@"
-        # _modes "${Shell}" "${Function}" x "$@"
+        # _modes "${Shell}" "${Function}" vx "$@"
+        _modes "${Shell}" "${Function}" x "$@"
     else
-        _modes "${Shell}" "${Function}" vx "$@"
-        # _modes "${Shell}" "${Function}" x "$@"
+        # _modes "${Shell}" "${Function}" vx "$@"
+        _modes "${Shell}" "${Function}" x "$@"
     fi
 }
 

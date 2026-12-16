@@ -122,7 +122,7 @@ abortOnFail() {
 
 configureShellForInteracting() {
     # NO: no_tracing
-    reportShellOptions
+    # reportShellOptions
 
     # Keep these enabled at all times
     set -o pipefail
@@ -132,12 +132,12 @@ configureShellForInteracting() {
     set +o errexit
     set +o nounset
 
-    reportShellOptions
+    # reportShellOptions
 }
 
 configureShellForScripting() {
     # NO: no_tracing
-    reportShellOptions
+    # reportShellOptions
 
     # Keep these enabled at all times
     set -o pipefail
@@ -147,7 +147,7 @@ configureShellForScripting() {
     set -o errexit
     set -o nounset
 
-    reportShellOptions
+    # reportShellOptions
 }
 
 defined() {
@@ -224,7 +224,9 @@ logWarn() { _log 4 "WARN:  $1"; }
 
 reportShellOptions() {
     # NO: no_tracing
-    logDebug "Shell options: \$-='$-' and SHELLOPTS='${SHELLOPTS}'"
+    logDebug "'set' enabled short options: \$-='$-'"
+    logDebug "'set' enabled long options: SHELLOPTS='${SHELLOPTS}'"
+    logDebug "'shopt' enabled options:\n$(shopt -p | grep -F 's ')"
 }
 
 requireFile() {

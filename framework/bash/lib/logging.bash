@@ -75,10 +75,10 @@ _log() {
         fi
         local -r Output="${Timestamp} ${Severity}| ${Text}"
         if [[ -v NO_COLOR ]]; then
-            printf '%s\n' "${Output}" >&2
+            echo -e "${Output}" >&2
         else
             # TODO: Consider displaying prefix in a different color
-            printf '%s\n' "${Control}${Output}${boLogControlReset}" >&2
+            echo -e "${Control}${Output}${boLogControlReset}" >&2
         fi
     fi
 }
@@ -142,7 +142,7 @@ logActivity() {
     # no_tracing
     # Log message $1 about a script activity
     # $1 = message
-    logInfo "$1..."
+    logInfo "Begin: $1..."
 }
 
 logBad() {
@@ -157,7 +157,7 @@ logDone() {
     # no_tracing
     # Log message $1 about successfully completing a script activity
     # $1 = message
-    logGood "$1"
+    logGood "Done: $1"
 }
 
 logGood() {
