@@ -53,7 +53,7 @@ _main() {
     _checkBash "${boProjectHome}/framework/bin/*" info
     _checkBash "${boProjectHome}/source_me.bash" info
 
-    logDone 'Linting project files is complete'
+    logDone 'Linted project files'
 }
 
 if [[ -v boFramework ]]; then

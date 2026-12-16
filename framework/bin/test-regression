@@ -449,13 +449,14 @@ _testCommands() {
     requireArguments "${FUNCNAME[0]}" $# 0
 
     # Traced, with full logging
+    local -x boLogLevel=${boLogLevelAll}
     _shells _withTracing _testCommand 'account_startup' 'echo account startup'
     [[ -n "${ScriptProject}" ]] && {
         _shells _withTracing _testCommand 'project_via_source' "source ${ScriptProject} exit"
     }
 
-    # Not traced, with production logging
-    declare -gx boLogLevel=${boLogLevelInfo}
+    # Not traced, with default logging
+    local -x boLogLevel=${boLogLevelDefault}
 
     # Lighter stuff
     _shells _withoutTracing _testCommand 'alias' 'alias'
@@ -483,7 +484,7 @@ _testCommands() {
     [[ -n "${ScriptProject}" ]] && {
         _shells _withoutTracing _testCommand 'project_as_executable' "${ScriptProject}"
         _shells _withoutTracing _testCommand 'project_via_bash' "bash ${ScriptProject}"
-        _shells _withoutTracing _testCommand 'project-clean' "source ${ScriptProject} exit"
+        _shells _withoutTracing _testCommand 'project-clean' "source ${ScriptProject} project-clean"
     }
 
     # Last
@@ -538,12 +539,13 @@ _testSuite() {
     _checkKeywords
 
     # Full logging
+    local -x boLogLevel=${boLogLevelAll}
     [[ -n "${ScriptProject}" ]] && {
         _testDirect 'project_via_source' "source ${ScriptProject} exit"
     }
 
-    # Production logging
-    declare -gx boLogLevel=${boLogLevelInfo}
+    # Default logging
+    local -x boLogLevel=${boLogLevelDefault}
 
     _recordHostCharacteristics
     _recordTerminalCharacteristics
@@ -676,8 +678,6 @@ _main() {
 
     local ScriptProject=${HOME}/repo/wip/GitHub/BriteOnyx/source_me.bash
     # local ScriptProject=
-
-    declare -gx boLogLevel=${boLogLevelInfo}
 
     # Test with BriteOnyx
     unset boNO

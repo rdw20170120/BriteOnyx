@@ -5,6 +5,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable requireCommand && return 0
 
 requireCommand() {
+    no_tracing
     # Require command $1
     # $1 = command that is required
     called "${FUNCNAME[0]}" "$@"

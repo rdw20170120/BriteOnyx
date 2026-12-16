@@ -18,15 +18,30 @@ if [[ -v boNO ]]; then
 fi
 
 ###################################################################################################
+define_no_tracing() {
+    # This alias is used to disable debug tracing during a function's execution.
+    # Call it immediately (first line) within a function definition.
+    # Bash will automatically undo the change at the end of the function's execution.
+    # To use it, we must enable the expansion of aliases.
+    # We have wrapped it in a function so that we can redefine the alias at will,
+    # which is necessary since aliases do not export to child processes.
+    shopt -s expand_aliases
+    alias no_tracing='local - ; set +x'
+}
+define_no_tracing
+
+###################################################################################################
 [[ -v boLogLevel ]] || declare -gx boLogLevel=6
 
 _log() {
+    # no_tracing
     if (("$1" <= "${boLogLevel}")); then
         printf '%s\n' "$2" >&2
     fi
 }
 
 _requireToBeExecuted() {
+    # no_tracing
     # Require the calling script to be executed, NOT 'source'd
     # $1 = name of executable (e.g., from "$0")
     # $2 = pathname of calling script (e.g., from "${BASH_SOURCE[0]-}")
@@ -42,6 +57,7 @@ _requireToBeExecuted() {
 }
 
 _requireToBeSourced() {
+    # no_tracing
     # Require the calling script to be 'source'd, NOT executed
     # $1 = name of executable (e.g., from "$0")
     # $2 = pathname of calling script (e.g., from "${BASH_SOURCE[0]-}")
@@ -60,6 +76,7 @@ _requireToBeSourced() {
 }
 
 abort() {
+    # no_tracing
     # Abort, with message $1 and optional error/exit/status code $2
     # $1 = message to print
     # $2 = error/exit/status code
@@ -82,6 +99,7 @@ abort() {
 }
 
 abortOnFail() {
+    # no_tracing
     # Abort ONLY on failure of previous command
     # $1 = error/exit/status code of previous command (from $?)
     # $2 = message to print on fail (optional)
@@ -102,10 +120,12 @@ abortOnFail() {
 }
 
 configureShellForInteracting() {
+    # NO: no_tracing
     reportShellOptions
 
-    # Keep 'pipefail' enabled at all times
+    # Keep these enabled at all times
     set -o pipefail
+    shopt -s expand_aliases
 
     # NOTE: These are crucial to BriteOnyx design
     set +o errexit
@@ -115,10 +135,12 @@ configureShellForInteracting() {
 }
 
 configureShellForScripting() {
+    # NO: no_tracing
     reportShellOptions
 
-    # Keep 'pipefail' enabled at all times
+    # Keep these enabled at all times
     set -o pipefail
+    shopt -s expand_aliases
 
     # NOTE: These are crucial to BriteOnyx design
     set -o errexit
@@ -128,6 +150,7 @@ configureShellForScripting() {
 }
 
 defined() {
+    # no_tracing
     # Acknowledge that function $2 was defined in script $1
     # $1 = current script (from ${BASH_SOURCE[0]-})
     # $2 = name of function that was just defined
@@ -141,6 +164,7 @@ defined() {
 }
 
 definedStable() {
+    # no_tracing
     # Acknowledge that function $2 was defined as "stable" in script $1
     # $1 = current script (from ${BASH_SOURCE[0]-})
     # $2 = name of function that was just defined
@@ -154,6 +178,7 @@ definedStable() {
 }
 
 executed() {
+    # no_tracing
     # Acknowledge that script was executed, verified from arguments
     # $1 = current executable (from $0)
     # $2 = current script name (from ${BASH_SOURCE[0]-})
@@ -166,6 +191,7 @@ executed() {
 }
 
 functionIsStable() {
+    # no_tracing
     # Return whether function $1 is stable,
     # according to BriteOnyx 'import' convention
     # $1 = function name
@@ -196,10 +222,12 @@ logTrace() { _log 8 "TRACE: $1"; }
 logWarn() { _log 4 "WARN:  $1"; }
 
 reportShellOptions() {
-    logTrace "Shell options: \$-='$-' and SHELLOPTS='${SHELLOPTS}'"
+    # NO: no_tracing
+    logDebug "Shell options: \$-='$-' and SHELLOPTS='${SHELLOPTS}'"
 }
 
 requireFile() {
+    # no_tracing
     # Require file $1
     # $1 = pathname that is required to be a file
     local Pathname=$1
@@ -210,6 +238,7 @@ requireFile() {
 }
 
 requirePathname() {
+    # no_tracing
     # Require pathname $1
     # $1 = pathname that is required to exist
     local Pathname=$1
@@ -219,6 +248,7 @@ requirePathname() {
 }
 
 requireScript() {
+    # no_tracing
     # Require script $1, invocable via 'source'
     # $1 = pathname that is required to be a readable script file
     local Pathname=$1
@@ -229,6 +259,7 @@ requireScript() {
 }
 
 sourceRequiredScript() {
+    # NO: no_tracing
     # 'source' required script $1, with remaining arguments
     # $1 = script pathname
     local Script=$1
@@ -241,6 +272,7 @@ sourceRequiredScript() {
 }
 
 sourced() {
+    # no_tracing
     # Acknowledge that script was sourced, verified from arguments
     # $1 = current executable (from $0)
     # $2 = current script name (from ${BASH_SOURCE[0]-})
@@ -262,6 +294,7 @@ defined "${BASH_SOURCE[0]-}" abort
 defined "${BASH_SOURCE[0]-}" abortOnFail
 defined "${BASH_SOURCE[0]-}" configureShellForInteracting
 defined "${BASH_SOURCE[0]-}" configureShellForScripting
+defined "${BASH_SOURCE[0]-}" define_no_tracing
 defined "${BASH_SOURCE[0]-}" defined
 defined "${BASH_SOURCE[0]-}" definedStable
 defined "${BASH_SOURCE[0]-}" executed

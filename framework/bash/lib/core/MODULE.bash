@@ -7,6 +7,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable execute && return 0
 
 execute() {
+    # no_tracing
     # Execute command-with-arguments $@, with error handling
 
     logAction "Executing: $*"
@@ -23,6 +24,7 @@ definedStable "${BASH_SOURCE[0]-}" abort
 definedStable "${BASH_SOURCE[0]-}" abortOnFail
 definedStable "${BASH_SOURCE[0]-}" configureShellForInteracting
 definedStable "${BASH_SOURCE[0]-}" configureShellForScripting
+definedStable "${BASH_SOURCE[0]-}" define_no_tracing
 definedStable "${BASH_SOURCE[0]-}" defined
 definedStable "${BASH_SOURCE[0]-}" definedStable
 definedStable "${BASH_SOURCE[0]-}" executed
@@ -31,4 +33,4 @@ definedStable "${BASH_SOURCE[0]-}" reportShellOptions
 definedStable "${BASH_SOURCE[0]-}" sourced
 
 # Dependencies:
-# import logging
+import logging

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash -c 'MUST be invoked via source'
 # shellcheck disable=SC2016,SC2096
 # vim: set ft=bash:
-set -EeTuo pipefail
 
 remember "${BASH_SOURCE[0]}"
 

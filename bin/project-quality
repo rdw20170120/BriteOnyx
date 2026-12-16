@@ -12,7 +12,7 @@ _main() {
     execute project-format
     execute project-test
 
-    logDone 'Project quality checked'
+    logDone 'Checked project quality'
 }
 
 if [[ -v boFramework ]]; then

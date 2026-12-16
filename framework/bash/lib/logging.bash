@@ -50,6 +50,7 @@ declare -girx boLogLevelDefault=${boLogLevelInfo}
 # Replace base logging functions (defined in 'bootstrap.bash')
 
 _log() {
+    # no_tracing
     # Log message $1 at severity level $2 (plus a couple of other arguments for details)
     # $1 = message to log
     # $2 = severity (just one letter)
@@ -63,6 +64,7 @@ _log() {
     local -ir Level="$3"
     local -r Control="$4"
 
+    # TODO: Implement a log file that receives everything, if configured
     if (("${Level}" <= "${boLogLevel}")); then
         if [[ -v NO_TIME ]]; then
             local -r Timestamp=NO_TIME
@@ -82,6 +84,7 @@ _log() {
 }
 
 logDebug() {
+    # no_tracing
     # Log message $1 at DEBUG severity level
     # $1 = message to log
     # shellcheck disable=SC2086
@@ -89,6 +92,7 @@ logDebug() {
 }
 
 logError() {
+    # no_tracing
     # Log message $1 at ERROR severity level
     # $1 = message to log
     # shellcheck disable=SC2086
@@ -96,6 +100,7 @@ logError() {
 }
 
 logInfo() {
+    # no_tracing
     # Log message $1 at INFO severity level
     # $1 = message to log
     # shellcheck disable=SC2086
@@ -103,6 +108,7 @@ logInfo() {
 }
 
 logTrace() {
+    # no_tracing
     # Log message $1 at TRACE severity level
     # $1 = message to log
     # shellcheck disable=SC2086
@@ -110,6 +116,7 @@ logTrace() {
 }
 
 logWarn() {
+    # no_tracing
     # Log message $1 at WARN severity level
     # $1 = message to log
     # shellcheck disable=SC2086
@@ -120,22 +127,26 @@ logWarn() {
 # Add new logging functions
 
 isTracing() {
+    # no_tracing
     ((${boLogLevel} >= ${boLogLevelTrace}))
 }
 
 logAction() {
+    # no_tracing
     # Log message $1 about a script action
     # $1 = message
     logInfo "$1"
 }
 
 logActivity() {
+    # no_tracing
     # Log message $1 about a script activity
     # $1 = message
     logInfo "$1..."
 }
 
 logBad() {
+    # no_tracing
     # Log message $1 at BAD severity level
     # $1 = message to log
     # shellcheck disable=SC2086
@@ -143,12 +154,14 @@ logBad() {
 }
 
 logDone() {
+    # no_tracing
     # Log message $1 about successfully completing a script activity
     # $1 = message
     logGood "$1"
 }
 
 logGood() {
+    # no_tracing
     # Log message $1 at GOOD severity level
     # $1 = message to log
     # shellcheck disable=SC2086
@@ -156,6 +169,7 @@ logGood() {
 }
 
 logValue() {
+    # no_tracing
     # Log the value $1 described as $2
     # $1 = value to log
     # $2 = description of that value
@@ -163,6 +177,7 @@ logValue() {
 }
 
 logVariable() {
+    # no_tracing
     # Log the name and value of variable $1
     # $1 = name of variable to log
     local -r Name=$1

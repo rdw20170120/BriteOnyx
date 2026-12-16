@@ -36,7 +36,7 @@ _main() {
         >/dev/null \
         2>"${FileLog}"
 
-    logDone 'Project source files tagged'
+    logDone 'Tagged (ctags) project source files'
 }
 
 if [[ -v boFramework ]]; then

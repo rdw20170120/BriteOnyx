@@ -6,6 +6,7 @@ functionIsStable configureManpath && return 0
 
 # shellcheck disable=SC2120
 configureManpath() {
+    no_tracing
     # Configure MANPATH environment variable
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
@@ -34,6 +35,6 @@ definedStable "${BASH_SOURCE[0]-}" configureManpath
 
 # Dependencies:
 import functionality
-# import logging
+import logging
 
 configureManpath

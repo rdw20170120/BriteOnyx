@@ -15,7 +15,7 @@ _main() {
     changeDirectory "${boProjectHome}"
     execute git pull
 
-    logDone 'Project files pulled'
+    logDone 'Pulled project files'
 }
 
 if [[ -v boFramework ]]; then

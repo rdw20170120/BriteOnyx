@@ -4,6 +4,7 @@
 set -euo pipefail
 
 sourced "$0" "${BASH_SOURCE[0]-}"
+# NO: logActivity "Activating BriteOnyx in framework '${boFramework}'"
 
 boFrameworkPath=${boFramework}/bin
 declare -grx boFrameworkPath
@@ -17,4 +18,4 @@ import configureManpath
 import configureXdg
 import configurePath
 
-logDone "BriteOnyx framework successfully activated in '${boFramework}'"
+logDone "Activated BriteOnyx in framework '${boFramework}'"

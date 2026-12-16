@@ -5,6 +5,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable maybeDeleteDirectoryTree && return 0
 
 maybeDeleteDirectoryTree() {
+    no_tracing
     # Delete directory tree $1, if it exists
     # $1 = directory tree to maybe delete
     called "${FUNCNAME[0]}" "$@"

@@ -117,7 +117,7 @@ _main() {
     [[ -n "${Dir1}" ]] && [[ -n "${Dir2}" ]] && {
         logActivity "Comparing file contents in two directory trees"
         _compare "${Dir1}" "${Dir2}"
-        logDone "Directory trees have same contents, no differences found"
+        logDone "Diffed directory trees, no differences found"
     }
 }
 

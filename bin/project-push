@@ -22,7 +22,7 @@ _main() {
         abort 'Push aborted since Git working directory is dirty'
     fi
 
-    logDone 'Project file changes pushed to remote repository'
+    logDone 'Pushed project file changes to remote repository'
 }
 
 if [[ -v boFramework ]]; then

@@ -5,6 +5,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable maybeCreateDirectoryTree && return 0
 
 maybeCreateDirectoryTree() {
+    no_tracing
     # Create directory tree $1, if it does not already exist
     # $1 = directory tree to maybe create
     called "${FUNCNAME[0]}" "$@"

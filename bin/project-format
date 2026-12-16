@@ -29,7 +29,7 @@ _main() {
     _formatBash "${boProjectHome}"/briteonyx
     _formatBash "${boProjectHome}"/framework
 
-    logDone 'Project source files formatted'
+    logDone 'Formatted project source files'
 }
 
 if [[ -v boFramework ]]; then

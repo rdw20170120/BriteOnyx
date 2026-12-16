@@ -7,6 +7,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable called && return 0
 
 called() {
+    # no_tracing
     # Acknowledge that function $1 was called with remaining arguments
     # $1 = function name from FUNCNAME[0]
 
@@ -20,6 +21,7 @@ called() {
 }
 
 logArgument() {
+    # no_tracing
     # Log argument with value $1, index $2, described as $3
     # $1 = argument value
     # $2 = argument positional index
@@ -31,6 +33,7 @@ logArgument() {
 }
 
 requireArguments() {
+    # no_tracing
     # Require that function $1 received expected number of arguments
     # $1 = function name (from FUNCNAME[0])
     # $2 = actual number of arguments received by caller (from $#)

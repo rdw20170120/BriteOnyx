@@ -3,6 +3,8 @@
 # vim: set ft=bash:
 
 sourced "$0" "${BASH_SOURCE[0]-}"
+logActivity "Customizing BriteOnyx in project '${boProjectHome}'"
+[[ -v boIsTesting ]] || declare -gx boLogLevel=${boLogLevelGood}
 
 # Project path consists
 # of project root 'bin' directory (absolute path)
@@ -17,4 +19,4 @@ maybeCreateDirectoryTree "${boProjectDirTmp}"
 
 configureManpath
 configurePath
-declare -gx boLogLevel=${boLogLevelGood}
+logDone "Customized BriteOnyx in project '${boProjectHome}'"

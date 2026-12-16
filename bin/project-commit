@@ -19,7 +19,7 @@ _main() {
     changeDirectory "${boProjectHome}"
     execute git commit --template="${File}"
 
-    logDone 'Staged source file changes committed'
+    logDone 'Committed staged source file changes'
 }
 
 if [[ -v boFramework ]]; then

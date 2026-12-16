@@ -12,7 +12,7 @@ _main() {
 
     logWarn 'Nothing to test, yet'
 
-    logDone 'Project tested'
+    logDone 'Tested project'
 }
 
 if [[ -v boFramework ]]; then

@@ -26,9 +26,9 @@ _main() {
                 "${_Tag}" \
                 HEAD
 
-            logDone 'Repository tagged'
+            logDone 'Tagged repository'
         else
-            fail 2 'Tagging aborted since Git working directory is dirty'
+            abort 'Tagging aborted since Git working directory is dirty'
         fi
     else
         # shellcheck disable=SC2154

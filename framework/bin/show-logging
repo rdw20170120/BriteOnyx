@@ -10,26 +10,28 @@ _main() {
 
     local -r boLogLevel=${boLogLevelAll}
 
-    logActivity "Showing logging"
-
-    logDebug "Temporarily overrode boLogLevel to show all message kinds"
-    logDebug "'boLogLevel=0' will disable all logging messages"
-    logDebug "'boLogLevel=5' is recommended for day-to-day personal use"
-    logDebug "'boLogLevel=6' is the default (for production deployment use)"
-    logDebug "'boLogLevel=8' will enable all logging messages"
+    logDebug 'Temporarily overrode boLogLevel to show all message kinds'
     logVariable boLogLevel
 
-    logBad "(2) This is a BAD message (big failure)."
-    logError "(3) This is an error message."
-    logWarn "(4) This is a warning message."
-    logGood "(5) This is a GOOD message (big success)."
-    logInfo "(6) This is an informational message."
-    logDebug "(7) This is a debugging message."
-    logTrace "(8) This is a tracing message."
+    logBad "(${boLogLevelBad}) This is a BAD message (big failure)."
+    logError "(${boLogLevelError}) This is an error message."
+    logWarn "(${boLogLevelWarn}) This is a warning message."
+    logGood "(${boLogLevelGood}) This is a GOOD message (big success)."
+    logInfo "(${boLogLevelInfo}) This is an informational message."
+    logDebug "(${boLogLevelDebug}) This is a debugging message."
+    logTrace "(${boLogLevelTrace}) This is a tracing message."
 
-    logAction "For when a script executes some action, typically with significant side-effects"
-    logActivity "For when a script begins some activity"
-    logDone "For when a script successfully completes some activity"
+    logAction 'For when a script executes some action, typically with significant side-effects'
+    logActivity 'For when a script begins an activity'
+    logDone 'For when a script successfully completes that activity'
+
+    # shellcheck disable=SC2016
+    {
+        logDebug 'boLogLevel=${boLogLevelOff} will disable all logging messages'
+        logDebug 'boLogLevel=${boLogLevelGood} is recommended for day-to-day personal use'
+        logDebug 'boLogLevel=${boLogLevelDefault} is the default (for production deployment use)'
+        logDebug 'boLogLevel=${boLogLevelAll} will enable all logging messages'
+    }
 }
 
 if [[ -v boFramework ]]; then

@@ -10,7 +10,7 @@ _main() {
 
     logWarn 'Nothing to clean, yet'
 
-    logDone 'Workflow project cleaned'
+    logDone 'Cleaned project artifacts'
 }
 
 if [[ -v boFramework ]]; then

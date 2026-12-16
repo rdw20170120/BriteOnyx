@@ -10,7 +10,7 @@ _main() {
 
     logWarn 'Nothing to compile, yet'
 
-    logDone 'Code compiled'
+    logDone 'Compiled code'
 }
 
 if [[ -v boFramework ]]; then

@@ -12,7 +12,6 @@ if [[ -v boNO ]]; then
 fi
 
 ###################################################################################################
-[[ -v boIsTesting ]] && declare -gx boLogLevel=7
 
 # Establish project home directory
 boProjectHome="$(cd "$(dirname "${BASH_SOURCE[0]-}")"/../.. && pwd -P)"
@@ -33,7 +32,7 @@ sourceOptionalScript "${boProjectHome}"/briteonyx/bash/customize.bash
 
 import changeDirectory
 changeDirectory "${boProjectHome}"
-logDone "Project successfully activated in '${boProjectHome}'"
+logDone "Activated BriteOnyx in project '${boProjectHome}'"
 
 # MUST be last
 configureShellForInteracting

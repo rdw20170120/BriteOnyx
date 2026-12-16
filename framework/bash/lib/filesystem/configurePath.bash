@@ -7,6 +7,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable configurePath && return 0
 
 configurePath() {
+    no_tracing
     # Configure PATH environment variable
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
@@ -58,6 +59,6 @@ definedStable "${BASH_SOURCE[0]-}" configurePath
 
 # Dependencies:
 import functionality
-# import logging
+import logging
 
 configurePath

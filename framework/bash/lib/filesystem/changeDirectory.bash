@@ -5,6 +5,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable changeDirectory && return 0
 
 changeDirectory() {
+    no_tracing
     # Change current working directory to $1
     # $1 = target directory
     called "${FUNCNAME[0]}" "$@"
@@ -20,7 +21,6 @@ changeDirectory() {
 definedStable "${BASH_SOURCE[0]-}" changeDirectory
 
 # Dependencies:
-# import core
 import functionality
 import requireCommand
 import requireDirectory
