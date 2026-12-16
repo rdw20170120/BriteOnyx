@@ -5,7 +5,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable requireVariable && return 0
 
 requireVariable() {
-    no_tracing
+    # no_tracing
     # Require variable $1
     # $1 = name of variable that is required
     local -r Name=$1

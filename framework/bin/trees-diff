@@ -124,9 +124,10 @@ _main() {
 if [[ -v boFramework ]]; then
     executed "$0" "${BASH_SOURCE[0]-}"
     import functionality
+    import logging
+    import requireDirectory
     requireCommand basename
     requireCommand cat
     requireCommand diff
-    import requireDirectory
     _main "$@"
 fi

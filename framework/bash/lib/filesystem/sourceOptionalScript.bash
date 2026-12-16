@@ -6,7 +6,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable sourceOptionalScript && return 0
 
 sourceOptionalScript() {
-    no_tracing
+    # NO: no_tracing
     # 'source' optional script $1, with remaining arguments
     # $1 = script that is optional (but argument is NOT)
     called "${FUNCNAME[0]}" "$@"
@@ -28,4 +28,4 @@ definedStable "${BASH_SOURCE[0]-}" sourceOptionalScript
 
 # Dependencies:
 import functionality
-# import logging
+import logging

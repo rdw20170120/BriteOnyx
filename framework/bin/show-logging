@@ -37,5 +37,6 @@ _main() {
 if [[ -v boFramework ]]; then
     executed "$0" "${BASH_SOURCE[0]-}"
     import functionality
+    import logging
     _main "$@"
 fi

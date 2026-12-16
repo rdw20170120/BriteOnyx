@@ -424,6 +424,7 @@ _testCommand() {
     Options=$(_translateOptions "${Interactive}" "${Login}" "${Tracing}")
 
     # Reconfigure shell for testing
+    # NO: local -
     configureShellForInteracting
     {
         # shellcheck disable=SC2030,SC2031
@@ -505,6 +506,7 @@ _testDirect() {
     local -r File=${Name}.out
 
     # Reconfigure shell for testing
+    # NO: local -
     configureShellForInteracting
     {
         # shellcheck disable=SC2031
@@ -693,5 +695,6 @@ _main() {
 if [[ -v boFramework ]]; then
     executed "$0" "${BASH_SOURCE[0]-}"
     import functionality
+    import logging
     time _main "$@"
 fi

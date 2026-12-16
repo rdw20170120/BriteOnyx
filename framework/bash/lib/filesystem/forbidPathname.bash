@@ -5,7 +5,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable forbidPathname && return 0
 
 forbidPathname() {
-    no_tracing
+    # no_tracing
     # Forbid pathname $1
     # $1 = pathname that must not exist
     called "${FUNCNAME[0]}" "$@"

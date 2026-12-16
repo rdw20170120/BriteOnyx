@@ -13,6 +13,7 @@ declare -grx boFramework
 [[ -v boProjectHome ]] && declare -grx boProjectHome
 
 sourceRequiredScript "${boFramework}"/bash/import.bash
+import logging
 import core
 import configureManpath
 import configureXdg

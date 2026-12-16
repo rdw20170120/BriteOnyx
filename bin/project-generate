@@ -152,8 +152,10 @@ _main() {
 
 if [[ -v boFramework ]]; then
     executed "$0" "${BASH_SOURCE[0]-}"
+    import core
     import forbidPathname
     import functionality
+    import logging
     import maybeCreateDirectoryTree
     import maybeDeleteDirectoryTree
     import requireCommand

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1090,SC2004,SC2034
+# shellcheck disable=SC1090,SC2004,SC2034,SC2329
 # vim: set ft=bash:
 set -euo pipefail
 
@@ -28,7 +28,8 @@ define_no_tracing() {
     shopt -s expand_aliases
     alias no_tracing='local - ; set +x'
 }
-define_no_tracing
+unset -f define_no_tracing
+# TODO: define_no_tracing
 
 ###################################################################################################
 [[ -v boLogLevel ]] || declare -gx boLogLevel=6
@@ -294,7 +295,7 @@ defined "${BASH_SOURCE[0]-}" abort
 defined "${BASH_SOURCE[0]-}" abortOnFail
 defined "${BASH_SOURCE[0]-}" configureShellForInteracting
 defined "${BASH_SOURCE[0]-}" configureShellForScripting
-defined "${BASH_SOURCE[0]-}" define_no_tracing
+# TODO: defined "${BASH_SOURCE[0]-}" define_no_tracing
 defined "${BASH_SOURCE[0]-}" defined
 defined "${BASH_SOURCE[0]-}" definedStable
 defined "${BASH_SOURCE[0]-}" executed

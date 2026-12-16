@@ -5,7 +5,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable maybeCreateDirectoryTree && return 0
 
 maybeCreateDirectoryTree() {
-    no_tracing
+    # no_tracing
     # Create directory tree $1, if it does not already exist
     # $1 = directory tree to maybe create
     called "${FUNCNAME[0]}" "$@"
@@ -24,8 +24,9 @@ maybeCreateDirectoryTree() {
 definedStable "${BASH_SOURCE[0]-}" maybeCreateDirectoryTree
 
 # Dependencies:
-# import core
+import core
 import forbidPathname
 import functionality
+import logging
 import requireCommand
 import requireDirectory
