@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2034,SC2154
 # vim: set ft=bash:
-set -euo pipefail
 
 sourced "$0" "${BASH_SOURCE[0]-}"
 logActivity "Customizing BriteOnyx in project '${boProjectHome}'"

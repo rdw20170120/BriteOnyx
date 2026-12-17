@@ -5,7 +5,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable changeDirectory && return 0
 
 changeDirectory() {
-    # no_tracing
+    no_trace
     # Change current working directory to $1
     # $1 = target directory
     called "${FUNCNAME[0]}" "$@"
@@ -18,6 +18,7 @@ changeDirectory() {
     # TODO: Check against `${PWD}`
     # TODO: Check against `$(pwd)`
 }
+
 definedStable "${BASH_SOURCE[0]-}" changeDirectory
 
 # Dependencies:

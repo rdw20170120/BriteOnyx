@@ -7,7 +7,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable configureXdg && return 0
 
 configureXdg() {
-    # no_tracing
+    no_trace
     # Configure XDG environment variables
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0

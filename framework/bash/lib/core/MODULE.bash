@@ -7,7 +7,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable execute && return 0
 
 execute() {
-    # no_tracing
+    # NO: no_trace
     # Execute command-with-arguments $@, with error handling
 
     logAction "Executing: $*"
@@ -20,8 +20,8 @@ definedStable "${BASH_SOURCE[0]-}" execute
 # Unless they are redefined elsewhere
 # From 'bootstrap.bash':
 # NO: _log in 'logging.bash'
-# NO: configureShellForInteracting in 'checkUsabilityForInteracting.bash'
-# NO: configureShellForScripting in 'checkUsabilityForInteracting.bash'
+# NO: configureShellOptionsForInteracting in 'configureShellOptionsForInteracting.bash'
+# NO: configureShellOptionsForScripting in 'configureShellOptionsForInteracting.bash'
 # NO: logDebug in 'logging.bash'
 # NO: logError in 'logging.bash'
 # NO: logInfo in 'logging.bash'
@@ -32,7 +32,7 @@ definedStable "${boHome}"/briteonyx/bash/bootstrap.bash _requireToBeExecuted
 definedStable "${boHome}"/briteonyx/bash/bootstrap.bash _requireToBeSourced
 definedStable "${boHome}"/briteonyx/bash/bootstrap.bash abort
 definedStable "${boHome}"/briteonyx/bash/bootstrap.bash abortOnFail
-definedStable "${boHome}"/briteonyx/bash/bootstrap.bash define_no_tracing
+definedStable "${boHome}"/briteonyx/bash/bootstrap.bash define_tracing
 definedStable "${boHome}"/briteonyx/bash/bootstrap.bash defined
 definedStable "${boHome}"/briteonyx/bash/bootstrap.bash definedStable
 definedStable "${boHome}"/briteonyx/bash/bootstrap.bash executed
@@ -42,8 +42,9 @@ definedStable "${boHome}"/briteonyx/bash/bootstrap.bash requireFile
 definedStable "${boHome}"/briteonyx/bash/bootstrap.bash requireScript
 definedStable "${boHome}"/briteonyx/bash/bootstrap.bash sourceRequiredScript
 definedStable "${boHome}"/briteonyx/bash/bootstrap.bash sourced
+definedStable "${boHome}"/briteonyx/bash/bootstrap.bash configureRetrace
 
 # Dependencies:
 # Some 'bootstrap.bash' functions are redefined in these modules:
-import checkUsabilityForInteracting
+import configureShellOptionsForInteracting
 import logging

@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC1091,SC2154
 # vim: set ft=bash:
-set -euo pipefail
 
+alias configureForScripting='set +o history ; set -euo pipefail'
+configureForScripting
 echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 
 ###################################################################################################
@@ -33,7 +34,8 @@ import changeDirectory
 changeDirectory "${boProjectHome}"
 
 # MUST be last
-checkUsabilityForScripting
-configureShellForInteracting
-checkUsabilityForInteracting
+reportShellOptions
+checkShellOptionsForScripting
 logDone "Activated BriteOnyx in project '${boProjectHome}'"
+configureShellOptionsForInteracting
+checkShellOptionsForInteracting

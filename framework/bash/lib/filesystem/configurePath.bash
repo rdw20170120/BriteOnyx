@@ -7,7 +7,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable configurePath && return 0
 
 configurePath() {
-    # no_tracing
+    no_trace
     # Configure PATH environment variable
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0

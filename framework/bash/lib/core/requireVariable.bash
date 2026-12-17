@@ -5,7 +5,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable requireVariable && return 0
 
 requireVariable() {
-    # no_tracing
+    no_trace
     # Require variable $1
     # $1 = name of variable that is required
     local -r Name=$1
@@ -14,6 +14,7 @@ requireVariable() {
     [[ ${_Value} != something_unexpected ]] ||
         abort "Undefined variable '${Name}'"
 }
+
 definedStable "${BASH_SOURCE[0]-}" requireVariable
 
 # Dependencies

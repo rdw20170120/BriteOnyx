@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1090,SC2004,SC2034,SC2329
+# shellcheck disable=SC1090,SC2004,SC2034,SC2155,SC2329
 # vim: set ft=bash:
-set -euo pipefail
 
+configureForScripting
 echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 
 ###################################################################################################
@@ -18,30 +18,54 @@ if [[ -v boNO ]]; then
 fi
 
 ###################################################################################################
-define_no_tracing() {
+# Manage execution tracing
+
+define_tracing() {
     # This alias is used to disable debug tracing during a function's execution.
     # Call it immediately (first line) within a function definition.
     # Bash will automatically undo the change at the end of the function's execution.
     # To use it, we must enable the expansion of aliases.
     # We have wrapped it in a function so that we can redefine the alias at will,
     # which is necessary since aliases do not export to child processes.
+    # See 'import.bash'
+
     shopt -s expand_aliases
-    alias no_tracing='local - ; set +x'
+    alias no_trace='local - ; set +x'
+    alias retrace='${Retrace:-}'
+    alias untrace='local Retrace= ; configureRetrace ; set +x ; echo "Retrace=${Retrace}"'
+
+    # NOTE: To disable (allow tracing anyway), uncomment these next three lines
+    # alias no_trace=''
+    alias retrace=''
+    alias untrace=''
 }
-define_no_tracing
+define_tracing
+
+configureRetrace() {
+    # Conditionally return the command to re-enable execution tracing
+    # This function is NOT intended to be called directly.
+    # Instead, it is used by the 'untrace'/'retrace' aliases like this:
+    # NAME() {
+    #     untrace
+    #     ...
+    #     retrace
+    # }
+
+    [[ "$-" == *x* ]] && Retrace='set -x'
+}
 
 ###################################################################################################
 [[ -v boLogLevel ]] || declare -gx boLogLevel=6
 
 _log() {
-    # no_tracing
+    no_trace
     if (("$1" <= "${boLogLevel}")); then
         printf '%s\n' "$2" >&2
     fi
 }
 
 _requireToBeExecuted() {
-    # no_tracing
+    no_trace
     # Require the calling script to be executed, NOT 'source'd
     # $1 = name of executable (e.g., from "$0")
     # $2 = pathname of calling script (e.g., from "${BASH_SOURCE[0]-}")
@@ -57,7 +81,7 @@ _requireToBeExecuted() {
 }
 
 _requireToBeSourced() {
-    # no_tracing
+    no_trace
     # Require the calling script to be 'source'd, NOT executed
     # $1 = name of executable (e.g., from "$0")
     # $2 = pathname of calling script (e.g., from "${BASH_SOURCE[0]-}")
@@ -76,7 +100,7 @@ _requireToBeSourced() {
 }
 
 abort() {
-    # no_tracing
+    no_trace
     # Abort, with message $1 and optional error/exit/status code $2
     # $1 = message to print
     # $2 = error/exit/status code
@@ -99,7 +123,7 @@ abort() {
 }
 
 abortOnFail() {
-    # no_tracing
+    no_trace
     # Abort ONLY on failure of previous command
     # $1 = error/exit/status code of previous command (from $?)
     # $2 = message to print on fail (optional)
@@ -119,9 +143,8 @@ abortOnFail() {
     fi
 }
 
-configureShellForInteracting() {
-    # NO: no_tracing
-    # reportShellOptions
+configureShellOptionsForInteracting() {
+    untrace
 
     # Keep these enabled at all times
     set -o pipefail
@@ -131,12 +154,11 @@ configureShellForInteracting() {
     set +o errexit
     set +o nounset
 
-    # reportShellOptions
+    retrace
 }
 
-configureShellForScripting() {
-    # NO: no_tracing
-    # reportShellOptions
+configureShellOptionsForScripting() {
+    untrace
 
     # Keep these enabled at all times
     set -o pipefail
@@ -146,11 +168,11 @@ configureShellForScripting() {
     set -o errexit
     set -o nounset
 
-    # reportShellOptions
+    retrace
 }
 
 defined() {
-    # no_tracing
+    no_trace
     # Acknowledge that function $2 was defined in script $1
     # $1 = current script (from ${BASH_SOURCE[0]-})
     # $2 = name of function that was just defined
@@ -164,7 +186,7 @@ defined() {
 }
 
 definedStable() {
-    # no_tracing
+    no_trace
     # Acknowledge that function $2 was defined as "stable" in script $1
     # $1 = current script (from ${BASH_SOURCE[0]-})
     # $2 = name of function that was just defined
@@ -178,7 +200,7 @@ definedStable() {
 }
 
 executed() {
-    # no_tracing
+    # NO: no_trace
     # Acknowledge that script was executed, verified from arguments
     # $1 = current executable (from $0)
     # $2 = current script name (from ${BASH_SOURCE[0]-})
@@ -187,11 +209,11 @@ executed() {
 
     _requireToBeExecuted "${Executable}" "${Script}"
     logTrace "Executed '${Script}'"
-    configureShellForScripting
+    configureShellOptionsForScripting
 }
 
 functionIsStable() {
-    # no_tracing
+    no_trace
     # Return whether function $1 is stable,
     # according to BriteOnyx 'import' convention
     # $1 = function name
@@ -222,7 +244,7 @@ logTrace() { _log 8 "TRACE: $1"; }
 logWarn() { _log 4 "WARN:  $1"; }
 
 reportShellOptions() {
-    # NO: no_tracing
+    no_trace
     logDebug "'set' enabled short options: \$-='$-'"
     logDebug "'set' enabled long options: SHELLOPTS='${SHELLOPTS}'"
     # shellcheck disable=SC2312
@@ -230,7 +252,7 @@ reportShellOptions() {
 }
 
 requireFile() {
-    # no_tracing
+    no_trace
     # Require file $1
     # $1 = pathname that is required to be a file
     local Pathname=$1
@@ -241,7 +263,7 @@ requireFile() {
 }
 
 requirePathname() {
-    # no_tracing
+    no_trace
     # Require pathname $1
     # $1 = pathname that is required to exist
     local Pathname=$1
@@ -251,7 +273,7 @@ requirePathname() {
 }
 
 requireScript() {
-    # no_tracing
+    no_trace
     # Require script $1, invocable via 'source'
     # $1 = pathname that is required to be a readable script file
     local Pathname=$1
@@ -262,13 +284,13 @@ requireScript() {
 }
 
 sourceRequiredScript() {
-    # NO: no_tracing
+    # NO: no_trace
     # 'source' required script $1, with remaining arguments
     # $1 = script pathname
     local Script=$1
     shift 1
 
-    configureShellForScripting
+    configureShellOptionsForScripting
     # Script=$(absolute "${Script}")
     requireScript "${Script}"
     logTrace "Sourcing script '${Script}'"
@@ -276,7 +298,7 @@ sourceRequiredScript() {
 }
 
 sourced() {
-    # no_tracing
+    # NO: no_trace
     # Acknowledge that script was sourced, verified from arguments
     # $1 = current executable (from $0)
     # $2 = current script name (from ${BASH_SOURCE[0]-})
@@ -286,7 +308,7 @@ sourced() {
     # Script=$(absolute "${Script}")
     _requireToBeSourced "${Executable}" "${Script}"
     logTrace "Sourced  script '${Script}'"
-    configureShellForScripting
+    configureShellOptionsForScripting
 }
 
 ###################################################################################################
@@ -296,9 +318,10 @@ defined "${BASH_SOURCE[0]-}" _requireToBeExecuted
 defined "${BASH_SOURCE[0]-}" _requireToBeSourced
 defined "${BASH_SOURCE[0]-}" abort
 defined "${BASH_SOURCE[0]-}" abortOnFail
-defined "${BASH_SOURCE[0]-}" configureShellForInteracting
-defined "${BASH_SOURCE[0]-}" configureShellForScripting
-defined "${BASH_SOURCE[0]-}" define_no_tracing
+defined "${BASH_SOURCE[0]-}" configureRetrace
+defined "${BASH_SOURCE[0]-}" configureShellOptionsForInteracting
+defined "${BASH_SOURCE[0]-}" configureShellOptionsForScripting
+defined "${BASH_SOURCE[0]-}" define_tracing
 defined "${BASH_SOURCE[0]-}" defined
 defined "${BASH_SOURCE[0]-}" definedStable
 defined "${BASH_SOURCE[0]-}" executed

@@ -29,12 +29,12 @@ declare -girx boLogLevelDefault=${boLogLevelInfo}
 # Assign 'boLogLevel' a value to control the severity of what actually gets logged (output)
 [[ -v boLogLevel ]] || declare -gix boLogLevel=${boLogLevelDefault}
 
-# These logging color variables
+# These logging control variables
 # will hold the necessary control codes
 # to "flavor" the logging output.
 # They are not limited to color,
 # but can also include other attributes such as bold.
-# For now, they are "do nothing" placeholders
+# Here they are "do nothing" placeholders
 # which should be given real values during customization.
 # Note that 'boLogControlReset' is reserved for "return to normal".
 [[ -v boLogControlBad ]] || declare -gx boLogControlBad=
@@ -50,7 +50,7 @@ declare -girx boLogLevelDefault=${boLogLevelInfo}
 # Replace base logging functions (defined in 'bootstrap.bash')
 
 _log() {
-    # no_tracing
+    no_trace
     # Log message $1 at severity level $2 (plus a couple of other arguments for details)
     # $1 = message to log
     # $2 = severity (just one letter)
@@ -84,7 +84,7 @@ _log() {
 }
 
 logDebug() {
-    # no_tracing
+    no_trace
     # Log message $1 at DEBUG severity level
     # $1 = message to log
     # shellcheck disable=SC2086
@@ -92,7 +92,7 @@ logDebug() {
 }
 
 logError() {
-    # no_tracing
+    no_trace
     # Log message $1 at ERROR severity level
     # $1 = message to log
     # shellcheck disable=SC2086
@@ -100,7 +100,7 @@ logError() {
 }
 
 logInfo() {
-    # no_tracing
+    no_trace
     # Log message $1 at INFO severity level
     # $1 = message to log
     # shellcheck disable=SC2086
@@ -108,7 +108,7 @@ logInfo() {
 }
 
 logTrace() {
-    # no_tracing
+    no_trace
     # Log message $1 at TRACE severity level
     # $1 = message to log
     # shellcheck disable=SC2086
@@ -116,7 +116,7 @@ logTrace() {
 }
 
 logWarn() {
-    # no_tracing
+    no_trace
     # Log message $1 at WARN severity level
     # $1 = message to log
     # shellcheck disable=SC2086
@@ -127,26 +127,26 @@ logWarn() {
 # Add new logging functions
 
 isTracing() {
-    # no_tracing
+    no_trace
     ((${boLogLevel} >= ${boLogLevelTrace}))
 }
 
 logAction() {
-    # no_tracing
+    no_trace
     # Log message $1 about a script action
     # $1 = message
     logInfo "$1"
 }
 
 logActivity() {
-    # no_tracing
+    no_trace
     # Log message $1 about a script activity
     # $1 = message
     logInfo "Begin: $1..."
 }
 
 logBad() {
-    # no_tracing
+    no_trace
     # Log message $1 at BAD severity level
     # $1 = message to log
     # shellcheck disable=SC2086
@@ -154,14 +154,14 @@ logBad() {
 }
 
 logDone() {
-    # no_tracing
+    no_trace
     # Log message $1 about successfully completing a script activity
     # $1 = message
     logGood "Done: $1"
 }
 
 logGood() {
-    # no_tracing
+    no_trace
     # Log message $1 at GOOD severity level
     # $1 = message to log
     # shellcheck disable=SC2086
@@ -169,7 +169,7 @@ logGood() {
 }
 
 logValue() {
-    # no_tracing
+    no_trace
     # Log the value $1 described as $2
     # $1 = value to log
     # $2 = description of that value
@@ -177,7 +177,7 @@ logValue() {
 }
 
 logVariable() {
-    # no_tracing
+    no_trace
     # Log the name and value of variable $1
     # $1 = name of variable to log
     local -r Name=$1

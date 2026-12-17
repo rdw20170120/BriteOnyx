@@ -2,6 +2,7 @@
 # shellcheck disable=SC1091,SC2154
 # vim: set ft=bash:
 set -euo pipefail
+set +o history
 
 # shellcheck disable=SC2120
 _build() {

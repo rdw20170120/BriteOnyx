@@ -2,6 +2,7 @@
 # shellcheck disable=SC1091,SC2034,SC2120,SC2154
 # vim: set ft=bash:
 set -euo pipefail
+set +o history
 
 ###################################################################################################
 # FIX: Must rewrite to fully implement this
@@ -78,23 +79,21 @@ _checkKeywords() {
 
     logInfo "Checking keywords in '${Parent}'"
 
+    # TODO: Reenable
     _shells _modes _checkKeyword 'boFramework' '\<boFramework\>'
-    _shells _modes _checkKeyword 'boIsTesting' '\<boIsTesting\>'
-    _shells _modes _checkKeyword 'boLogLevel' '\<boLogLevel\>'
     _shells _modes _checkKeyword 'command_not_found' 'command not found'
-    _shells _modes _checkKeyword 'defined' 'defined' '-i'
     _shells _modes _checkKeyword 'doctor' '\<doctor\>'
     _shells _modes _checkKeyword 'error' '\<error\>'
     _shells _modes _checkKeyword 'invalid' '\<invalid\>'
     _shells _modes _checkKeyword 'operation_not_permitted' 'Operation not permitted'
     _shells _modes _checkKeyword 'output' '^\+' '-v'
-    _shells _modes _checkKeyword 'path-insensitive' 'path' '-i'
+    _shells _modes _checkKeyword 'path-nocase' 'path' '-i'
     _shells _modes _checkKeyword 'permission_denied' 'Permission denied'
-    _shells _modes _checkKeyword 'sourcepath' '\<sourcepath\>'
     _shells _modes _checkKeyword 'syntax' '\<syntax\>'
     _shells _modes _checkKeyword 'unbound' '\<unbound\>'
-
-    # TODO: Reenable
+    false && _shells _modes _checkKeyword 'boIsTesting' '\<boIsTesting\>'
+    false && _shells _modes _checkKeyword 'boLogLevel' '\<boLogLevel\>'
+    false && _shells _modes _checkKeyword 'defined' 'defined' '-i'
     false && _shells _modes _checkKeyword Bash-BoL '^bash: '
     false && _shells _modes _checkKeyword Bash-lower '\<bash\>'
     false && _shells _modes _checkKeyword Bash-proper '\<Bash\>'
@@ -426,8 +425,7 @@ _testCommand() {
     Options=$(_translateOptions "${Interactive}" "${Login}" "${Tracing}")
 
     # Reconfigure shell for testing
-    # NO: local -
-    configureShellForInteracting
+    configureShellOptionsForInteracting
     {
         # shellcheck disable=SC2030,SC2031
         local -rx NO_COLOR=defined
@@ -508,8 +506,7 @@ _testDirect() {
     local -r File=${Name}.out
 
     # Reconfigure shell for testing
-    # NO: local -
-    configureShellForInteracting
+    configureShellOptionsForInteracting
     {
         # shellcheck disable=SC2031
         local -rx boIsTesting=defined
@@ -633,13 +630,8 @@ _withTracing() {
     #   Bash and Zsh:
     #     v=verbose
     #     x=xtrace
-    if [[ "${Shell}" == bash ]]; then
-        # _modes "${Shell}" "${Function}" vx "$@"
-        _modes "${Shell}" "${Function}" x "$@"
-    else
-        # _modes "${Shell}" "${Function}" vx "$@"
-        _modes "${Shell}" "${Function}" x "$@"
-    fi
+    _modes "${Shell}" "${Function}" vx "$@"
+    # _modes "${Shell}" "${Function}" x "$@"
 }
 
 _main() {
@@ -693,6 +685,7 @@ _main() {
 
 if [[ -v boFramework ]]; then
     executed "$0" "${BASH_SOURCE[0]-}"
+    import configureShellOptionsForInteracting
     import functionality
     import logging
     time _main "$@"

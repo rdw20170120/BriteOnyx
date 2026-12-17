@@ -6,7 +6,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable gitStatusIsClean && return 0
 
 gitStatusIsClean() {
-    # no_tracing
+    no_trace
     # Return whether status of Git working directory $1 is clean
     # $1 = Git working directory
     # Exit code 0 = clean
@@ -27,6 +27,7 @@ gitStatusIsClean() {
 
     ((${Count} == 0))
 }
+
 definedStable "${BASH_SOURCE[0]-}" gitStatusIsClean
 
 # Dependencies:

@@ -2,6 +2,7 @@
 # shellcheck disable=SC2034
 # vim: set ft=bash:
 set -euo pipefail
+set +o history
 
 echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 

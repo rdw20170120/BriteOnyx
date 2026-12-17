@@ -5,6 +5,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable requireValue && return 0
 
 requireValue() {
+    no_trace
     # Require value $1
     # $1 = value that is required
     requireArguments "${FUNCNAME[0]}" $# 1

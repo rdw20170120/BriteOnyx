@@ -6,7 +6,7 @@ set -euo pipefail
 sourced "$0" "${BASH_SOURCE[0]-}"
 
 _maybeSource() {
-    # NO: no_tracing
+    # NO: no_trace
     # Maybe source (potential) script $1
     # $1 = pathname of (potential) script to source
     local Script=$1
@@ -16,7 +16,7 @@ _maybeSource() {
 }
 
 import() {
-    # NO: no_tracing
+    # NO: no_trace
     # Import library script associated with name $1
     # $1 = (partial) name of library script
     local Name=$1
@@ -25,7 +25,7 @@ import() {
         logTrace "Function '${Name}' is stable, NOT attempting to import a replacement"
         return 0
     fi
-    # TODO: define_no_tracing
+    define_tracing
     _maybeSource "${boFramework}"/bash/lib/"${Name}".bash ||
         _maybeSource "${boFramework}"/bash/lib/core/"${Name}".bash ||
         _maybeSource "${boFramework}"/bash/lib/filesystem/"${Name}".bash ||
@@ -38,4 +38,5 @@ definedStable "${BASH_SOURCE[0]-}" _maybeSource
 definedStable "${BASH_SOURCE[0]-}" import
 
 # Dependencies:
+import core
 import logging

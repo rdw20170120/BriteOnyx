@@ -2,6 +2,7 @@
 # shellcheck disable=SC1091,SC2312
 # vim: set ft=bash:
 set -euo pipefail
+set +o history
 
 # TODO: Change output to match 'show-color-16'
 

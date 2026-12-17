@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # vim: set ft=bash:
-set -euo pipefail
 
 _main() {
     called "${FUNCNAME[0]}" "$@"

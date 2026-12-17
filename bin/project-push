@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2154
 # vim: set ft=bash:
-set -euo pipefail
 
 _main() {
     called "${FUNCNAME[0]}" "$@"

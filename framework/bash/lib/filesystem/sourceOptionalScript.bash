@@ -6,7 +6,7 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable sourceOptionalScript && return 0
 
 sourceOptionalScript() {
-    # NO: no_tracing
+    # NO: no_trace
     # 'source' optional script $1, with remaining arguments
     # $1 = script that is optional (but argument is NOT)
     called "${FUNCNAME[0]}" "$@"

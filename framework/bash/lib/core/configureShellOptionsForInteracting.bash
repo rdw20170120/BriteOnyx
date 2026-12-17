@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2034
 # vim: set ft=bash:
 set -euo pipefail
 
 sourced "$0" "${BASH_SOURCE[0]-}"
-functionIsStable checkUsabilityForInteracting && return 0
+functionIsStable configureShellOptionsForInteracting && return 0
 
 # We are only checking shell usability here
 # based on the settings of shell options
@@ -22,6 +21,7 @@ functionIsStable checkUsabilityForInteracting && return 0
 # TODO: Refactor for better design ('is' functions, etc.)
 
 _applyOption() {
+    # NO: no_trace
     # Check status of 'set' long option $2 for shell usability mode $1
     # $1 = shell usability mode ('interacting' or 'scripting')
     # $2 = target function prefix ('_check' or '_configure')
@@ -72,6 +72,7 @@ _applyOption() {
 }
 
 _applySetOptionPreferences() {
+    # NO: no_trace
     # $1 = shell usability mode
     # $2 = target function prefix ('_check' or '_configure')
     if (($# != 2)); then
@@ -90,7 +91,7 @@ _applySetOptionPreferences() {
         ${Set} functrace off off T
         ${Set} hashall on on h
         ${Set} histexpand off off H
-        ${Set} history on on
+        ${Set} history on off
         ${Set} ignoreeof off off
         ${Set} interactive-comments on both
         ${Set} keyword off off k
@@ -113,6 +114,7 @@ _applySetOptionPreferences() {
 }
 
 _applyShoptOptionPreferences() {
+    # NO: no_trace
     # $1 = shell usability mode
     # $2 = target function prefix ('_check' or '_configure')
     if (($# != 2)); then
@@ -156,7 +158,7 @@ _applyShoptOptionPreferences() {
         ${Shopt} globskipdots on on
         ${Shopt} globstar on on
         ${Shopt} gnu_errfmt on on
-        ${Shopt} histappend on on
+        ${Shopt} histappend on off
         ${Shopt} histreedit off off
         ${Shopt} histverify off off
         ${Shopt} hostcomplete on on
@@ -187,6 +189,7 @@ _applyShoptOptionPreferences() {
 }
 
 _checkSetOptionAllowBoth() {
+    no_trace
     # Check status of 'set' option $1, allowing both enabled or disabled
     if (($# != 1)); then
         abort "'${FUNCNAME[0]}' requires 1 argument instead of $#"
@@ -197,6 +200,7 @@ _checkSetOptionAllowBoth() {
 }
 
 _checkSetOptionPreferDisabled() {
+    no_trace
     # Check status of 'set' option $1, preferring that it be disabled
     if (($# != 1)); then
         abort "'${FUNCNAME[0]}' requires 1 argument instead of $#"
@@ -207,6 +211,7 @@ _checkSetOptionPreferDisabled() {
 }
 
 _checkSetOptionPreferEnabled() {
+    no_trace
     # Check status of 'set' option $1, preferring that it be enabled
     if (($# != 1)); then
         abort "'${FUNCNAME[0]}' requires 1 argument instead of $#"
@@ -216,7 +221,20 @@ _checkSetOptionPreferEnabled() {
     [[ ! -o $1 ]] || logDebug "'set' option '$1' is enabled"
 }
 
+_checkShellOptions() {
+    no_trace
+    # Check shell usability
+    # $1 = shell usability mode
+    if (($# != 1)); then
+        abort "'${FUNCNAME[0]}' requires 1 argument instead of $#"
+    fi
+
+    _applySetOptionPreferences "$1" _check
+    _applyShoptOptionPreferences "$1" _check
+}
+
 _checkShoptOptionAllowBoth() {
+    no_trace
     # Check status of 'shopt' option $1, allowing both enabled or disabled
     if (($# != 1)); then
         abort "'${FUNCNAME[0]}' requires 1 argument instead of $#"
@@ -230,6 +248,7 @@ _checkShoptOptionAllowBoth() {
 }
 
 _checkShoptOptionPreferDisabled() {
+    no_trace
     # Check status of 'shopt' option $1, preferring that it be disabled
     if (($# != 1)); then
         abort "'${FUNCNAME[0]}' requires 1 argument instead of $#"
@@ -243,6 +262,7 @@ _checkShoptOptionPreferDisabled() {
 }
 
 _checkShoptOptionPreferEnabled() {
+    no_trace
     # Check status of 'shopt' option $1, preferring that it be enabled
     if (($# != 1)); then
         abort "'${FUNCNAME[0]}' requires 1 argument instead of $#"
@@ -255,18 +275,8 @@ _checkShoptOptionPreferEnabled() {
     fi
 }
 
-_checkUsability() {
-    # Check shell usability
-    # $1 = shell usability mode
-    if (($# != 1)); then
-        abort "'${FUNCNAME[0]}' requires 1 argument instead of $#"
-    fi
-
-    _applySetOptionPreferences "$1" _check
-    _applyShoptOptionPreferences "$1" _check
-}
-
 _configureSetOptionAllowBoth() {
+    # NO: no_trace
     # Configure status of 'set' option $1, allowing both enabled or disabled
     if (($# != 1)); then
         abort "'${FUNCNAME[0]}' requires 1 argument instead of $#"
@@ -276,6 +286,7 @@ _configureSetOptionAllowBoth() {
 }
 
 _configureSetOptionPreferDisabled() {
+    # NO: no_trace
     # Configure status of 'set' option $1, preferring that it be disabled
     if (($# != 1)); then
         abort "'${FUNCNAME[0]}' requires 1 argument instead of $#"
@@ -285,6 +296,7 @@ _configureSetOptionPreferDisabled() {
 }
 
 _configureSetOptionPreferEnabled() {
+    # NO: no_trace
     # Configure status of 'set' option $1, preferring that it be enabled
     if (($# != 1)); then
         abort "'${FUNCNAME[0]}' requires 1 argument instead of $#"
@@ -293,7 +305,8 @@ _configureSetOptionPreferEnabled() {
     set -o "$1"
 }
 
-_configureShell() {
+_configureShellOptions() {
+    # NO: no_trace
     # Configure shell options
     # $1 = shell usability mode
     if (($# != 1)); then
@@ -305,6 +318,7 @@ _configureShell() {
 }
 
 _configureShoptOptionAllowBoth() {
+    # NO: no_trace
     # Configure status of 'shopt' option $1, allowing both enabled or disabled
     if (($# != 1)); then
         abort "'${FUNCNAME[0]}' requires 1 argument instead of $#"
@@ -314,6 +328,7 @@ _configureShoptOptionAllowBoth() {
 }
 
 _configureShoptOptionPreferDisabled() {
+    # NO: no_trace
     # Configure status of 'shopt' option $1, preferring that it be disabled
     if (($# != 1)); then
         abort "'${FUNCNAME[0]}' requires 1 argument instead of $#"
@@ -323,6 +338,7 @@ _configureShoptOptionPreferDisabled() {
 }
 
 _configureShoptOptionPreferEnabled() {
+    # NO: no_trace
     # Configure status of 'shopt' option $1, preferring that it be enabled
     if (($# != 1)); then
         abort "'${FUNCNAME[0]}' requires 1 argument instead of $#"
@@ -331,36 +347,46 @@ _configureShoptOptionPreferEnabled() {
     shopt -s "$1"
 }
 
-checkUsabilityForInteracting() {
+checkShellOptionsForInteracting() {
+    no_trace
     if (($# != 0)); then
         abort "'${FUNCNAME[0]}' requires 0 arguments instead of $#"
     fi
 
-    _checkUsability 'interacting'
+    _checkShellOptions 'interacting'
 }
 
-checkUsabilityForScripting() {
+checkShellOptionsForScripting() {
+    no_trace
     if (($# != 0)); then
         abort "'${FUNCNAME[0]}' requires 0 arguments instead of $#"
     fi
 
-    _checkUsability 'scripting'
+    _checkShellOptions 'scripting'
 }
 
-configureShellForInteracting() {
+configureShellOptionsForInteracting() {
+    # NO: no_trace
+    untrace
     if (($# != 0)); then
         abort "'${FUNCNAME[0]}' requires 0 arguments instead of $#"
     fi
 
-    _configureShell 'interacting'
+    _configureShellOptions 'interacting'
+
+    retrace
 }
 
-configureShellForScripting() {
+configureShellOptionsForScripting() {
+    # NO: no_trace
+    untrace
     if (($# != 0)); then
         abort "'${FUNCNAME[0]}' requires 0 arguments instead of $#"
     fi
 
-    _configureShell 'scripting'
+    _configureShellOptions 'scripting'
+
+    retrace
 }
 
 definedStable "${BASH_SOURCE[0]-}" _applyOption
@@ -369,21 +395,22 @@ definedStable "${BASH_SOURCE[0]-}" _applyShoptOptionPreferences
 definedStable "${BASH_SOURCE[0]-}" _checkSetOptionAllowBoth
 definedStable "${BASH_SOURCE[0]-}" _checkSetOptionPreferDisabled
 definedStable "${BASH_SOURCE[0]-}" _checkSetOptionPreferEnabled
+definedStable "${BASH_SOURCE[0]-}" _checkShellOptions
 definedStable "${BASH_SOURCE[0]-}" _checkShoptOptionAllowBoth
 definedStable "${BASH_SOURCE[0]-}" _checkShoptOptionPreferDisabled
 definedStable "${BASH_SOURCE[0]-}" _checkShoptOptionPreferEnabled
-definedStable "${BASH_SOURCE[0]-}" _checkUsability
 definedStable "${BASH_SOURCE[0]-}" _configureSetOptionAllowBoth
 definedStable "${BASH_SOURCE[0]-}" _configureSetOptionPreferDisabled
 definedStable "${BASH_SOURCE[0]-}" _configureSetOptionPreferEnabled
-definedStable "${BASH_SOURCE[0]-}" _configureShell
+definedStable "${BASH_SOURCE[0]-}" _configureShellOptions
 definedStable "${BASH_SOURCE[0]-}" _configureShoptOptionAllowBoth
 definedStable "${BASH_SOURCE[0]-}" _configureShoptOptionPreferDisabled
 definedStable "${BASH_SOURCE[0]-}" _configureShoptOptionPreferEnabled
-definedStable "${BASH_SOURCE[0]-}" checkUsabilityForInteracting
-definedStable "${BASH_SOURCE[0]-}" checkUsabilityForScripting
-definedStable "${BASH_SOURCE[0]-}" configureShellForInteracting
-definedStable "${BASH_SOURCE[0]-}" configureShellForScripting
+definedStable "${BASH_SOURCE[0]-}" checkShellOptionsForInteracting
+definedStable "${BASH_SOURCE[0]-}" checkShellOptionsForScripting
+definedStable "${BASH_SOURCE[0]-}" configureShellOptionsForInteracting
+definedStable "${BASH_SOURCE[0]-}" configureShellOptionsForScripting
 
 # Dependencies:
+import core
 import logging
