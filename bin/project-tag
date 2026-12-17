@@ -40,6 +40,7 @@ if [[ -v boFramework ]]; then
     import changeDirectory
     import core
     import functionality
+    import gitStatusIsClean
     import logging
     import requireValue
     requireCommand git
