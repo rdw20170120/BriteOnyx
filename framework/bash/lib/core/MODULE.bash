@@ -14,7 +14,14 @@ execute() {
     "$@" || abortOnFail $? "from: $*"
 }
 
+isolate() {
+    # Wrap a command to protect its invocation of Bourne shell, with arguments
+    # TODO: Implement
+    env -i -S '' "$@"
+}
+
 definedStable "${BASH_SOURCE[0]-}" execute
+definedStable "${BASH_SOURCE[0]-}" isolate
 
 # Declare some bootstrap functions to be stable now,
 # Unless they are redefined elsewhere
@@ -42,7 +49,6 @@ definedStable "${boHome}"/briteonyx/bash/bootstrap.bash requireFile
 definedStable "${boHome}"/briteonyx/bash/bootstrap.bash requireScript
 definedStable "${boHome}"/briteonyx/bash/bootstrap.bash sourceRequiredScript
 definedStable "${boHome}"/briteonyx/bash/bootstrap.bash sourced
-definedStable "${boHome}"/briteonyx/bash/bootstrap.bash configureRetrace
 
 # Dependencies:
 # Some 'bootstrap.bash' functions are redefined in these modules:

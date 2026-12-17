@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1090,SC2004,SC2034,SC2155,SC2329
+# shellcheck disable=SC1090,SC2154
 # vim: set ft=bash:
 
 configureForScripting
@@ -31,28 +31,15 @@ define_tracing() {
 
     shopt -s expand_aliases
     alias no_trace='local - ; set +x'
-    alias retrace='${Retrace:-}'
-    alias untrace='local Retrace= ; configureRetrace ; set +x ; echo "Retrace=${Retrace}"'
+    alias retrace='${Retrace}'
+    alias untrace='local -r Retrace=${ [[ "$-" == *x* ]] && { set +x; echo "set -x";};}'
 
     # NOTE: To disable (allow tracing anyway), uncomment these next three lines
     # alias no_trace=''
-    alias retrace=''
-    alias untrace=''
+    # alias retrace=''
+    # alias untrace=''
 }
 define_tracing
-
-configureRetrace() {
-    # Conditionally return the command to re-enable execution tracing
-    # This function is NOT intended to be called directly.
-    # Instead, it is used by the 'untrace'/'retrace' aliases like this:
-    # NAME() {
-    #     untrace
-    #     ...
-    #     retrace
-    # }
-
-    [[ "$-" == *x* ]] && Retrace='set -x'
-}
 
 ###################################################################################################
 [[ -v boLogLevel ]] || declare -gx boLogLevel=6
@@ -248,7 +235,7 @@ reportShellOptions() {
     logDebug "'set' enabled short options: \$-='$-'"
     logDebug "'set' enabled long options: SHELLOPTS='${SHELLOPTS}'"
     # shellcheck disable=SC2312
-    logDebug "'shopt' enabled options:\n$(shopt -p | grep -F 's ')"
+    logDebug "'shopt' enabled options:\n${ shopt -p | grep -F 's ';}"
 }
 
 requireFile() {
@@ -257,7 +244,7 @@ requireFile() {
     # $1 = pathname that is required to be a file
     local Pathname=$1
 
-    # Pathname=$(absolute "${Pathname}")
+    # Pathname=${ absolute "${Pathname}";}
     requirePathname "${Pathname}"
     [[ -f "${Pathname}" ]] || abort "Missing file '${Pathname}'"
 }
@@ -268,7 +255,7 @@ requirePathname() {
     # $1 = pathname that is required to exist
     local Pathname=$1
 
-    # Pathname=$(absolute "${Pathname}")
+    # Pathname=${ absolute "${Pathname}";}
     [[ -e "${Pathname}" ]] || abort "Missing pathname '${Pathname}'"
 }
 
@@ -278,7 +265,7 @@ requireScript() {
     # $1 = pathname that is required to be a readable script file
     local Pathname=$1
 
-    # Pathname=$(absolute "${Pathname}")
+    # Pathname=${ absolute "${Pathname}";}
     requireFile "${Pathname}"
     [[ -r "${Pathname}" ]] || abort "Unreadable file '${Pathname}'"
 }
@@ -291,7 +278,7 @@ sourceRequiredScript() {
     shift 1
 
     configureShellOptionsForScripting
-    # Script=$(absolute "${Script}")
+    # Script=${ absolute "${Script}";}
     requireScript "${Script}"
     logTrace "Sourcing script '${Script}'"
     source "${Script}" "$@"
@@ -305,7 +292,7 @@ sourced() {
     local -r Executable=$1
     local Script=$2
 
-    # Script=$(absolute "${Script}")
+    # Script=${ absolute "${Script}";}
     _requireToBeSourced "${Executable}" "${Script}"
     logTrace "Sourced  script '${Script}'"
     configureShellOptionsForScripting
@@ -318,7 +305,6 @@ defined "${BASH_SOURCE[0]-}" _requireToBeExecuted
 defined "${BASH_SOURCE[0]-}" _requireToBeSourced
 defined "${BASH_SOURCE[0]-}" abort
 defined "${BASH_SOURCE[0]-}" abortOnFail
-defined "${BASH_SOURCE[0]-}" configureRetrace
 defined "${BASH_SOURCE[0]-}" configureShellOptionsForInteracting
 defined "${BASH_SOURCE[0]-}" configureShellOptionsForScripting
 defined "${BASH_SOURCE[0]-}" define_tracing

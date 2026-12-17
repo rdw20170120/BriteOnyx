@@ -26,7 +26,7 @@ fi
 ###################################################################################################
 # Launch a new interactive Bash shell, configured by the project's profile script
 # If we don't, the project's configuration may collide with the account's configuration
-Script="$(cd "$(dirname "${BASH_SOURCE[0]-}")" && pwd -P)"/briteonyx/bash/activate.bash
+Script="${ cd "${ dirname "${BASH_SOURCE[0]-}";}" && pwd -P;}"/briteonyx/bash/activate.bash
 if [[ -f "${Script}" ]]; then
     # Order of Bash options matters (long first, short last)
     Cmd='bash'

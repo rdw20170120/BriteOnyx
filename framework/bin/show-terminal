@@ -8,25 +8,37 @@ set +o history
 # TODO: Right-align numbers in output
 
 _describeColor() {
-    # Write a line describing a terminal color
+    # Write a line describing a terminal foreground color
     # using `tput`
     # and by directly using ANSI escape sequences
-    # $1 = foreground color index
-    # $2 = foreground color ANSI code
-    # $3 = name for typical ANSI color at this index
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 3
-    # TODO: logArgument "$1" 1 'DESCRIPTION'
-    # TODO: logArgument "$1" 1 'DESCRIPTION'
-    # TODO: logArgument "$1" 1 'DESCRIPTION'
+    logArgument "$1" 1 'palette index'
+    logArgument "$2" 2 'ANSI color code'
+    logArgument "$3" 3 'ANSI color name'
+    local -ir Index=$1
+    local -r Ansi=$2
+    local -r Name="$3"
 
-    local -r Normal=$(tput sgr0)
-    local -r Postfix="$3"
-    local -r Prefix="This is typically"
-    local -r ViaAnsi="\e[0;$2m"
-    # shellcheck disable=SC2086
-    local -r ViaTput=$(tput setaf $1)
-    echo -e "${ViaAnsi}$1  (ANSI) ${Prefix}${Normal} ${ViaTput}(tput) ${Postfix}${Normal}"
+    local Decimal Hex Reset Rgb ViaAnsi ViaTput
+    printf -v Decimal '%02u' "${Index}"
+    printf -v Hex '%X' "${Index}"
+    Reset=${ tput sgr0;}
+    Rgb=${ xtermcontrol --get-color${Index};}
+    ViaAnsi="\e[0;${Ansi}m"
+    ViaTput=${ tput setaf ${Index};}
+
+    local Output=
+    Output+="${Hex}"
+    Output+="="
+    Output+="${Decimal}"
+    Output+=" "
+    Output+="ANSI: ${ViaAnsi}This is typically${Reset}"
+    Output+=" "
+    Output+="(${Rgb})"
+    Output+=" "
+    Output+="tput: ${ViaTput}${Name}${Reset}"
+    echo "${Output}"
 }
 
 _main() {
@@ -36,26 +48,18 @@ _main() {
 
     local -r boLogLevel=${boLogLevelDebug}
 
+    logWarn 'Note that some color combinations are not honored--and are altered--by the terminal'
     logActivity 'Showing terminal characteristics'
 
-    logInfo 'Terminal identification:'
-    logVariable COLORTERM
-    logVariable TERM
-    logVariable TERM_PROGRAM
-    logValue "$(tput longname)" 'tput longname'
-    logValue "$(tset -q)" 'tset -q'
-    # TODO: Check for current terminal and show more as appropriate
-    logValue "$(ghostty +show-config | rg theme)" 'Ghostty theme'
-
     logInfo 'Current 16-color (foreground) palette:'
-    _describeColor 0 30 'black'
+    _describeColor 0 30 'black (background)'
     _describeColor 1 31 'dark red'
     _describeColor 2 32 'dark green'
     _describeColor 3 33 'dark yellow'
     _describeColor 4 34 'dark blue'
     _describeColor 5 35 'dark magenta'
     _describeColor 6 36 'dark cyan'
-    _describeColor 7 37 'dark gray'
+    _describeColor 7 37 'dark white'
     _describeColor 8 90 'light black'
     _describeColor 9 91 'light red'
     _describeColor 10 92 'light green'
@@ -63,7 +67,23 @@ _main() {
     _describeColor 12 94 'light blue'
     _describeColor 13 95 'light magenta'
     _describeColor 14 96 'light cyan'
-    _describeColor 15 97 'light gray'
+    _describeColor 15 97 'light white'
+
+    logInfo 'Terminal identification:'
+    logVariable COLORTERM
+    logVariable TERM
+    logVariable TERM_PROGRAM
+    # TODO: Show more as appropriate
+    logValue "${boGhosttyTheme:-}" 'Ghostty theme'
+
+    logInfo 'Current terminal settings:'
+    stty -a
+    logInfo 'Other details:'
+    logValue "${ tty;}" 'terminal device'
+    logValue "${ tset -q;}" 'terminal type'
+    logValue "${ tput longname;}" 'terminfo longname'
+    logValue "${ tput -V;}" 'ncurses version used in tput'
+    logValue "${ tset -V;}" 'ncurses version used in tset'
 
     logInfo "Execute 'show-color-16' and/or 'show-color-256' to see more about the palette"
     logDone 'Showed terminal characteristics'
@@ -73,9 +93,10 @@ if [[ -v boFramework ]]; then
     executed "$0" "${BASH_SOURCE[0]-}"
     import functionality
     import logging
-    requireCommand ghostty
-    requireCommand rg
+    requireCommand stty
     requireCommand tput
     requireCommand tset
+    requireCommand tty
+    requireCommand xtermcontrol
     _main "$@"
 fi

@@ -21,14 +21,15 @@ _main() {
     logActivity 'Showing 256-color palette for current theme (foreground/background)'
     logWarn 'Note that some color combinations are not honored--and are altered--by the terminal'
 
-    local -r n=$(tput sgr0) # Reset to normal colors
+    local -r n=${ tput sgr0;}
+    # TODO: Can I change these command substitutions to avoid subshells?
     # shellcheck disable=SC2086
     for i in $(seq --separator ' ' ${min} ${max}); do
         # shellcheck disable=SC2155
-        local b=$(tput setab ${i})
+        local b=${ tput setab ${i};}
         for j in $(seq --separator ' ' 0 15); do
             # shellcheck disable=SC2155
-            local f=$(tput setaf ${j})
+            local f=${ tput setaf ${j};}
             echo -e "${f}${b}${j}/${i} ${text}${n}"
         done
     done

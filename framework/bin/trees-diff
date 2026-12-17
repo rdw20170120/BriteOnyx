@@ -24,7 +24,7 @@ _compare() {
     # FIX: This glob fails on an empty directory (since I changed my shell options for globbing)
     for Node in "$1"/*; do
         logDebug "Found node:  ${Node}"
-        Base=$(basename "${Node}")
+        Base=${ basename "${Node}";}
         if [[ -d "${Node}" ]]; then
             logDebug "Found directory:  ${Node}"
             if [[ -d "$2/${Base}" ]]; then

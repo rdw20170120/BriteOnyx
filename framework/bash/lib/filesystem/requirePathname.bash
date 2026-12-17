@@ -10,7 +10,7 @@ requirePathname() {
     # $1 = pathname that is required to exist
     local Pathname=$1
 
-    # Pathname=$(absolute "${Pathname}")
+    # Pathname=${ absolute "${Pathname}";}
     [[ -e "${Pathname}" ]] || abort "Missing pathname '${Pathname}'"
 }
 

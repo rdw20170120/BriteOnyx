@@ -17,6 +17,4 @@ declare -grx boProjectDirTmp=${boProjectHome}/tmp
 import maybeCreateDirectoryTree
 maybeCreateDirectoryTree "${boProjectDirTmp}"
 
-configureManpath
-configurePath
 logDone "Customized BriteOnyx in project '${boProjectHome}'"

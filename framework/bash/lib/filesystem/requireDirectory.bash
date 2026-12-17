@@ -10,7 +10,7 @@ requireDirectory() {
     # $1 = pathname that is required to be a directory
     local Pathname=$1
 
-    # Pathname=$(absolute "${Pathname}")
+    # Pathname=${ absolute "${Pathname}";}
     requirePathname "${Pathname}"
     [[ -d "${Pathname}" ]] || abort "Missing directory '${Pathname}'"
 }

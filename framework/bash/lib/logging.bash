@@ -71,7 +71,7 @@ _log() {
         else
             # TODO: Implement a "time" module
             # shellcheck disable=SC2312
-            local -r Timestamp=$(date -u +"%Y%m%d %H%M%SZ")
+            local -r Timestamp=${ date -u +"%Y%m%d %H%M%SZ";}
         fi
         local -r Output="${Timestamp} ${Severity}| ${Text}"
         if [[ -v NO_COLOR ]]; then

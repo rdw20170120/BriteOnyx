@@ -85,7 +85,7 @@ _applySetOptionPreferences() {
         # ${Set} LONG_NAME INTERACTIVE_STATUS SCRIPTING_STATUS [SHORT_NAME]
         ${Set} allexport off off a
         ${Set} braceexpand on on B
-        ${Set} emacs both both
+        ${Set} emacs off off
         ${Set} errexit off on e
         ${Set} errtrace off off E
         ${Set} functrace off off T
@@ -108,7 +108,7 @@ _applySetOptionPreferences() {
         ${Set} posix off off
         ${Set} privileged off off p
         ${Set} verbose off both v
-        ${Set} vi both both
+        ${Set} vi on on
         ${Set} xtrace off both x
     }
 }

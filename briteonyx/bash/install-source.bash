@@ -70,7 +70,7 @@ _install() {
     # TODO: test this 'mktemp' call on various OSes
     local _DirTmp
     # shellcheck disable=SC2154
-    _DirTmp=$(mktemp -d "${boInstallerHome}"/.XXXXXX)
+    _DirTmp=${ mktemp -d "${boInstallerHome}"/.XXXXXX;}
     local -r _DirTmp
     mkdir -p "${_DirTmp}"
 
@@ -133,4 +133,4 @@ _main() {
 }
 
 # shellcheck disable=SC2034
-boInstalledInto=$(_main "$@")
+boInstalledInto=${ _main "$@";}

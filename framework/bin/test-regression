@@ -298,22 +298,22 @@ _recordHostCharacteristics() {
         # And these:
         # shellcheck disable=SC2312
         {
-            logInfo "hostname -d = $(hostname -d)"
-            logInfo "hostname -f = $(hostname -f)"
-            logInfo "hostname -s = $(hostname -s)"
+            logInfo "hostname -d = ${ hostname -d;}"
+            logInfo "hostname -f = ${ hostname -f;}"
+            logInfo "hostname -s = ${ hostname -s;}"
         }
 
         # And these:
         # shellcheck disable=SC2312
         {
-            logInfo "uname -a = $(uname -a)"
-            logInfo "uname -m = $(uname -m)"
-            logInfo "uname -n = $(uname -n)"
-            logInfo "uname -o = $(uname -o)"
-            logInfo "uname -p = $(uname -p)"
-            logInfo "uname -r = $(uname -r)"
-            logInfo "uname -s = $(uname -s)"
-            logInfo "uname -v = $(uname -v)"
+            logInfo "uname -a = ${ uname -a;}"
+            logInfo "uname -m = ${ uname -m;}"
+            logInfo "uname -n = ${ uname -n;}"
+            logInfo "uname -o = ${ uname -o;}"
+            logInfo "uname -p = ${ uname -p;}"
+            logInfo "uname -r = ${ uname -r;}"
+            logInfo "uname -s = ${ uname -s;}"
+            logInfo "uname -v = ${ uname -v;}"
         }
     } &>"${Parent}"/host.out
 }
@@ -422,7 +422,7 @@ _testCommand() {
     [[ -v boNO ]] && Environment+=" boNO=${boNO}"
 
     local Options
-    Options=$(_translateOptions "${Interactive}" "${Login}" "${Tracing}")
+    Options=${ _translateOptions "${Interactive}" "${Login}" "${Tracing}";}
 
     # Reconfigure shell for testing
     configureShellOptionsForInteracting
@@ -652,10 +652,10 @@ _main() {
     # shellcheck disable=SC2312
     {
         # TODO: Implement a function that creates an associative array
-        local -r Arch=$(uname -m)
-        local -r Host=$(hostname -s)
-        local -r OsName=$(uname -s)
-        local -r OsVersion=$(uname -r)
+        local -r Arch=${ uname -m;}
+        local -r Host=${ hostname -s;}
+        local -r OsName=${ uname -s;}
+        local -r OsVersion=${ uname -r;}
         local -r TerminalName=${TERM_PROGRAM}
         local -r TerminalVersion=${TERM_PROGRAM_VERSION}
     }

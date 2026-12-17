@@ -14,7 +14,7 @@ sourceOptionalScript() {
     local Script=$1
     shift 1
 
-    # Script=$(absolute "${Script}")
+    # Script=${ absolute "${Script}";}
     if [[ -e "${Script}" ]]; then
         requireScript "${Script}"
         logTrace "Sourcing optional script '${Script}'"

@@ -23,7 +23,7 @@ gitStatusIsClean() {
     logDebug "Gathering status of Git repository '${Dir}'"
     # TODO: REFACTOR: to improve error handling
     # shellcheck disable=SC2312
-    local -ir Count=$(git status --porcelain | wc -l)
+    local -ir Count=${ git status --porcelain | wc -l;}
 
     ((${Count} == 0))
 }

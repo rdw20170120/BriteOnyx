@@ -16,7 +16,7 @@ changeDirectory() {
     execute cd "$1"
 
     # TODO: Check against `${PWD}`
-    # TODO: Check against `$(pwd)`
+    # TODO: Check against `${ pwd;}`
 }
 
 definedStable "${BASH_SOURCE[0]-}" changeDirectory
