@@ -6,9 +6,10 @@ set -euo pipefail
 sourced "$0" "${BASH_SOURCE[0]-}"
 # NO: logActivity "Activating BriteOnyx in framework '${boFramework}'"
 
+declare -grx boHome
+declare -grx boFramework
 boFrameworkPath=${boFramework}/bin
 declare -grx boFrameworkPath
-declare -grx boFramework
 
 [[ -v boProjectHome ]] && declare -grx boProjectHome
 

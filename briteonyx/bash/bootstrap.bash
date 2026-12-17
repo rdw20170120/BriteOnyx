@@ -28,8 +28,7 @@ define_no_tracing() {
     shopt -s expand_aliases
     alias no_tracing='local - ; set +x'
 }
-unset -f define_no_tracing
-# TODO: define_no_tracing
+define_no_tracing
 
 ###################################################################################################
 [[ -v boLogLevel ]] || declare -gx boLogLevel=6
@@ -226,6 +225,7 @@ reportShellOptions() {
     # NO: no_tracing
     logDebug "'set' enabled short options: \$-='$-'"
     logDebug "'set' enabled long options: SHELLOPTS='${SHELLOPTS}'"
+    # shellcheck disable=SC2312
     logDebug "'shopt' enabled options:\n$(shopt -p | grep -F 's ')"
 }
 
@@ -268,6 +268,7 @@ sourceRequiredScript() {
     local Script=$1
     shift 1
 
+    configureShellForScripting
     # Script=$(absolute "${Script}")
     requireScript "${Script}"
     logTrace "Sourcing script '${Script}'"
@@ -297,7 +298,7 @@ defined "${BASH_SOURCE[0]-}" abort
 defined "${BASH_SOURCE[0]-}" abortOnFail
 defined "${BASH_SOURCE[0]-}" configureShellForInteracting
 defined "${BASH_SOURCE[0]-}" configureShellForScripting
-# TODO: defined "${BASH_SOURCE[0]-}" define_no_tracing
+defined "${BASH_SOURCE[0]-}" define_no_tracing
 defined "${BASH_SOURCE[0]-}" defined
 defined "${BASH_SOURCE[0]-}" definedStable
 defined "${BASH_SOURCE[0]-}" executed

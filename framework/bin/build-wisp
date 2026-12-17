@@ -6,7 +6,7 @@ set -euo pipefail
 # shellcheck disable=SC2120
 _build() {
     # Build Wisp
-    # References 'boHomeWisp'
+    # References 'boWispHome'
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
@@ -14,7 +14,7 @@ _build() {
 
     maybeDeleteDirectoryTree "${Dir}"
     maybeCreateDirectoryTree "${Dir}"
-    execute cp -R "${boHomeWisp}"/ "${Dir}"
+    execute cp -R "${boWispHome}"/ "${Dir}"
     execute chmod -R u+w "${Dir}"
     changeDirectoryIn Dir
     env -i PATH="${PATH}" sh -c 'pwd -P'
@@ -51,8 +51,8 @@ _main() {
         https://github.com/Hinikaa/wisp
     # Installation script "returns" installed directory as boInstalledInto
     # shellcheck disable=SC2154
-    local -r boHomeWisp=${boInstalledInto}
-    logDebug "boHomeWisp=${boHomeWisp}"
+    local -r boWispHome=${boInstalledInto}
+    logDebug "boWispHome=${boWispHome}"
 
     _build
 }

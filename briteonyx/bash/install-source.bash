@@ -33,15 +33,15 @@ fi
 
 ###################################################################################################
 # Configure
-if [[ ! -v boHomeInstaller ]]; then
+if [[ ! -v boInstallerHome ]]; then
     if [[ -v XDG_CACHE_HOME ]]; then
-        boHomeInstaller=${XDG_CACHE_HOME}/boInstaller
+        boInstallerHome=${XDG_CACHE_HOME}/boInstaller
     else
-        boHomeInstaller=${HOME}/.cache/boInstaller
+        boInstallerHome=${HOME}/.cache/boInstaller
     fi
 fi
->&2 echo "DEBUG: Using boHomeInstaller = '${boHomeInstaller}'"
-# declare -r boHomeInstaller
+>&2 echo "DEBUG: Using boInstallerHome = '${boInstallerHome}'"
+# declare -r boInstallerHome
 
 ###################################################################################################
 
@@ -70,7 +70,7 @@ _install() {
     # TODO: test this 'mktemp' call on various OSes
     local _DirTmp
     # shellcheck disable=SC2154
-    _DirTmp=$(mktemp -d "${boHomeInstaller}"/.XXXXXX)
+    _DirTmp=$(mktemp -d "${boInstallerHome}"/.XXXXXX)
     local -r _DirTmp
     mkdir -p "${_DirTmp}"
 
@@ -118,7 +118,7 @@ _main() {
     local -r _Tag=$2
     local -r _Url=$3
 
-    local -r _Home=${boHomeInstaller}/${_Name}/${_Tag}
+    local -r _Home=${boInstallerHome}/${_Name}/${_Tag}
 
     if [[ -d ${_Home} ]]; then
         >&2 echo "INFO:  ${_Name} ${_Tag} already installed in directory '${_Home}'"
