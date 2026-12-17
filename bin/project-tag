@@ -8,8 +8,6 @@ _main() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0 1
 
-    requireCommand git
-
     # TODO: changeDirectoryIn boProjectHome
     changeDirectory "${boProjectHome}"
     if (($# == 1)); then
@@ -43,5 +41,7 @@ if [[ -v boFramework ]]; then
     import core
     import functionality
     import logging
+    import requireValue
+    requireCommand git
     _main "$@"
 fi

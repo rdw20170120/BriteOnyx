@@ -47,9 +47,11 @@ _main() {
     _checkBash "${boProjectHome}/framework/bash/*.bash" info
     _checkBash "${boProjectHome}/framework/bash/lib/*.bash" info
     false && _checkBash "${boProjectHome}/framework/bash/lib/array/*.bash" info
+    _checkBash "${boProjectHome}/framework/bash/lib/core/*.bash" info
     _checkBash "${boProjectHome}/framework/bash/lib/filesystem/*.bash" info
-    false && _checkBash "${boProjectHome}/framework/bash/lib/git/*.bash" info
+    _checkBash "${boProjectHome}/framework/bash/lib/git/*.bash" info
     false && _checkBash "${boProjectHome}/framework/bash/lib/string/*.bash" info
+    false && _checkBash "${boProjectHome}/framework/bash/lib/time/*.bash" info
     _checkBash "${boProjectHome}/framework/bin/*" info
     _checkBash "${boProjectHome}/source_me.bash" info
 

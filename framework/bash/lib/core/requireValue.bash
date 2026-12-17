@@ -2,8 +2,6 @@
 # vim: set ft=bash:
 
 sourced "$0" "${BASH_SOURCE[0]-}"
-requireBriteOnyx
-
 functionIsStable requireValue && return 0
 
 requireValue() {
@@ -11,7 +9,7 @@ requireValue() {
     # $1 = value that is required
     requireArguments "${FUNCNAME[0]}" $# 1
 
-    [[ -z "$1" ]] && fail 1 "Missing value"
+    [[ -z "$1" ]] && abort "Missing value"
 
     return 0
 }
