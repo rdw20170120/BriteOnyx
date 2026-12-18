@@ -29,7 +29,7 @@ To use BriteOnyx (for now):
   [install-source.bash](./briteonyx/bash/install-source.bash)
   script to some local `DIRECTORY`
 - read that script, understand it, OR do NOT ever trust it (seriously)
-- [pick a TAG](./tags)
+- [pick a TAG](../tags)
   , probably the latest
 - IF you trust it, use the script to install the BriteOnyx framework:
 
@@ -60,3 +60,5 @@ scripts across all my project repositories.
 That should happen over the next few weeks.
 Since this is the project repository for BriteOnyx itself,
 it is a special case.
+
+[My account](../)
