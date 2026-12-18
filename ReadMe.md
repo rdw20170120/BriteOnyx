@@ -29,8 +29,8 @@ To use BriteOnyx (for now):
   [install-source.bash](./briteonyx/bash/install-source.bash)
   script to some local `DIRECTORY`
 - read that script, understand it, OR do NOT ever trust it (seriously)
-- [pick a TAG](https://github.com/rdw20170120/BriteOnyx/tags)
-  probably the latest (though there will never be a `latest` tag)
+- [pick a TAG](./tags)
+  , probably the latest
 - IF you trust it, use the script to install the BriteOnyx framework:
 
 ```sh
