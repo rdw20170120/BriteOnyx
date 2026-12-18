@@ -318,7 +318,7 @@ _configureShellOptions() {
 }
 
 _configureShoptOptionAllowBoth() {
-    # NO: no_trace
+    no_trace
     # Configure status of 'shopt' option $1, allowing both enabled or disabled
     if (($# != 1)); then
         abort "'${FUNCNAME[0]}' requires 1 argument instead of $#"
@@ -366,26 +366,22 @@ checkShellOptionsForScripting() {
 }
 
 configureShellOptionsForInteracting() {
-    # NO: no_trace
     untrace
     if (($# != 0)); then
         abort "'${FUNCNAME[0]}' requires 0 arguments instead of $#"
     fi
 
     _configureShellOptions 'interacting'
-
     retrace
 }
 
 configureShellOptionsForScripting() {
-    # NO: no_trace
     untrace
     if (($# != 0)); then
         abort "'${FUNCNAME[0]}' requires 0 arguments instead of $#"
     fi
 
     _configureShellOptions 'scripting'
-
     retrace
 }
 

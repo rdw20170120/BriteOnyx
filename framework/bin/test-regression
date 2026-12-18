@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC1091,SC2034,SC2120,SC2154
 # vim: set ft=bash:
-set -euo pipefail
 set +o history
+set -euo pipefail
+
+[[ -v boFramework ]] || exit 0
+executed "$0" "${BASH_SOURCE[0]-}"
+import configureShellOptionsForInteracting
+import functionality
+import logging
 
 ###################################################################################################
 # FIX: Must rewrite to fully implement this
@@ -30,6 +36,7 @@ set +o history
 ###################################################################################################
 
 _checkKeyword() {
+    no_trace
     # Check keyword $5
     # in previous testing output for shell $1,
     # configured for (non)interactive $2 and (non)login $3
@@ -72,6 +79,7 @@ _checkKeyword() {
 }
 
 _checkKeywords() {
+    no_trace
     # Check all keywords,
     # recording output within parent directory
     called "${FUNCNAME[0]}" "$@"
@@ -260,6 +268,7 @@ _elide() {
 }
 
 _modes() {
+    # NO: no_trace
     # Prepare to call function $2
     # with all remaining arguments
     # for shell $1
@@ -278,7 +287,7 @@ _modes() {
 }
 
 _recordHostCharacteristics() {
-    # recording output within parent directory
+    no_trace
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
@@ -319,7 +328,7 @@ _recordHostCharacteristics() {
 }
 
 _recordTerminalCharacteristics() {
-    # recording output within parent directory
+    no_trace
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
@@ -359,6 +368,7 @@ _sanitize() {
 }
 
 _shell() {
+    # NO: no_trace
     # Prepare to call function $2
     # with all remaining arguments
     # for shell $1
@@ -372,6 +382,7 @@ _shell() {
 }
 
 _shells() {
+    # NO: no_trace
     # Prepare to call function $1
     # with all remaining arguments
     # for every shell
@@ -387,6 +398,7 @@ _shells() {
 }
 
 _testCommand() {
+    # NO: no_trace
     # Test execution of command $6 in shell $1,
     # configured for (non)interactive $2 and (non)login $3
     # and any optional tracing $4 options,
@@ -444,6 +456,7 @@ _testCommand() {
 }
 
 _testCommands() {
+    # NO: no_trace
     # Test execution of various commands across various shells and modes
     # recording output within parent directory
     called "${FUNCNAME[0]}" "$@"
@@ -493,6 +506,7 @@ _testCommands() {
 }
 
 _testDirect() {
+    # NO: no_trace
     # Test direct (from the existing shell) execution of command $2,
     # recording output within parent directory
     # in a file having $1 in its name
@@ -526,6 +540,7 @@ _testDirect() {
 }
 
 _testSuite() {
+    # NO: no_trace
     # Run all tests
     # recording output within parent directory $1
     called "${FUNCNAME[0]}" "$@"
@@ -580,6 +595,7 @@ _testSuite() {
 }
 
 _translateOptions() {
+    no_trace
     # Translate
     # indicators for (non)interactive $1 and (non)login $2 shell modes
     # plus any optional shell tracing options $3
@@ -600,6 +616,7 @@ _translateOptions() {
 }
 
 _withoutTracing() {
+    # NO: no_trace
     # Prepare to call function $2
     # with all remaining arguments
     # for shell $1
@@ -616,6 +633,7 @@ _withoutTracing() {
 }
 
 _withTracing() {
+    # NO: no_trace
     # Prepare to call function $2
     # with all remaining arguments
     # for shell $1
@@ -630,11 +648,13 @@ _withTracing() {
     #   Bash and Zsh:
     #     v=verbose
     #     x=xtrace
-    _modes "${Shell}" "${Function}" vx "$@"
-    # _modes "${Shell}" "${Function}" x "$@"
+    # FIX: Verbose has a bug, which I now hit routinely (alternate command substitution)
+    # _modes "${Shell}" "${Function}" vx "$@"
+    _modes "${Shell}" "${Function}" x "$@"
 }
 
 _main() {
+    # NO: no_trace
     # Test (again) my shell startup scripts, capturing the output
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
@@ -683,10 +703,4 @@ _main() {
     logDone 'Tested for regressions'
 }
 
-if [[ -v boFramework ]]; then
-    executed "$0" "${BASH_SOURCE[0]-}"
-    import configureShellOptionsForInteracting
-    import functionality
-    import logging
-    time _main "$@"
-fi
+time _main "$@"

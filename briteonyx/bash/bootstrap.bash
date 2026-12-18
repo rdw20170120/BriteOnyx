@@ -21,12 +21,9 @@ fi
 # Manage execution tracing
 
 define_tracing() {
-    # This alias is used to disable debug tracing during a function's execution.
-    # Call it immediately (first line) within a function definition.
-    # Bash will automatically undo the change at the end of the function's execution.
-    # To use it, we must enable the expansion of aliases.
-    # We have wrapped it in a function so that we can redefine the alias at will,
-    # which is necessary since aliases do not export to child processes.
+    local -
+    set +x
+    # Define aliases to manage execution tracing
     # See 'import.bash'
 
     shopt -s expand_aliases
@@ -187,6 +184,7 @@ definedStable() {
 }
 
 executed() {
+    untrace
     # NO: no_trace
     # Acknowledge that script was executed, verified from arguments
     # $1 = current executable (from $0)
@@ -197,6 +195,7 @@ executed() {
     _requireToBeExecuted "${Executable}" "${Script}"
     logTrace "Executed '${Script}'"
     configureShellOptionsForScripting
+    retrace
 }
 
 functionIsStable() {
@@ -229,6 +228,12 @@ logError() { _log 3 "ERROR: $1"; }
 logInfo() { _log 6 "INFO:  $1"; }
 logTrace() { _log 8 "TRACE: $1"; }
 logWarn() { _log 4 "WARN:  $1"; }
+
+preprompt() {
+    # Intended to be called from PROMPT_COMMAND
+    # TODO: Consider choosing colors based on whether the user is effectively root
+    echo "${boPromptControlPrefix}${USER}@${ hostname -s;}: ${PWD}${boPromptControlSuffix}"
+}
 
 reportShellOptions() {
     no_trace
@@ -285,6 +290,7 @@ sourceRequiredScript() {
 }
 
 sourced() {
+    untrace
     # NO: no_trace
     # Acknowledge that script was sourced, verified from arguments
     # $1 = current executable (from $0)
@@ -296,6 +302,7 @@ sourced() {
     _requireToBeSourced "${Executable}" "${Script}"
     logTrace "Sourced  script '${Script}'"
     configureShellOptionsForScripting
+    retrace
 }
 
 ###################################################################################################
@@ -317,6 +324,7 @@ defined "${BASH_SOURCE[0]-}" logError
 defined "${BASH_SOURCE[0]-}" logInfo
 defined "${BASH_SOURCE[0]-}" logTrace
 defined "${BASH_SOURCE[0]-}" logWarn
+defined "${BASH_SOURCE[0]-}" preprompt
 defined "${BASH_SOURCE[0]-}" reportShellOptions
 defined "${BASH_SOURCE[0]-}" requireFile
 defined "${BASH_SOURCE[0]-}" requirePathname
