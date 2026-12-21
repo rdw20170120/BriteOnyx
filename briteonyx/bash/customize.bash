@@ -4,7 +4,6 @@
 
 sourced "$0" "${BASH_SOURCE[0]-}"
 logActivity "Customizing BriteOnyx in project '${boProjectHome}'"
-[[ -v boIsTesting ]] || declare -gx boLogLevel=${boLogLevelGood}
 
 # Project path consists
 # of project root 'bin' directory (absolute path)

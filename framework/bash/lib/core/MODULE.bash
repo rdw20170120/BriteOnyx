@@ -17,12 +17,42 @@ execute() {
 isolate() {
     # NO: no_trace
     # Wrap a command to protect its invocation of Bourne shell, with arguments
-    # TODO: Implement
-    env -i -S '' "$@"
+
+    logAction "Isolating: $*"
+    local Environment=
+    Environment+=" COLORTERM=${COLORTERM:-}"
+    Environment+=" HOME=${HOME:-}"
+    Environment+=" LANG=${LANG:-}"
+    Environment+=" LOGNAME=${LOGNAME:-}"
+    Environment+=" MANCOLOR=${MANCOLOR:-}"
+    Environment+=" MANPAGER=${MANPAGER:-}"
+    Environment+=" MANPATH=${MANPATH:-}"
+    Environment+=" PATH=${PATH:-}"
+    Environment+=" PWD=${PWD:-}"
+    Environment+=" TERM=${TERM:-}"
+    Environment+=" TERMINFO=${TERMINFO:-}"
+    Environment+=" TERM_PROGRAM=${TERM_PROGRAM:-}"
+    Environment+=" TERM_PROGRAM_VERSION=${TERM_PROGRAM_VERSION:-}"
+    Environment+=" TMPDIR=${TMPDIR:-}"
+    Environment+=" USER=${USER:-}"
+    Environment+=" XDG_BIN_HOME=${XDG_BIN_HOME:-}"
+    Environment+=" XDG_CACHE_HOME=${XDG_CACHE_HOME:-}"
+    Environment+=" XDG_CONFIG_DIRS=${XDG_CONFIG_DIRS:-}"
+    Environment+=" XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-}"
+    Environment+=" XDG_DATA_DIRS=${XDG_DATA_DIRS:-}"
+    Environment+=" XDG_DATA_HOME=${XDG_DATA_HOME:-}"
+    Environment+=" XDG_STATE_HOME=${XDG_STATE_HOME:-}"
+    # shellcheck disable=SC2086
+    env -i ${Environment} "$@" || abortOnFail $? "from: env ... $*"
+}
+
+man() {
+    isolate command man "$@"
 }
 
 definedStable "${BASH_SOURCE[0]-}" execute
 definedStable "${BASH_SOURCE[0]-}" isolate
+definedStable "${BASH_SOURCE[0]-}" man
 
 # Declare some bootstrap functions to be stable now,
 # Unless they are redefined elsewhere

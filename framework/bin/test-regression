@@ -280,10 +280,9 @@ _modes() {
     shift 2
 
     "${Function}" "${Shell}" 'int' 'non' "$@"
-    # TODO: Reenable
-    false && "${Function}" "${Shell}" 'int' 'log' "$@"
-    false && "${Function}" "${Shell}" 'non' 'log' "$@"
-    false && "${Function}" "${Shell}" 'non' 'non' "$@"
+    "${Function}" "${Shell}" 'int' 'log' "$@"
+    "${Function}" "${Shell}" 'non' 'log' "$@"
+    "${Function}" "${Shell}" 'non' 'non' "$@"
 }
 
 _recordHostCharacteristics() {
@@ -490,7 +489,7 @@ _testCommands() {
 
     # Heavier stuff
     _shells _withoutTracing _testCommand 'doctor' 'doctor'
-    false && _shells _withoutTracing _testCommand 'test_sh_import' 'man -h'
+    _shells _withoutTracing _testCommand 'test_sh_import' 'man man'
 
     # Heaviest stuff
     # NO: _shells _withoutTracing _testCommand 'build-wisp' 'build-wisp'
@@ -579,7 +578,7 @@ _testSuite() {
 
     # Heavier stuff
     _testDirect 'doctor' 'doctor'
-    false && _testDirect 'test_sh_import' 'man -h'
+    _testDirect 'test_sh_import' 'man man'
 
     # Heaviest stuff
     # NO: _testDirect 'build-wisp' 'build-wisp'

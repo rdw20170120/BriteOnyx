@@ -26,10 +26,8 @@ These work item descriptions should be first candidates for their `git` commit m
 following my Conventional Commits.
 
 1. [ ] 0 TYPE(SCOPE): DESCRIPTION
-1. [ ] 1 feat(bash): Implement strategy for customization/extension scripts
-1. [ ] ? feat(bash): Adapt project scripts to be wrappers for project functions
-1. [ ] ? feat(bash): Rename `source_me.bash` to `activate_for_project.bash`
-1. [ ] A feat(bash): Enhance command-line argument handling
+1. [ ] 1 feat(bash): Implement strategy for customization scripts
+1. [ ] 2 feat(bash): Rename `source_me.bash` to `activate_for_project.bash`
 1. [ ] L feat(lua): Rewrite code generation in Lua
 1. [ ] L feat(lua): Try `wisp` as replacement shell
 1. [ ] L refactor(lua): Refactor functions into dependency tiers
@@ -38,13 +36,14 @@ following my Conventional Commits.
 1. [ ] P feat(bash): Create `alias`es for special comments
 1. [ ] P feat(bash): For each variant of Bash syntax, chose a preference
 1. [ ] P feat(bash): Implement `array` module
-1. [ ] P feat(bash): Implement `isolate` function for commands that invoke Bourne shell (`sh`)
 1. [ ] P feat(bash): Implement `string` module
 1. [ ] P fix(bash): Prefer variable assignment over capturing command substitution
 1. [ ] P refactor(bash): Extract BriteOnyx from other project repositories
+1. [ ] Z feat(bash): Adapt project scripts to be wrappers for project functions
 1. [ ] Z feat(bash): Check for unwanted naming or syntax
 1. [ ] Z feat(bash): Check for unwanted special comment keywords
 1. [ ] Z feat(bash): Check for uppercase letter right after special comment keyword
+1. [ ] Z feat(bash): Enhance command-line argument handling
 1. [ ] Z feat(bash): Implement 'check' functions
 1. [ ] Z feat(bash): Implement 'is' functions
 1. [ ] Z feat(bash): Implement 'report' functions
@@ -63,6 +62,7 @@ following my Conventional Commits.
 1. [x] feat(bash): Honor [`NO_COLOR`](https://no-color.org)
 1. [x] feat(bash): Implement `NO_TIME` to disable nonessential timestamps in output
 1. [x] feat(bash): Implement `boNO` to disable BriteOnyx
+1. [x] feat(bash): Implement `isolate` function
 1. [x] feat(bash): Minimize BriteOnyx's mandatory footprint
 1. [x] feat(bash): Retain stable functions for executable scripts
 1. [x] feat(git): Reimplement `git` commit template
