@@ -5,8 +5,8 @@
 sourced "$0" "${BASH_SOURCE[0]-}"
 logActivity "Customizing BriteOnyx in project '${boProjectHome}'"
 
-# Project path consists
-# of project root 'bin' directory (absolute path)
+# Project path consists of
+# project root 'bin' directory (absolute path)
 # overridden by
 # potential subproject 'bin' directories (relative path)
 boProjectPath=./bin:${boProjectHome}/bin
