@@ -26,8 +26,8 @@ These work item descriptions should be first candidates for their `git` commit m
 following my Conventional Commits.
 
 1. [ ] 0 TYPE(SCOPE): DESCRIPTION
-1. [ ] 1 feat(bash): Implement strategy for customization scripts
 1. [ ] 2 feat(bash): Rename `source_me.bash` to `activate_for_project.bash`
+1. [ ] ? feat(bash): Implement strategy for customization scripts
 1. [ ] L feat(lua): Rewrite code generation in Lua
 1. [ ] L feat(lua): Try `wisp` as replacement shell
 1. [ ] L refactor(lua): Refactor functions into dependency tiers
