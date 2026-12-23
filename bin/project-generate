@@ -1,6 +1,23 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2154
 # vim: set ft=bash:
+set +o history
+set -euo pipefail
+
+[[ -v boFramework ]] || {
+    echo "ERROR: Aborting, missing 'boFramework'" >&2
+    exit 1
+}
+executed "$0" "${BASH_SOURCE[0]-}"
+import core
+import forbidPathname
+import functionality
+import logging
+import maybeCreateDirectoryTree
+import maybeDeleteDirectoryTree
+import requireCommand
+import requireDirectory
+requireCommand ln
 
 _generateFile() {
     # Generate temporary source file $2 from example source file $1
@@ -149,16 +166,4 @@ _main() {
     logDone 'Generated source files synchronized (if YOU did your job)'
 }
 
-if [[ -v boFramework ]]; then
-    executed "$0" "${BASH_SOURCE[0]-}"
-    import core
-    import forbidPathname
-    import functionality
-    import logging
-    import maybeCreateDirectoryTree
-    import maybeDeleteDirectoryTree
-    import requireCommand
-    import requireDirectory
-    requireCommand ln
-    _main "$@"
-fi
+_main "$@"

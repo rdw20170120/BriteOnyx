@@ -3,6 +3,8 @@
 # vim: set ft=bash:
 
 sourced "$0" "${BASH_SOURCE[0]-}"
+sourceOptionalScript "${XDG_CONFIG_HOME}"/briteonyx/bash/customize.bash
+
 logActivity "Customizing BriteOnyx in project '${boProjectHome}'"
 
 # Project path consists of

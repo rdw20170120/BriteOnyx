@@ -1,8 +1,18 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC1091,SC2312
 # vim: set ft=bash:
-set -euo pipefail
 set +o history
+set -euo pipefail
+
+[[ -v boFramework ]] || {
+    echo "ERROR: Aborting, missing 'boFramework'" >&2
+    exit 1
+}
+executed "$0" "${BASH_SOURCE[0]-}"
+import functionality
+import logging
+requireCommand seq
+requireCommand tput
 
 # TODO: Change output to use hexadecimal values
 
@@ -34,11 +44,4 @@ _main() {
     logDone 'Showed 16-color palette'
 }
 
-if [[ -v boFramework ]]; then
-    executed "$0" "${BASH_SOURCE[0]-}"
-    import functionality
-    import logging
-    requireCommand seq
-    requireCommand tput
-    _main "$@"
-fi
+_main "$@"

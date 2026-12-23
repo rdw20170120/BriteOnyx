@@ -4,7 +4,10 @@
 set +o history
 set -euo pipefail
 
-[[ -v boFramework ]] || exit 0
+[[ -v boFramework ]] || {
+    echo "ERROR: Aborting, missing 'boFramework'" >&2
+    exit 1
+}
 executed "$0" "${BASH_SOURCE[0]-}"
 import configureShellOptionsForInteracting
 import functionality
@@ -90,6 +93,7 @@ _checkKeywords() {
     # TODO: Reenable
     _shells _modes _checkKeyword 'boFramework' '\<boFramework\>'
     _shells _modes _checkKeyword 'command_not_found' 'command not found'
+    _shells _modes _checkKeyword 'conditional_expected' 'conditional binary operator expected'
     _shells _modes _checkKeyword 'doctor' '\<doctor\>'
     _shells _modes _checkKeyword 'error' '\<error\>'
     _shells _modes _checkKeyword 'invalid' '\<invalid\>'

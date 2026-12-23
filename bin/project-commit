@@ -1,6 +1,20 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2154
 # vim: set ft=bash:
+set +o history
+set -euo pipefail
+
+[[ -v boFramework ]] || {
+    echo "ERROR: Aborting, missing 'boFramework'" >&2
+    exit 1
+}
+executed "$0" "${BASH_SOURCE[0]-}"
+import changeDirectory
+import core
+import functionality
+import logging
+import requireCommand
+requireCommand git
 
 _main() {
     called "${FUNCNAME[0]}" "$@"
@@ -21,13 +35,4 @@ _main() {
     logDone 'Committed staged source file changes'
 }
 
-if [[ -v boFramework ]]; then
-    executed "$0" "${BASH_SOURCE[0]-}"
-    import changeDirectory
-    import core
-    import functionality
-    import logging
-    import requireCommand
-    requireCommand git
-    _main "$@"
-fi
+_main "$@"

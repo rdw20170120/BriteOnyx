@@ -4,6 +4,19 @@
 set -euo pipefail
 set +o history
 
+[[ -v boFramework ]] || {
+    echo "ERROR: Aborting, missing 'boFramework'" >&2
+    exit 1
+}
+executed "$0" "${BASH_SOURCE[0]-}"
+import functionality
+import logging
+requireCommand stty
+requireCommand tput
+requireCommand tset
+requireCommand tty
+requireCommand xtermcontrol
+
 # TODO: Add hexadecimal values to output
 # TODO: Right-align numbers in output
 
@@ -89,14 +102,4 @@ _main() {
     logDone 'Showed terminal characteristics'
 }
 
-if [[ -v boFramework ]]; then
-    executed "$0" "${BASH_SOURCE[0]-}"
-    import functionality
-    import logging
-    requireCommand stty
-    requireCommand tput
-    requireCommand tset
-    requireCommand tty
-    requireCommand xtermcontrol
-    _main "$@"
-fi
+_main "$@"

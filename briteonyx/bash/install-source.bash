@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # vim: set ft=bash:
+set +o history
 set -euo pipefail
 
->&2 echo "TRACE: Running ${BASH_SOURCE[0]-}"
+echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 
 # TODO: consider whether this script could be executed instead
 

@@ -2,8 +2,6 @@
 # shellcheck disable=SC1091,SC2154
 # vim: set ft=bash:
 
-alias configureForScripting='set +o history ; set -euo pipefail'
-configureForScripting
 echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 
 ###################################################################################################
@@ -24,7 +22,6 @@ source "${boProjectHome}"/briteonyx/bash/bootstrap.bash
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash
 
 import sourceOptionalScript
-sourceOptionalScript "${XDG_CONFIG_HOME}"/briteonyx/bash/customize.bash
 sourceOptionalScript "${boProjectHome}"/briteonyx/bash/customize.bash
 configureManpath
 configurePath

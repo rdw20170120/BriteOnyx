@@ -75,10 +75,10 @@ _log() {
         fi
         local -r Output="${Timestamp} ${Severity}| ${Text}"
         if [[ -v NO_COLOR ]]; then
-            echo -e "${Output}" >&2
+            echo "${Output}" >&2
         else
             # TODO: Consider displaying prefix in a different color
-            echo -e "${Control}${Output}${boLogControlReset}" >&2
+            echo "${Control}${Output}${boLogControlReset}" >&2
         fi
     fi
 }

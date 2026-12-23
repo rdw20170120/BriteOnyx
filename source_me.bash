@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2034
 # vim: set ft=bash:
-set -euo pipefail
 set +o history
+set -euo pipefail
 
 echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 

@@ -1,8 +1,16 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC1091
 # vim: set ft=bash:
-set -euo pipefail
 set +o history
+set -euo pipefail
+
+[[ -v boFramework ]] || {
+    echo "ERROR: Aborting, missing 'boFramework'" >&2
+    exit 1
+}
+executed "$0" "${BASH_SOURCE[0]-}"
+import functionality
+import logging
 
 ###################################################################################################
 # Note that I do NOT have a .bash_profile script
@@ -71,9 +79,4 @@ _main() {
     logDone 'Showed Bash startup modes found in test output'
 }
 
-if [[ -v boFramework ]]; then
-    executed "$0" "${BASH_SOURCE[0]-}"
-    import functionality
-    import logging
-    _main "$@"
-fi
+_main "$@"

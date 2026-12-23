@@ -1,6 +1,21 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2154
 # vim: set ft=bash:
+set +o history
+set -euo pipefail
+
+[[ -v boFramework ]] || {
+    echo "ERROR: Aborting, missing 'boFramework'" >&2
+    exit 1
+}
+executed "$0" "${BASH_SOURCE[0]-}"
+import changeDirectory
+import core
+import functionality
+import gitStatusIsClean
+import logging
+import requireValue
+requireCommand git
 
 _main() {
     # Apply a Git tag
@@ -34,14 +49,4 @@ _main() {
     fi
 }
 
-if [[ -v boFramework ]]; then
-    executed "$0" "${BASH_SOURCE[0]-}"
-    import changeDirectory
-    import core
-    import functionality
-    import gitStatusIsClean
-    import logging
-    import requireValue
-    requireCommand git
-    _main "$@"
-fi
+_main "$@"

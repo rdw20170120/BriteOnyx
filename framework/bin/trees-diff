@@ -1,10 +1,22 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC1091
 # vim: set ft=bash:
-set -euo pipefail
 set +o history
+set -euo pipefail
 
 # TODO: Rename to reflect that this script checks that Dir2 is a clone (plus) of Dir1
+
+[[ -v boFramework ]] || {
+    echo "ERROR: Aborting, missing 'boFramework'" >&2
+    exit 1
+}
+executed "$0" "${BASH_SOURCE[0]-}"
+import functionality
+import logging
+import requireDirectory
+requireCommand basename
+requireCommand cat
+requireCommand diff
 
 _compare() {
     # Compare file contents of directories $1 & $2, recursively
@@ -122,13 +134,4 @@ _main() {
     }
 }
 
-if [[ -v boFramework ]]; then
-    executed "$0" "${BASH_SOURCE[0]-}"
-    import functionality
-    import logging
-    import requireDirectory
-    requireCommand basename
-    requireCommand cat
-    requireCommand diff
-    _main "$@"
-fi
+_main "$@"

@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1090,SC2154
+# shellcheck disable=SC1090,SC2034,SC2154
 # vim: set ft=bash:
 
-configureForScripting
 echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 
 ###################################################################################################
@@ -23,8 +22,18 @@ fi
 define_tracing() {
     local -
     set +x
-    # Define aliases to manage execution tracing
-    # See 'import.bash'
+    # Define tools to manage execution tracing
+    # Use 'set +x' to disable execution tracing
+    # Use 'local -' to automatically undo 'set +x' upon exiting function
+    # Obviously 'local -' is scoped to the function
+    # These tools cannot be functions, since new functions would create new scope
+    # Using 'alias'es allows working within the existing function scopes
+    # Note that 'local -' affects options controlled by 'set' AND 'shopt'
+    # Since 'local -' undoes ALL options, we need an alternative to 'no_trace'
+    # Hence, 'untrace'/'retrace' exist for managing ONLY 'set +x'
+    # Note that aliases are NOT exported, so they do NOT carry into a new session
+    # Hence, this function redefines these 'alias'es, to be called when needed
+    # See 'import.bash', which also calls this function
 
     shopt -s expand_aliases
     alias no_trace='local - ; set +x'
@@ -44,7 +53,7 @@ define_tracing
 _log() {
     no_trace
     if (("$1" <= "${boLogLevel}")); then
-        printf '%s\n' "$2" >&2
+        echo "$2" >&2
     fi
 }
 
@@ -232,7 +241,15 @@ logWarn() { _log 4 "WARN:  $1"; }
 preprompt() {
     # Intended to be called from PROMPT_COMMAND
     # TODO: Consider choosing colors based on whether the user is effectively root
-    echo "${boPromptControlPrefix}${USER}@${ hostname -s;}: ${PWD}${boPromptControlSuffix}"
+    local Preprompt
+    Preprompt+="${boPromptControlPrefix}"
+    Preprompt+="${USER}"
+    Preprompt+='@'
+    Preprompt+="${ hostname -s;}"
+    Preprompt+=': '
+    Preprompt+="${PWD}"
+    Preprompt+="${boPromptControlSuffix}"
+    echo "${Preprompt}"
 }
 
 reportShellOptions() {
