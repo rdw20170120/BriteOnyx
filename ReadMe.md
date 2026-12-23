@@ -55,7 +55,7 @@ You can see this for yourself in
 [our dotfiles project](https://codeberg.org/rdw6688/dotfile).
 
 We still need to hook the redesigned framework into our
-[`source_me.bash`](./source_me.bash)
+[`activate_for_project.bash`](./activate_for_project.bash)
 scripts across all our project repositories.
 That should happen over the next few weeks.
 Since this is the project repository for BriteOnyx itself,

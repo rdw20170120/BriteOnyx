@@ -49,7 +49,7 @@ _generateFiles() {
     local -r DirTarget="${DirGenerate}"
 
     maybeCreateDirectoryTree "${DirTarget}"
-    _generateFile "${DirSource}/source_me.bash" "${DirTarget}/source_me.bash"
+    _generateFile "${DirSource}/activate_for_project.bash" "${DirTarget}/activate_for_project.bash"
 
     maybeCreateDirectoryTree "${DirTarget}/bash/bin"
     _generateFile "${DirSource}/nonproject_script" "${DirTarget}/bash/bin/show-color-16"

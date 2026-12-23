@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC1091,SC2034,SC2154,SC2312
 # vim: set ft=bash:
-set -euo pipefail
 set +o history
+set -euo pipefail
 
 [[ -v boFramework ]] || {
     echo "ERROR: Aborting, missing 'boFramework'" >&2

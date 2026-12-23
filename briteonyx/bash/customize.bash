@@ -18,4 +18,6 @@ declare -grx boProjectDirTmp=${boProjectHome}/tmp
 import maybeCreateDirectoryTree
 maybeCreateDirectoryTree "${boProjectDirTmp}"
 
+# TODO: Create project's own Bash 'HISTFILE'
+
 logDone "Customized BriteOnyx in project '${boProjectHome}'"

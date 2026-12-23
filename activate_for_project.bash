@@ -19,13 +19,13 @@ fi
 
 ###################################################################################################
 if [[ -v boNO ]]; then
-    echo "WARN: Found boNO defined, BriteOnyx is explicitly disabled" >&2
-    return 0
+    echo "ERROR: Found boNO defined, BriteOnyx is explicitly disabled" >&2
+    return 1
 fi
 
 ###################################################################################################
-# Launch a new interactive Bash shell, configured by the project's profile script
-# If we don't, the project's configuration may collide with the account's configuration
+# Launch a new interactive Bash shell, configured by the project's activation script
+# This gives us a clean new session
 Script="${ cd "${ dirname "${BASH_SOURCE[0]-}";}" && pwd -P;}"/briteonyx/bash/activate.bash
 if [[ -f "${Script}" ]]; then
     # Order of Bash options matters (long first, short last)
@@ -38,6 +38,7 @@ if [[ -f "${Script}" ]]; then
         Cmd+="c '$*'"
     fi
     if [[ -v boIsTesting ]]; then
+        # Note that calling 'exec' hangs the test runner in 'test-regression'
         echo "DEBUG: boIsTesting is defined, skipping 'exec'" >&2
         echo "DEBUG: Launching subshell with script '${Script}'" >&2
         echo "TRACE: Executing: ${Cmd}" >&2

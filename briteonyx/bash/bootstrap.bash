@@ -5,6 +5,10 @@
 echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 
 ###################################################################################################
+# Set 'umask' early, before changing the file system
+umask -S u=rwx,g=,o= >/dev/null
+
+###################################################################################################
 # Capture incoming environment (manually delete to allow update)
 [[ -e "${HOME}"/initial.env ]] || env | sort >"${HOME}"/initial.env
 

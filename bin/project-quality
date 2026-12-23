@@ -22,6 +22,8 @@ _main() {
     execute project-format
     execute project-test
 
+    # TODO: Summarize special comments (# of lines of FIX, TODO, etc.)
+
     logDone 'Checked project quality'
 }
 

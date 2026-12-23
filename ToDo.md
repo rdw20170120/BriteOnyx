@@ -26,7 +26,6 @@ These work item descriptions should be first candidates for their `git` commit m
 following my Conventional Commits.
 
 1. [ ] 0 TYPE(SCOPE): DESCRIPTION
-1. [ ] 2 feat(bash): Rename `source_me.bash` to `activate_for_project.bash`
 1. [ ] ? feat(bash): Implement strategy for customization scripts
 1. [ ] L feat(lua): Rewrite code generation in Lua
 1. [ ] L feat(lua): Try `wisp` as replacement shell
@@ -64,6 +63,7 @@ following my Conventional Commits.
 1. [x] feat(bash): Implement `boNO` to disable BriteOnyx
 1. [x] feat(bash): Implement `isolate` function
 1. [x] feat(bash): Minimize BriteOnyx's mandatory footprint
+1. [x] feat(bash): Rename `source_me.bash` to `activate_for_project.bash`
 1. [x] feat(bash): Retain stable functions for executable scripts
 1. [x] feat(git): Reimplement `git` commit template
 1. [x] refactor(bash): Rename module scripts to `MODULE.bash`

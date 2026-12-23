@@ -55,6 +55,7 @@ _main() {
 
     # TODO: Work towards enforcing a ShellCheck severity of 'style'
     # shellcheck disable=SC2154
+    _checkBash "${boProjectHome}/activate_for_project.bash" info
     _checkBash "${boProjectHome}/bin/*" info
     _checkBash "${boProjectHome}/briteonyx/bash/*.bash" info
     _checkBash "${boProjectHome}/framework/bash/*.bash" info
@@ -66,7 +67,6 @@ _main() {
     false && _checkBash "${boProjectHome}/framework/bash/lib/string/*.bash" info
     false && _checkBash "${boProjectHome}/framework/bash/lib/time/*.bash" info
     _checkBash "${boProjectHome}/framework/bin/*" info
-    _checkBash "${boProjectHome}/source_me.bash" info
 
     logDone 'Linted project files'
 }
