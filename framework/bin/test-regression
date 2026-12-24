@@ -684,12 +684,12 @@ _main() {
     }
 
     # Create output parent directory
+    local Sub
     Sub=${USER}
     Sub+=/${Arch}
     Sub+=/${Host}
     Sub+=/${OsName}_${OsVersion}
     Sub+=/${TerminalName}_${TerminalVersion}
-    local -r Sub
     local -r Parent=${HOME}/out/actual/${Sub}
 
     local ScriptAccount=${HOME}/activate_for_project.bash

@@ -20,6 +20,7 @@ declare -gr boOs=${boOsName}_${boOsVersion}
 declare -gr boTerminalName=${TERM_PROGRAM}
 declare -gr boTerminalVersion=${TERM_PROGRAM_VERSION}
 declare -gr boTerminal=${boTerminalName}_${boTerminalVersion}
+declare -gr boUser=${USER}
 
 execute() {
     # NO: no_trace
