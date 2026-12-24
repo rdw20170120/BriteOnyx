@@ -19,7 +19,7 @@ _main() {
 
     local -r boLogLevel=${boLogLevelAll}
 
-    logWarn 'Note that some color combinations are not honored--and are altered--by the terminal'
+    logWarn 'Note that some attribute combinations are not honored--and are altered--by the terminal'
     logDebug 'Temporarily overrode boLogLevel to show all message kinds'
     logVariable boLogLevel
 
@@ -37,10 +37,10 @@ _main() {
 
     # shellcheck disable=SC2016
     {
-        logDebug 'boLogLevel=${boLogLevelOff} will disable all logging messages'
-        logDebug 'boLogLevel=${boLogLevelGood} is recommended for day-to-day personal use'
+        logDebug 'boLogLevel=${boLogLevelOff} disables all logging messages'
+        logDebug 'boLogLevel=${boLogLevelGood} is an alternative for day-to-day personal use'
         logDebug 'boLogLevel=${boLogLevelDefault} is the default (for production deployment use)'
-        logDebug 'boLogLevel=${boLogLevelAll} will enable all logging messages'
+        logDebug 'boLogLevel=${boLogLevelAll} enables all logging messages'
     }
 }
 

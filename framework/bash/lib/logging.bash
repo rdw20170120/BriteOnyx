@@ -168,6 +168,12 @@ logGood() {
     _log "$1" "G" ${boLogLevelGood} "${boLogControlGood}"
 }
 
+logUnavailable() {
+    # Log message that command $1 is unavailable
+    # $1 = command that is unavailable
+    logWarn "Skipping, missing command '$1'"
+}
+
 logValue() {
     no_trace
     # Log the value $1 described as $2
@@ -197,6 +203,7 @@ definedStable "${BASH_SOURCE[0]-}" logError
 definedStable "${BASH_SOURCE[0]-}" logGood
 definedStable "${BASH_SOURCE[0]-}" logInfo
 definedStable "${BASH_SOURCE[0]-}" logTrace
+definedStable "${BASH_SOURCE[0]-}" logUnavailable
 definedStable "${BASH_SOURCE[0]-}" logValue
 definedStable "${BASH_SOURCE[0]-}" logVariable
 definedStable "${BASH_SOURCE[0]-}" logWarn

@@ -158,7 +158,7 @@ _applyShoptOptionPreferences() {
         ${Shopt} globskipdots on on
         ${Shopt} globstar on on
         ${Shopt} gnu_errfmt on on
-        ${Shopt} histappend on off
+        ${Shopt} histappend off off
         ${Shopt} histreedit off off
         ${Shopt} histverify off off
         ${Shopt} hostcomplete on on

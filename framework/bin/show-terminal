@@ -22,7 +22,7 @@ requireCommand xtermcontrol
 
 _describeColor() {
     # Write a line describing a terminal foreground color
-    # using `tput`
+    # using 'tput'
     # and by directly using ANSI escape sequences
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 3
@@ -61,8 +61,8 @@ _main() {
 
     local -r boLogLevel=${boLogLevelDebug}
 
-    logWarn 'Note that some color combinations are not honored--and are altered--by the terminal'
     logActivity 'Showing terminal characteristics'
+    logWarn 'Note that some attribute combinations are not honored--and are altered--by the terminal'
 
     logInfo 'Current 16-color (foreground) palette:'
     _describeColor 0 30 'black (background)'

@@ -18,7 +18,7 @@ _main() {
     logActivity 'The doctor will see you now'
 
     # TODO: verify this list is complete
-    # TODO: research which commands can safely be "assumed" (e.g., `dirname`, etc?)
+    # TODO: research which commands can safely be "assumed" (e.g., 'dirname', etc?)
     requireCommand basename
     requireCommand cat
     requireCommand ctags

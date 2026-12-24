@@ -12,7 +12,7 @@ requireCommand() {
     requireArguments "${FUNCNAME[0]}" $# 1
     local -r Command=$1
 
-    # TODO: create an `isCommand ` function
+    # TODO: create an 'isCommand ' function
 
     # shellcheck disable=SC2086
     builtin type ${Command} &>/dev/null ||

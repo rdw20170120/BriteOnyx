@@ -1,10 +1,25 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2004,SC2154
+# shellcheck disable=SC2004,SC2034,SC2154
 # vim: set ft=bash:
 set -euo pipefail
 
 sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable execute && return 0
+
+# Remember important aspects of our execution context
+boHostArch=${ uname -m;}
+boHostName=${ hostname -s;}
+boOsName=${ uname -s;}
+boOsVersion=${ uname -r;}
+declare -gr boHostArch=${boHostArch}
+declare -gr boHostName=${boHostName}
+declare -gr boHost=${boHostArch}_${boHostName}
+declare -gr boOsName=${boOsName}
+declare -gr boOsVersion=${boOsVersion}
+declare -gr boOs=${boOsName}_${boOsVersion}
+declare -gr boTerminalName=${TERM_PROGRAM}
+declare -gr boTerminalVersion=${TERM_PROGRAM_VERSION}
+declare -gr boTerminal=${boTerminalName}_${boTerminalVersion}
 
 execute() {
     # NO: no_trace
@@ -17,6 +32,7 @@ execute() {
 isolate() {
     # NO: no_trace
     # Wrap a command to protect its invocation of Bourne shell, with arguments
+    # TODO: Explore whether 'BASH_ENV' could be useful here
 
     logAction "Isolating: $*"
     local Environment=
@@ -24,8 +40,6 @@ isolate() {
     Environment+=" HOME=${HOME:-}"
     Environment+=" LANG=${LANG:-}"
     Environment+=" LOGNAME=${LOGNAME:-}"
-    Environment+=" MANCOLOR=${MANCOLOR:-}"
-    Environment+=" MANPAGER=${MANPAGER:-}"
     Environment+=" MANPATH=${MANPATH:-}"
     Environment+=" PATH=${PATH:-}"
     Environment+=" PWD=${PWD:-}"
@@ -56,6 +70,7 @@ definedStable "${BASH_SOURCE[0]-}" man
 
 # Declare some bootstrap functions to be stable now,
 # Unless they are redefined elsewhere
+#
 # From 'bootstrap.bash':
 # NO: _log in 'logging.bash'
 # NO: configureShellOptionsForInteracting in 'configureShellOptionsForInteracting.bash'
@@ -66,6 +81,7 @@ definedStable "${BASH_SOURCE[0]-}" man
 # NO: logTrace in 'logging.bash'
 # NO: logWarn in 'logging.bash'
 # NO: requirePathname in 'requirePathname.bash'
+#
 # TODO: Test whether this is actually necessary (can they remain unstable?)
 # definedStable "${boHome}"/briteonyx/bash/bootstrap.bash _requireToBeExecuted
 # definedStable "${boHome}"/briteonyx/bash/bootstrap.bash _requireToBeSourced
@@ -84,6 +100,7 @@ definedStable "${BASH_SOURCE[0]-}" man
 # definedStable "${boHome}"/briteonyx/bash/bootstrap.bash sourced
 
 # Dependencies:
+import customize
 # Some 'bootstrap.bash' functions are redefined in these modules:
 import configureShellOptionsForInteracting
 import logging

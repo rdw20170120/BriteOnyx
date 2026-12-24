@@ -9,7 +9,7 @@ functionIsStable called && return 0
 called() {
     no_trace
     # Acknowledge that function $1 was called with remaining arguments
-    # $1 = function name from FUNCNAME[0]
+    # $1 = function name (from FUNCNAME[0])
 
     if isTracing; then
         local -r Function=$1

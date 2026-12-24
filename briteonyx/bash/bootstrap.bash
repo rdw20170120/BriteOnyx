@@ -5,11 +5,27 @@
 echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 
 ###################################################################################################
+# Verify executing shell
+if (("${BASH_VERSINFO[0]:-}" < 5)); then
+    echo "ERROR: Aborting, written for Bash version 5.3.20, NOT '${BASH_VERSION}'" >&2
+    return 1
+fi
+if [[ -v POSIXLY_CORRECT ]]; then
+    echo "ERROR: Aborting, 'POSIXLY_CORRECT' is defined, NOT written for POSIX" >&2
+    return 1
+fi
+if [[ -v boIsTesting ]]; then
+    echo "DEBUG: '0'='${0}'" >&2
+    echo "DEBUG: 'BASH'='${BASH:-}'" >&2
+    echo "DEBUG: 'BASH_VERSION'='${BASH_VERSION:-}'" >&2
+fi
+
+###################################################################################################
 # Set 'umask' early, before changing the file system
 umask -S u=rwx,g=,o= >/dev/null
 
 ###################################################################################################
-# Capture incoming environment (manually delete to allow update)
+# Capture incoming environment (manually delete file to allow update)
 [[ -e "${HOME}"/initial.env ]] || env | sort >"${HOME}"/initial.env
 
 ###################################################################################################
@@ -244,9 +260,17 @@ logWarn() { _log 4 "WARN:  $1"; }
 
 preprompt() {
     # Intended to be called from PROMPT_COMMAND
-    # TODO: Consider choosing colors based on whether the user is effectively root
+
+    # FIX: This does not work, how do I capture last exit status (if possible)?
+    # declare -gi boPromptLastExit=$?
+
+    # Write command history to the file
+    history -w
+
+    # TODO: Consider choosing colors based on whether user is effectively root
     local Preprompt
     Preprompt+="${boPromptControlPrefix}"
+    # FIX: Preprompt+="(${boPromptLastExit}) "
     Preprompt+="${USER}"
     Preprompt+='@'
     Preprompt+="${ hostname -s;}"

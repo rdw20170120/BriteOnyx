@@ -25,13 +25,15 @@ import() {
         logTrace "Function '${Name}' is stable, NOT attempting to import a replacement"
         return 0
     fi
+
     define_tracing
-    _maybeSource "${boFramework}"/bash/lib/"${Name}".bash ||
-        _maybeSource "${boFramework}"/bash/lib/core/"${Name}".bash ||
-        _maybeSource "${boFramework}"/bash/lib/filesystem/"${Name}".bash ||
-        _maybeSource "${boFramework}"/bash/lib/git/"${Name}".bash ||
-        _maybeSource "${boFramework}"/bash/lib/"${Name}"/MODULE.bash ||
-        abortOnFail $? "Could not import for name '${Name}'"
+    local -r Prefix=${boFramework}/bash/lib
+    _maybeSource "${Prefix}"/"${Name}".bash ||
+        _maybeSource "${Prefix}"/core/"${Name}".bash ||
+        _maybeSource "${Prefix}"/filesystem/"${Name}".bash ||
+        _maybeSource "${Prefix}"/git/"${Name}".bash ||
+        _maybeSource "${Prefix}"/"${Name}"/MODULE.bash ||
+        abortOnFail $? "Could NOT import for name '${Name}'"
 }
 
 definedStable "${BASH_SOURCE[0]-}" _maybeSource
