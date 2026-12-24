@@ -1,12 +1,3 @@
-#!/usr/bin/env bash -c 'MUST be invoked via source'
-# shellcheck disable=SC1090,SC1091,SC2096
-# vim: set ft=bash:
-
-remember "${BASH_SOURCE[0]}"
-
-# shellcheck disable=SC2154
-source "${boDirLib}"/logging.bash
-
 # TODO: Reconsider where all of these belong
 # TODO: Consider other environment variables that configure Bash
 # export FIGNORE=
@@ -43,11 +34,3 @@ fi
 alias restart='exec bash'
 alias retest='boLogLevel=6 bash -i; echo "Status = $?"'
 alias status='echo "Status = $?"'
-
-###################################################################################################
-: <<'DisabledContent'
-Troubleshooting Bash:
-  set -o verbose; set -o xtrace
-  # Code to troubleshoot
-  set +o verbose; set +o xtrace
-DisabledContent

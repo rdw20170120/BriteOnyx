@@ -1,13 +1,3 @@
-#!/usr/bin/env bash -c 'MUST be invoked via source'
-# shellcheck disable=SC1091,SC2096
-# vim: set ft=bash:
-
-remember "${BASH_SOURCE[0]}"
-
-# shellcheck disable=SC2154
-source "${boDirLib}"/logging.bash
-
-# shellcheck disable=SC2154
 if [[ "${boOS}" = macOS ]]; then
     if type brew &>/dev/null; then
         case "${boARCH}" in
@@ -36,11 +26,3 @@ if [[ "${boOS}" = macOS ]]; then
 else
     logWarn "Running on ${boOS} rather than 'macOS', so 'brew' is irrelevant"
 fi
-
-###################################################################################################
-: <<'DisabledContent'
-Troubleshooting Bash:
-  set -o verbose; set -o xtrace
-  # Code to troubleshoot
-  set +o verbose; set +o xtrace
-DisabledContent

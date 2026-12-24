@@ -1,12 +1,3 @@
-#!/usr/bin/env bash -c 'MUST be invoked via source'
-# shellcheck disable=SC1091,SC2096
-# vim: set ft=bash:
-
-remember "${BASH_SOURCE[0]}"
-
-# shellcheck disable=SC2154
-source "${boDirLib}"/logging.bash
-
 if type ls &>/dev/null; then
     # Apple macOS
     # NOTE: `ls` uses `strftime 3` which does not have a format code for subseconds
@@ -84,11 +75,3 @@ if type gls &>/dev/null; then
 else
     logUnavailable gls
 fi
-
-###################################################################################################
-: <<'DisabledContent'
-Troubleshooting Bash:
-  set -o verbose; set -o xtrace
-  # Code to troubleshoot
-  set +o verbose; set +o xtrace
-DisabledContent

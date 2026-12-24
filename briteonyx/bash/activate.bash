@@ -15,8 +15,8 @@ fi
 boProjectHome="${ cd "${ dirname "${BASH_SOURCE[0]-}";}"/../.. && pwd -P;}"
 
 # Since this is BriteOnyx's project repository, use it as the framework for development & testing
-boFramework=${boProjectHome}/framework
-logDebug "boFramework=${boFramework}"
+boHome=${boProjectHome}
+boFramework=${boHome}/framework
 
 source "${boProjectHome}"/briteonyx/bash/bootstrap.bash
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash

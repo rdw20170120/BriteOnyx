@@ -1,9 +1,3 @@
-#!/usr/bin/env bash -c 'MUST be invoked via source'
-# shellcheck disable=SC2096
-# vim: set ft=bash:
-
-remember "${BASH_SOURCE[0]}"
-
 # I am using Ghostty as my terminal.
 # I have configured Ghostty
 # with "Solarized Dark Higher Contrast"
@@ -24,11 +18,3 @@ if type ghostty &>/dev/null; then
 else
     logUnavailable ghostty
 fi
-
-###################################################################################################
-: <<'DisabledContent'
-Troubleshooting Bash:
-  set -o verbose; set -o xtrace
-  # Code to troubleshoot
-  set +o verbose; set +o xtrace
-DisabledContent

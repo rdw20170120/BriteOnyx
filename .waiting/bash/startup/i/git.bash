@@ -1,14 +1,3 @@
-#!/usr/bin/env bash -c 'MUST be invoked via source'
-# shellcheck disable=SC1090,SC2096
-# vim: set ft=bash:
-
-remember "${BASH_SOURCE[0]}"
-
-# Dependencies:
-# shellcheck disable=SC2154
-source "$(require "${boDirLib}"/requireDirectoryIn.bash)"
-source "$(require "${boDirLib}"/requireFileIn.bash)"
-
 if [[ ! -v boFileTemplateGit ]]; then
     requireDirectoryIn XDG_CONFIG_HOME
     boFileTemplateGit=${XDG_CONFIG_HOME}/git/template.txt
@@ -16,7 +5,6 @@ if [[ ! -v boFileTemplateGit ]]; then
 fi
 requireFileIn boFileTemplateGit
 
-###################################################################################################
 : <<'DisabledContent'
 # TODO: Consider how I might address this commands
 alias git_branch_delete='git branch --delete'

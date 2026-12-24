@@ -48,11 +48,8 @@ We still have some work to do for that
 since we have redesigned the startup process.
 
 We have been using BriteOnyx from
-[our Bash profile](https://codeberg.org/rdw6688/dotfile/src/branch/main/.bashrc),
-and we have begun to rehook the framework
+[our dotfile project](https://codeberg.org/rdw6688/dotfile/src/branch/main/activate_for_account.bash),
 based on our redesign efforts.
-You can see this for yourself in
-[our dotfiles project](https://codeberg.org/rdw6688/dotfile).
 
 We still need to hook the redesigned framework into our
 [`activate_for_project.bash`](./activate_for_project.bash)
