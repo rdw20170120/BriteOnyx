@@ -11,13 +11,9 @@ logActivity "Customizing BriteOnyx in project '${boProjectHome}'"
 # project root 'bin' directory (absolute path)
 # overridden by
 # potential subproject 'bin' directories (relative path)
-boProjectPath=./bin:${boProjectHome}/bin
-declare -grx boProjectPath
+declare -grx boProjectPath=./bin:${boProjectHome}/bin
 
-declare -grx boProjectDirTmp=${boProjectHome}/tmp
-import maybeCreateDirectoryTree
-maybeCreateDirectoryTree "${boProjectDirTmp}"
-
-# TODO: Create project's own Bash 'HISTFILE'
+customize "${BASH_SOURCE[0]-}" TMPDIR
+customize "${BASH_SOURCE[0]-}" bash
 
 logDone "Customized BriteOnyx in project '${boProjectHome}'"

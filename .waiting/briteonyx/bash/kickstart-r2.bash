@@ -1,5 +1,3 @@
-###################################################################################################
-
 installBriteOnyx() {
     # Install BriteOnyx framework tagged $1
     # $1 = tag (version) to install

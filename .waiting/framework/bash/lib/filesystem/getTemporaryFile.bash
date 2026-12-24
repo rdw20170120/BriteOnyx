@@ -2,17 +2,17 @@
 # vim: set ft=bash:
 
 sourced "$0" "${BASH_SOURCE[0]-}"
-requireBriteOnyx
 
 functionIsStable getTemporaryFile && return 0
 
 getTemporaryFile() {
     # Return a temporary file absolute pathname
+    called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
     # FIX: Reimplement without 'mktemp'
     # FIX: Reimplement to make filename capture explicit
-    # TODO: Use account or project temporary directory, as appropriate
+    # FIX: Use account or project temporary directory, as appropriate
     requireCommand mktemp
     requireDirectoryIn boDirTemp
     # shellcheck disable=SC2154
@@ -27,5 +27,6 @@ getTemporaryFile() {
 definedStable "${BASH_SOURCE[0]-}" getTemporaryFile
 
 # Dependencies:
-import filesystem/requireCommand
-import filesystem/requireDirectoryIn
+import functionality
+import requireCommand
+import requireDirectoryIn
