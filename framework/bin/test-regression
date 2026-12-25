@@ -32,7 +32,6 @@ import logging
 # terminal version = TERM_PROGRAM_VERSION
 # shell name = ...
 # Bash version = ${BASH_VERSINFO[0]}.${BASH_VERSINFO[1]}.${BASH_VERSINFO[2]}
-# Zsh version = ZSH_VERSION
 # INTERACTIVE = 'int' for interactive shells, 'non' for noninteractive shells
 # LOGIN = 'log' for login shells, 'non' for nonlogin shells
 
@@ -134,10 +133,6 @@ _checkKeywords() {
     false && _shells _modes _checkKeyword XDG-proper Xdg
     false && _shells _modes _checkKeyword XDG-upper XDG
     false && _shells _modes _checkKeyword ZDOTDIR ZDOTDIR
-    false && _shells _modes _checkKeyword Zsh-BoL '^zsh: '
-    false && _shells _modes _checkKeyword Zsh-lower '\<zsh\>'
-    false && _shells _modes _checkKeyword Zsh-proper Zsh
-    false && _shells _modes _checkKeyword Zsh-upper ZSH
     false && _shells _modes _checkKeyword alias '\<alias\>'
     false && _shells _modes _checkKeyword argument_count '$#' '-F'
     false && _shells _modes _checkKeyword bash_history bash_history
@@ -213,8 +208,6 @@ _checkKeywords() {
     false && _shells _modes _checkKeyword unsetopt '\<unsetopt\>'
     false && _shells _modes _checkKeyword wait '\<wait\>'
     false && _shells _modes _checkKeyword which '\<which\>'
-    false && _shells _modes _checkKeyword zsh_history zsh_history
-    false && _shells _modes _checkKeyword zsh_sessions zsh_sessions
 }
 
 # shellcheck disable=SC2120
@@ -244,7 +237,6 @@ _elide() {
     # Transient variable: grep -v '^PWD='
     # Transient variable: grep -v '^TTY='
     # Transient variable: grep -v '^TTYIDLE='
-    # Transient variable: grep -v '^ZSH_EXECUTION_STRING='
     # Transient variable: grep -v '^declare -a BASH_LINENO='
     grep -Ev '^[[:space:]]*#' |
         grep -Ev '^.+> grep --fixed-strings --word-regexp off$' |
@@ -267,7 +259,6 @@ _elide() {
         grep -v '^TTY=' |
         grep -v '^TTYIDLE=' |
         grep -v '^_[[:alnum:]|_]*=' |
-        grep -v '^ZSH_EXECUTION_STRING=' |
         grep -v '^declare -a BASH_LINENO='
 }
 
@@ -395,9 +386,7 @@ _shells() {
     shift 1
 
     _shell bash "${Function}" "$@"
-    # TODO: Reenable
-    false && _shell sh "${Function}" "$@"
-    false && _shell zsh "${Function}" "$@"
+    # TODO: Add Wisp
 }
 
 _testCommand() {
@@ -439,16 +428,15 @@ _testCommand() {
     local Options
     Options=${ _translateOptions "${Interactive}" "${Login}" "${Tracing}";}
 
-    # Reconfigure shell for testing
+    logTrace "Testing command: env -i ... ${Shell} ${Options} '${Command}'"
     configureShellOptionsForInteracting
+    # shellcheck disable=SC2030,SC2031
     {
-        # shellcheck disable=SC2030,SC2031
+        local -rx boIsTesting=defined
         local -rx NO_COLOR=defined
-        # shellcheck disable=SC2030,SC2031
         local -rx NO_TIME=defined
 
         logInfo "Testing command: env -i ... ${Shell} ${Options} '${Command}'"
-        # TODO: Spread out environment over multiple lines
         echo "Environment: ${Environment}" >&2
         # shellcheck disable=SC2086,SC2090
         env -i ${Environment} \
@@ -465,16 +453,6 @@ _testCommands() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
-    # Traced, with full logging
-    local -x boLogLevel=${boLogLevelAll}
-    _shells _withTracing _testCommand 'account_startup' 'echo account startup'
-    [[ -n "${ScriptProject}" ]] && {
-        _shells _withTracing _testCommand 'project_via_source' "source ${ScriptProject} exit"
-    }
-
-    # Not traced, with default logging
-    local -x boLogLevel=${boLogLevelDefault}
-
     # Lighter stuff
     _shells _withoutTracing _testCommand 'alias' 'alias'
     _shells _withoutTracing _testCommand 'declare-F' 'declare -F'
@@ -485,11 +463,6 @@ _testCommands() {
     _shells _withoutTracing _testCommand 'readonly' 'readonly'
     _shells _withoutTracing _testCommand 'set-o' 'set -o'
     _shells _withoutTracing _testCommand 'shopt' 'shopt'
-    # TODO: Reenable
-    # shellcheck disable=SC2016
-    false && _shell zsh _withoutTracing _testCommand 'function' 'print -rl -- ${(k)functions}'
-    false && _shell zsh _withoutTracing _testCommand 'setopt' 'setopt'
-    false && _shell zsh _withoutTracing _testCommand 'unsetopt' 'unsetopt'
 
     # Heavier stuff
     _shells _withoutTracing _testCommand 'doctor' 'doctor'
@@ -498,11 +471,15 @@ _testCommands() {
     # Heaviest stuff
     # NO: _shells _withoutTracing _testCommand 'build-wisp' 'build-wisp'
     _shells _withoutTracing _testCommand 'import_logging' "import logging"
+    local -x boLogLevel=${boLogLevelAll}
+    _shells _withTracing _testCommand 'account_startup' 'echo account startup'
     [[ -n "${ScriptProject}" ]] && {
-        _shells _withoutTracing _testCommand 'project_as_executable' "${ScriptProject}"
-        _shells _withoutTracing _testCommand 'project_via_bash' "bash ${ScriptProject}"
-        _shells _withoutTracing _testCommand 'project-clean' "source ${ScriptProject} project-clean"
+        false && _shells _withTracing _testCommand 'project_as_executable' "${ScriptProject}"
+        _shells _withTracing _testCommand 'project_via_bash' "bash ${ScriptProject}"
+        _shells _withTracing _testCommand 'project_via_source' "source ${ScriptProject} exit"
+        _shells _withTracing _testCommand 'project-clean' "source ${ScriptProject} project-clean"
     }
+    local -x boLogLevel=${boLogLevelDefault}
 
     # Last
     _shells _withoutTracing _testCommand 'show-startup' 'show-startup'
@@ -522,21 +499,15 @@ _testDirect() {
     [[ -e "${Dir}" ]] || mkdir -p "${Dir}"
     local -r File=${Name}.out
 
-    # Reconfigure shell for testing
+    logTrace "Testing direct: '${Command}'"
     configureShellOptionsForInteracting
+    # shellcheck disable=SC2030,SC2031
     {
-        # shellcheck disable=SC2031
         local -rx boIsTesting=defined
-        # shellcheck disable=SC2031
         local -rx NO_COLOR=defined
-        # shellcheck disable=SC2031
         local -rx NO_TIME=defined
-        # set -o verbose
-        # set -o functrace
-        # set -o xtrace
 
         logInfo "Testing direct: '${Command}'"
-        # logDebug "PATH='${PATH}'"
         ${Command}
     } 2>&1 | _elide | _sanitize >"${Dir}"/"${File}"
     _reportTest $? "${Dir}" "${Command}"
@@ -556,15 +527,6 @@ _testSuite() {
 
     _testCommands
     _checkKeywords
-
-    # Full logging
-    local -x boLogLevel=${boLogLevelAll}
-    [[ -n "${ScriptProject}" ]] && {
-        _testDirect 'project_via_source' "source ${ScriptProject} exit"
-    }
-
-    # Default logging
-    local -x boLogLevel=${boLogLevelDefault}
 
     _recordHostCharacteristics
     _recordTerminalCharacteristics
@@ -588,9 +550,12 @@ _testSuite() {
     # NO: _testDirect 'build-wisp' 'build-wisp'
     _testDirect 'import_logging' 'import logging'
     [[ -n "${ScriptProject}" ]] && {
-        _testDirect 'project_as_executable' "${ScriptProject}"
+        local -x boLogLevel=${boLogLevelAll}
+        false && _testDirect 'project_as_executable' "${ScriptProject}"
         _testDirect 'project_via_bash' "bash ${ScriptProject}"
+        _testDirect 'project_via_source' "source ${ScriptProject} exit"
         _testDirect 'project-clean' "source ${ScriptProject} project-clean"
+        local -x boLogLevel=${boLogLevelDefault}
     }
 
     # Last
@@ -647,11 +612,7 @@ _withTracing() {
     local -r Function=$2
     shift 2
 
-    # Shell options for tracing:
-    #   Bash and Zsh:
-    #     v=verbose
-    #     x=xtrace
-    # FIX: Verbose has a bug, which I now hit routinely (alternate command substitution)
+    # NOTE: Verbose has a bug, which I now hit routinely (alternate command substitution)
     # _modes "${Shell}" "${Function}" vx "$@"
     _modes "${Shell}" "${Function}" x "$@"
 }

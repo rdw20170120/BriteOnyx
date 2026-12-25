@@ -11,14 +11,19 @@ if [[ -v boNO ]]; then
 fi
 
 ###################################################################################################
-# Establish project home directory
+# Establish reference to project home directory
 boProjectHome="${ cd "${ dirname "${BASH_SOURCE[0]-}";}"/../.. && pwd -P;}"
 
+###################################################################################################
+source "${boProjectHome}"/briteonyx/bash/bootstrap.bash
+
+###################################################################################################
+# Establish reference to BriteOnyx framework
 # Since this is BriteOnyx's project repository, use it as the framework for development & testing
 boHome=${boProjectHome}
 boFramework=${boHome}/framework
 
-source "${boProjectHome}"/briteonyx/bash/bootstrap.bash
+###################################################################################################
 sourceRequiredScript "${boFramework}"/bash/entry_point.bash
 
 import sourceOptionalScript

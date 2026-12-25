@@ -22,4 +22,7 @@ export boProjectPath=./bin:${boProjectHome}/bin
 customize TMPDIR
 customize bash
 
+# Miscellaneous customizations not (yet) placed in their own scripts
+alias reactivate='clear ; source ${boProjectHome}/activate_for_project.bash'
+
 logDone "Customized BriteOnyx in project '${boProjectHome}'"

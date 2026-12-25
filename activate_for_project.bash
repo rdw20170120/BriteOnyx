@@ -6,21 +6,12 @@ set -euo pipefail
 
 echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 
-###################################################################################################
-# MUST be properly 'source'd, NOT executed
-if [[ -z "${BASH_SOURCE[0]-}" ]]; then
-    echo "ERROR: BASH_SOURCE[0] is empty in script '$0'" >&2
-    return 1
-fi
-if [[ "${BASH_SOURCE[0]-}" == "$0" ]]; then
-    echo "ERROR: Aborting, cannot execute, MUST source script '$0'" >&2
-    exit 1
-fi
+# This script activates BriteOnyx for this project
 
 ###################################################################################################
 if [[ -v boNO ]]; then
     echo "ERROR: Found boNO defined, BriteOnyx is explicitly disabled" >&2
-    return 1
+    exit 1
 fi
 
 ###################################################################################################
@@ -54,5 +45,5 @@ if [[ -f "${Script}" ]]; then
     fi
 else
     echo "ERROR: Missing script '${Script}'" >&2
-    return 1
+    exit 1
 fi
