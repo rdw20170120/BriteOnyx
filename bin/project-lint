@@ -57,15 +57,15 @@ _main() {
     # shellcheck disable=SC2154
     _checkBash "${boProjectHome}/activate_for_project.bash" info
     _checkBash "${boProjectHome}/bin/*" info
-    _checkBash "${boProjectHome}/briteonyx/bash/*.bash" info
-    _checkBash "${boProjectHome}/framework/bash/*.bash" info
-    _checkBash "${boProjectHome}/framework/bash/lib/*.bash" info
-    false && _checkBash "${boProjectHome}/framework/bash/lib/array/*.bash" info
-    _checkBash "${boProjectHome}/framework/bash/lib/core/*.bash" info
-    _checkBash "${boProjectHome}/framework/bash/lib/filesystem/*.bash" info
-    _checkBash "${boProjectHome}/framework/bash/lib/git/*.bash" info
-    false && _checkBash "${boProjectHome}/framework/bash/lib/string/*.bash" info
-    false && _checkBash "${boProjectHome}/framework/bash/lib/time/*.bash" info
+    _checkBash "${boProjectHome}/briteonyx/bash/**/*.bash" info
+    _checkBash "${boProjectHome}/framework/bash/**/*.bash" info
+    # _checkBash "${boProjectHome}/framework/bash/lib/*.bash" info
+    # false && _checkBash "${boProjectHome}/framework/bash/lib/array/*.bash" info
+    # _checkBash "${boProjectHome}/framework/bash/lib/core/*.bash" info
+    # _checkBash "${boProjectHome}/framework/bash/lib/filesystem/*.bash" info
+    # _checkBash "${boProjectHome}/framework/bash/lib/git/*.bash" info
+    # false && _checkBash "${boProjectHome}/framework/bash/lib/string/*.bash" info
+    # false && _checkBash "${boProjectHome}/framework/bash/lib/time/*.bash" info
     _checkBash "${boProjectHome}/framework/bin/*" info
 
     logDone 'Linted project files'

@@ -5,8 +5,9 @@
 sourced "$0" "${BASH_SOURCE[0]-}"
 
 # Dependencies:
-# NONE
+import requireVariable
+requireVariable boProjectHome
 
 alias reactivate='clear ; source ${boProjectHome}/activate_for_project.bash'
 
-declare -grx HISTFILE=${boProjectHome}/.bash_history
+export HISTFILE=${boProjectHome}/.bash_history

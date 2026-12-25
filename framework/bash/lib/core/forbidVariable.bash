@@ -8,6 +8,8 @@ forbidVariable() {
     # Forbid variable $1
     # $1 = name of variable that is forbidden
     # TODO: Improve
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 1
     local -r Name=$1
 
     local -r Value=${!Name:-undefined_variable}
@@ -17,4 +19,4 @@ forbidVariable() {
 definedStable "${BASH_SOURCE[0]-}" forbidVariable
 
 # Dependencies:
-# NONE
+import functionality

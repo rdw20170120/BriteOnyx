@@ -13,7 +13,7 @@ configureManpath() {
 
     if [[ -z "${boManpathInherited:-}" ]]; then
         boManpathInherited=${MANPATH:-}
-        declare -grx boManpathInherited
+        export boManpathInherited
     fi
 
     # FIX: Ensure ':' are handled properly, probably using an array
@@ -21,12 +21,11 @@ configureManpath() {
     [[ -n "${boProjectManpath:-}" ]] && boManpath+=${boProjectManpath:-}:
     [[ -n "${boAccountManpath:-}" ]] && boManpath+=:${boAccountManpath:-}:
     [[ -n "${boSystemManpath:-}" ]] && boManpath+=:${boSystemManpath:-}
-    [[ -n "${boManpath:-}" ]] && declare -g boManpath=${boManpath}
+    [[ -n "${boManpath:-}" ]] && export boManpath=${boManpath}
 
     if [[ -n "${boManpath:-}" ]]; then
         if [[ "${boManpath:-}" != "${MANPATH:-}" ]]; then
-            MANPATH=${boManpath}
-            declare -gx MANPATH
+            export MANPATH=${boManpath}
         fi
     fi
     # TODO: checkManpath --strict

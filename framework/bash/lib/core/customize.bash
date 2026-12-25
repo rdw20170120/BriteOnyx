@@ -5,40 +5,21 @@
 sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable customize && return 0
 
-customize() {
-    # NO: no_trace
-    # Customize for name $1, typically a command
-    # $1 = current script (from ${BASH_SOURCE[0]-})
-    # $2 = name for which to customize
-    local -r Script=$1
-    local -r Name=$2
-    local -r Prefix=boCustomized_
-    local -r Variable=${Prefix}${Name}
+# NOTE: Since customization is optional, we do not throw errors if it is missing
 
-    # declare -p | grep ${Prefix}
+_maybeCustomize() {
+    # Maybe customize for name $1 in directory $2
+    # $1 = name for which to customize
+    # $2 = directory that may contain customization scripts for that name
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 2
+    local -r Name=$1
+    local -r Dir=$2
 
-    [[ -v ${Variable} ]] && {
-        # TODO: logTrace "Already customized for '${Name}', skipping"
-        logDebug "Already customized for '${Name}', skipping"
-        return 0
-    }
-
-    local Dir
-    if [[ ! -v DirCustomize ]]; then
-        Dir=${ parentOf "${Script}";}
-        Dir=${ absolute "${Dir}"/customize;}
-        if [[ ! -d "${Dir}" ]]; then
-            logWarn "NOT customizing, missing directory '${Dir}'"
-            return 0
-        fi
-        local -r DirCustomize=${Dir}
-    fi
-    Dir="${DirCustomize}"/"${Name}"
     if [[ ! -d "${Dir}" ]]; then
         logWarn "NOT customizing, missing directory '${Dir}'"
         return 0
     fi
-
     logDebug "Customizing for '${Name}' in directory '${Dir}'"
     # shellcheck disable=SC2086
     {
@@ -71,16 +52,39 @@ customize() {
         _maybeSource ${F}8-${U}${B} || true
         _maybeSource ${F}9-base${B} || true
     }
-    logDebug "Customized for '${Name}'"
-
-    # shellcheck disable=SC2086
-    declare -gr ${Variable}=defined
 }
 
+customize() {
+    # NO: no_trace
+    # Customize for name $1, typically a command
+    # $1 = name for which to customize
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 1
+    local -r Name=$1
+    local -r Prefix=boCustomized_
+    local -r Variable=${Prefix}${Name}
+
+    # declare -p | grep ${Prefix}
+
+    [[ -v ${Variable} ]] && {
+        # TODO: logTrace "Already customized for '${Name}', skipping"
+        logDebug "Already customized for '${Name}', skipping"
+        return 0
+    }
+
+    _maybeCustomize "${Name}" "${XDG_CONFIG_HOME}"/briteonyx/bash/customize/"${Name}"
+    [[ -v boProjectHome ]] &&
+        _maybeCustomize "${Name}" "${boProjectHome}"/briteonyx/bash/customize/"${Name}"
+
+    # shellcheck disable=SC2086
+    export ${Variable}=defined
+    logDebug "Customized for '${Name}'"
+}
+
+definedStable "${BASH_SOURCE[0]-}" _maybeCustomize
 definedStable "${BASH_SOURCE[0]-}" customize
 
 # Dependencies:
-import absolute
 import core
+import functionality
 import logging
-import parentOf

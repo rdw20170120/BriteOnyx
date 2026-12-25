@@ -8,6 +8,7 @@ requireValue() {
     no_trace
     # Require value $1
     # $1 = value that is required
+    called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 1
 
     [[ -z "$1" ]] && abort "Missing value"
@@ -17,4 +18,4 @@ requireValue() {
 definedStable "${BASH_SOURCE[0]-}" requireValue
 
 # Dependencies:
-# NONE
+import functionality

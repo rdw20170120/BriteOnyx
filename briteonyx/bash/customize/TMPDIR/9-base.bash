@@ -6,9 +6,11 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 
 # Dependencies:
 import maybeCreateDirectoryTree
+import requireVariable
+requireVariable boProjectHome
 
 # Create private temporary directory to replace TMPDIR
 # TODO: Consider adding session process id as a subdirectory
-declare -grx boProjectDirTmp=${boProjectHome}/tmp
+export boProjectDirTmp=${boProjectHome}/tmp
 maybeCreateDirectoryTree "${boProjectDirTmp}"
-declare -grx TMPDIR=${boProjectDirTmp}
+export TMPDIR=${boProjectDirTmp}

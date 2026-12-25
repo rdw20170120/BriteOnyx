@@ -21,30 +21,16 @@ configureXdg() {
     # TODO: Test for absolute paths
 
     # These are intended to be system-wide
-
-    XDG_CONFIG_DIRS=${XDG_CONFIG_DIRS:-/etc/xdg}
-    declare -gx XDG_CONFIG_DIRS
-
-    XDG_DATA_DIRS=${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
-    declare -gx XDG_DATA_DIRS
+    export XDG_CONFIG_DIRS=${XDG_CONFIG_DIRS:-/etc/xdg}
+    export XDG_DATA_DIRS=${XDG_DATA_DIRS:-/usr/local/share:/usr/share}
 
     # These are intended to be user-specific
-
+    export XDG_CACHE_HOME=${XDG_CACHE_HOME:-${HOME}/.cache}
+    export XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-${HOME}/.config}
+    export XDG_DATA_HOME=${XDG_DATA_HOME:-${HOME}/.local/share}
+    export XDG_STATE_HOME=${XDG_STATE_HOME:-${HOME}/.local/state}
     # Not named in the official standard, but named by convention elsewhere
-    XDG_BIN_HOME=${XDG_BIN_HOME:-${HOME}/.local/bin}
-    declare -gx XDG_BIN_HOME
-
-    XDG_CACHE_HOME=${XDG_CACHE_HOME:-${HOME}/.cache}
-    declare -gx XDG_CACHE_HOME
-
-    XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-${HOME}/.config}
-    declare -gx XDG_CONFIG_HOME
-
-    XDG_DATA_HOME=${XDG_DATA_HOME:-${HOME}/.local/share}
-    declare -gx XDG_DATA_HOME
-
-    XDG_STATE_HOME=${XDG_STATE_HOME:-${HOME}/.local/state}
-    declare -gx XDG_STATE_HOME
+    export XDG_BIN_HOME=${XDG_BIN_HOME:-${HOME}/.local/bin}
 
     # NOTE: XDG_RUNTIME_DIR (too complicated?)
 

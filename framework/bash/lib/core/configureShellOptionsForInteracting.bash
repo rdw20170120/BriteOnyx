@@ -367,6 +367,8 @@ checkShellOptionsForScripting() {
 
 configureShellOptionsForInteracting() {
     untrace
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0
     if (($# != 0)); then
         abort "'${FUNCNAME[0]}' requires 0 arguments instead of $#"
     fi
@@ -377,6 +379,8 @@ configureShellOptionsForInteracting() {
 
 configureShellOptionsForScripting() {
     untrace
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0
     if (($# != 0)); then
         abort "'${FUNCNAME[0]}' requires 0 arguments instead of $#"
     fi
@@ -409,4 +413,5 @@ definedStable "${BASH_SOURCE[0]-}" configureShellOptionsForScripting
 
 # Dependencies:
 import core
+import functionality
 import logging

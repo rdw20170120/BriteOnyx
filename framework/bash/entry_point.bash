@@ -5,12 +5,11 @@
 sourced "$0" "${BASH_SOURCE[0]-}"
 # NO: logActivity "Activating BriteOnyx in framework '${boFramework}'"
 
-declare -grx boHome
-declare -grx boFramework
-boFrameworkPath=${boFramework}/bin
-declare -grx boFrameworkPath
+export boHome
+export boFramework
+export boFrameworkPath=${boFramework}/bin
 
-[[ -v boProjectHome ]] && declare -grx boProjectHome
+[[ -v boProjectHome ]] && export boProjectHome
 
 sourceRequiredScript "${boFramework}"/bash/import.bash
 import logging

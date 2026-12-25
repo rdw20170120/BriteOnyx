@@ -68,7 +68,7 @@ define_tracing() {
 define_tracing
 
 ###################################################################################################
-[[ -v boLogLevel ]] || declare -gx boLogLevel=6
+[[ -v boLogLevel ]] || declare -gix boLogLevel=6
 
 _log() {
     no_trace
@@ -271,9 +271,9 @@ preprompt() {
     local Preprompt
     Preprompt+="${boPromptControlPrefix}"
     # FIX: Preprompt+="(${boPromptLastExit}) "
-    Preprompt+="${USER}"
+    Preprompt+="${boUser:-UNKNOWN}"
     Preprompt+='@'
-    Preprompt+="${ hostname -s;}"
+    Preprompt+="${boHostName:-UNKNOWN}"
     Preprompt+=': '
     Preprompt+="${PWD}"
     Preprompt+="${boPromptControlSuffix}"

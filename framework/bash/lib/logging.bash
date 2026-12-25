@@ -37,14 +37,14 @@ declare -girx boLogLevelDefault=${boLogLevelInfo}
 # Here they are "do nothing" placeholders
 # which should be given real values during customization.
 # Note that 'boLogControlReset' is reserved for "return to normal".
-[[ -v boLogControlBad ]] || declare -gx boLogControlBad=
-[[ -v boLogControlDebug ]] || declare -gx boLogControlDebug=
-[[ -v boLogControlError ]] || declare -gx boLogControlError=
-[[ -v boLogControlGood ]] || declare -gx boLogControlGood=
-[[ -v boLogControlInfo ]] || declare -gx boLogControlInfo=
-[[ -v boLogControlReset ]] || declare -gx boLogControlReset=
-[[ -v boLogControlTrace ]] || declare -gx boLogControlTrace=
-[[ -v boLogControlWarn ]] || declare -gx boLogControlWarn=
+[[ -v boLogControlBad ]] || export boLogControlBad=
+[[ -v boLogControlDebug ]] || export boLogControlDebug=
+[[ -v boLogControlError ]] || export boLogControlError=
+[[ -v boLogControlGood ]] || export boLogControlGood=
+[[ -v boLogControlInfo ]] || export boLogControlInfo=
+[[ -v boLogControlReset ]] || export boLogControlReset=
+[[ -v boLogControlTrace ]] || export boLogControlTrace=
+[[ -v boLogControlWarn ]] || export boLogControlWarn=
 
 ###################################################################################################
 # Replace base logging functions (defined in 'bootstrap.bash')

@@ -11,20 +11,22 @@ boHostArch=${ uname -m;}
 boHostName=${ hostname -s;}
 boOsName=${ uname -s;}
 boOsVersion=${ uname -r;}
-declare -gr boHostArch=${boHostArch}
-declare -gr boHostName=${boHostName}
-declare -gr boHost=${boHostArch}_${boHostName}
-declare -gr boOsName=${boOsName}
-declare -gr boOsVersion=${boOsVersion}
-declare -gr boOs=${boOsName}_${boOsVersion}
-declare -gr boTerminalName=${TERM_PROGRAM}
-declare -gr boTerminalVersion=${TERM_PROGRAM_VERSION}
-declare -gr boTerminal=${boTerminalName}_${boTerminalVersion}
-declare -gr boUser=${USER}
+export boHostArch=${boHostArch}
+export boHostName=${boHostName}
+export boHost=${boHostArch}_${boHostName}
+export boOsName=${boOsName}
+export boOsVersion=${boOsVersion}
+export boOs=${boOsName}_${boOsVersion}
+export boTerminalName=${TERM_PROGRAM:-UNKNOWN}
+export boTerminalVersion=${TERM_PROGRAM_VERSION:-UNKNOWN}
+export boTerminal=${boTerminalName}_${boTerminalVersion}
+export boUser=${USER:-UNKNOWN}
 
 execute() {
     # NO: no_trace
     # Execute command-with-arguments $@, with error handling
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0 -1
 
     logAction "Executing: $*"
     "$@" || abortOnFail $? "from: $*"
@@ -34,6 +36,8 @@ isolate() {
     # NO: no_trace
     # Wrap a command to protect its invocation of Bourne shell, with arguments
     # TODO: Explore whether 'BASH_ENV' could be useful here
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0 -1
 
     logAction "Isolating: $*"
     local Environment=
@@ -62,6 +66,8 @@ isolate() {
 }
 
 man() {
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0 -1
     isolate command man "$@"
 }
 
@@ -102,6 +108,7 @@ definedStable "${BASH_SOURCE[0]-}" man
 
 # Dependencies:
 import customize
+import functionality
 # Some 'bootstrap.bash' functions are redefined in these modules:
 import configureShellOptionsForInteracting
 import logging

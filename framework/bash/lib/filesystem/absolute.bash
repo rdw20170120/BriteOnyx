@@ -8,6 +8,8 @@ absolute() {
     no_trace
     # Return absolute pathname of file system entry $1
     # $1 = (maybe relative) pathname of file system entry
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 1
     local -r Pathname=$1
 
     local Result
@@ -35,4 +37,4 @@ absolute() {
 definedStable "${BASH_SOURCE[0]-}" absolute
 
 # Dependencies:
-# NONE
+import functionality

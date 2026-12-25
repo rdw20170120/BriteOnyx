@@ -8,6 +8,8 @@ requireVariable() {
     no_trace
     # Require variable $1
     # $1 = name of variable that is required
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 1
     local -r Name=$1
 
     local -r _Value=${!Name:-something_unexpected}
@@ -18,4 +20,4 @@ requireVariable() {
 definedStable "${BASH_SOURCE[0]-}" requireVariable
 
 # Dependencies
-# NONE
+import functionality

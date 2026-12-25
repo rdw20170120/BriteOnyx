@@ -8,6 +8,8 @@ requireDirectory() {
     no_trace
     # Require directory $1
     # $1 = pathname that is required to be a directory
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 1
     local Pathname=$1
 
     # Pathname=${ absolute "${Pathname}";}
@@ -18,4 +20,5 @@ requireDirectory() {
 definedStable "${BASH_SOURCE[0]-}" requireDirectory
 
 # Dependencies
+import functionality
 import requirePathname

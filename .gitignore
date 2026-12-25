@@ -17,6 +17,9 @@
 # Common everywhere
 *.log
 
+# Common to Unix-like systems
+.bash_history
+
 # Specific to Apple macOS
 .DS_Store
 

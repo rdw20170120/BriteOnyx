@@ -8,6 +8,8 @@ requirePathname() {
     no_trace
     # Require pathname $1
     # $1 = pathname that is required to exist
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 1
     local Pathname=$1
 
     # Pathname=${ absolute "${Pathname}";}
@@ -17,4 +19,4 @@ requirePathname() {
 definedStable "${BASH_SOURCE[0]-}" requirePathname
 
 # Dependencies
-# NONE
+import functionality

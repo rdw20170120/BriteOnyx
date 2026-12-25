@@ -11,6 +11,7 @@ gitStatusIsClean() {
     # $1 = Git working directory
     # Exit code 0 = clean
     # Exit code 1 = dirty
+    called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 1
     local -r Dir=$1
 
@@ -32,5 +33,6 @@ definedStable "${BASH_SOURCE[0]-}" gitStatusIsClean
 
 # Dependencies:
 import changeDirectory
+import functionality
 import logging
 import requireCommand

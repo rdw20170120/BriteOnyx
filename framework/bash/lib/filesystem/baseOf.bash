@@ -8,6 +8,8 @@ baseOf() {
     no_trace
     # Return base of pathname $1
     # $1 = pathname of a file system entry
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 1
     local Result=$1
 
     Result=$(basename -- "${Result}")
@@ -18,4 +20,4 @@ baseOf() {
 definedStable "${BASH_SOURCE[0]-}" baseOf
 
 # Dependencies:
-# NONE
+import functionality

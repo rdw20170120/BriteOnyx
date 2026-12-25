@@ -12,11 +12,10 @@ configurePath() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
-    if [[ -z "${boPathInherited:-}" ]]; then
-        boPathInherited=${PATH:-}
-        declare -grx boPathInherited
+    [[ -z "${boPathInherited:-}" ]] && {
+        export boPathInherited=${PATH:-}
         logDebug "boPathInherited='${boPathInherited}'"
-    fi
+    }
 
     # NOTE: The order of these PATH elements matters--a lot, of course
     # The system portion of the PATH is our stable foundation.
@@ -40,14 +39,10 @@ configurePath() {
         boPath+=:${boSystemPath:-}
     fi
     if [[ -n "${boPath:-}" ]]; then
-        declare -g boPath
-    fi
-    if [[ -n "${boPath:-}" ]]; then
         if [[ "${boPath:-}" != "${PATH:-}" ]]; then
             logDebug "Replacing old PATH"
             logDebug "PATH = ${PATH}"
-            PATH=${boPath}
-            declare -gx PATH
+            export PATH=${boPath}
             logDebug "With new PATH"
             logDebug "PATH = ${PATH}"
         fi

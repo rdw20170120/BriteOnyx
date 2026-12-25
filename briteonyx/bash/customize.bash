@@ -17,9 +17,9 @@ logActivity "Customizing BriteOnyx in project '${boProjectHome}'"
 # project root 'bin' directory (absolute path)
 # overridden by
 # potential subproject 'bin' directories (relative path)
-declare -grx boProjectPath=./bin:${boProjectHome}/bin
+export boProjectPath=./bin:${boProjectHome}/bin
 
-customize "${BASH_SOURCE[0]-}" TMPDIR
-customize "${BASH_SOURCE[0]-}" bash
+customize TMPDIR
+customize bash
 
 logDone "Customized BriteOnyx in project '${boProjectHome}'"
