@@ -15,7 +15,7 @@ fi
 boProjectHome="${ cd "${ dirname "${BASH_SOURCE[0]-}";}"/../.. && pwd -P;}"
 
 ###################################################################################################
-source "${boProjectHome}"/briteonyx/bash/bootstrap.bash
+source "${boProjectHome}"/briteonyx/bootstrap.bash
 
 ###################################################################################################
 # Establish reference to BriteOnyx framework
@@ -24,10 +24,10 @@ boHome=${boProjectHome}
 boFramework=${boHome}/framework
 
 ###################################################################################################
-sourceRequiredScript "${boFramework}"/bash/entry_point.bash
+sourceRequiredScript "${boFramework}"/entry_point.bash
 
 import sourceOptionalScript
-sourceOptionalScript "${boProjectHome}"/briteonyx/bash/customize.bash
+sourceOptionalScript "${boProjectHome}"/briteonyx/customize.bash
 configureManpath
 configurePath
 

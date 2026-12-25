@@ -56,7 +56,7 @@ _main() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
-    sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/bash/install-source.bash \
+    sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/install-source.bash \
         Wisp v3.0.0 \
         https://github.com/Hinikaa/wisp
     # Installation script "returns" installed directory as boInstalledInto

@@ -50,7 +50,6 @@ import logging
 
 _main() {
     # Show information captured during shell startup
-    # from execution of script ~/.config/bash/bin/retest
     # Note that this must match what happens in 'test-regression' script
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0

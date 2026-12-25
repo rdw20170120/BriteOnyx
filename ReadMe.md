@@ -26,7 +26,7 @@ of our user accounts and development efforts.
 To use BriteOnyx (for now):
 
 - download the
-  [install-source.bash](./briteonyx/bash/install-source.bash)
+  [install-source.bash](./briteonyx/install-source.bash)
   script to some local `DIRECTORY`
 - read that script, understand it, OR do NOT ever trust it (seriously)
 - [pick a TAG](https://github.com/rdw20170120/BriteOnyx/tags),
@@ -48,11 +48,11 @@ We still have some work to do for that
 since we have redesigned the startup process.
 
 We have been using BriteOnyx from
-[our dotfile project](https://codeberg.org/rdw6688/dotfile/src/branch/main/activate_for_account.bash),
+[our dotfile project](https://codeberg.org/rdw6688/dotfile/src/branch/main/activate_for_account),
 based on our redesign efforts.
 
 We still need to hook the redesigned framework into our
-[`activate_for_project.bash`](./activate_for_project.bash)
+[`activate_for_project`](./activate_for_project)
 scripts across all our project repositories.
 That should happen over the next few weeks.
 Since this is the project repository for BriteOnyx itself,

@@ -473,6 +473,11 @@ _testCommands() {
     _shells _withoutTracing _testCommand 'import_logging' "import logging"
     local -x boLogLevel=${boLogLevelAll}
     _shells _withTracing _testCommand 'account_startup' 'echo account startup'
+    [[ -n "${ScriptAccount}" ]] && {
+        _testDirect 'account_as_executable' "${ScriptAccount}"
+        _testDirect 'account_via_bash' "bash ${ScriptAccount}"
+        _testDirect 'account_via_source' "source ${ScriptAccount} exit"
+    }
     [[ -n "${ScriptProject}" ]] && {
         false && _shells _withTracing _testCommand 'project_as_executable' "${ScriptProject}"
         _shells _withTracing _testCommand 'project_via_bash' "bash ${ScriptProject}"
@@ -548,15 +553,20 @@ _testSuite() {
 
     # Heaviest stuff
     # NO: _testDirect 'build-wisp' 'build-wisp'
+    local -x boLogLevel=${boLogLevelAll}
     _testDirect 'import_logging' 'import logging'
+    [[ -n "${ScriptAccount}" ]] && {
+        _testDirect 'account_as_executable' "${ScriptAccount}"
+        _testDirect 'account_via_bash' "bash ${ScriptAccount}"
+        _testDirect 'account_via_source' "source ${ScriptAccount} exit"
+    }
     [[ -n "${ScriptProject}" ]] && {
-        local -x boLogLevel=${boLogLevelAll}
-        false && _testDirect 'project_as_executable' "${ScriptProject}"
+        _testDirect 'project_as_executable' "${ScriptProject}"
         _testDirect 'project_via_bash' "bash ${ScriptProject}"
         _testDirect 'project_via_source' "source ${ScriptProject} exit"
         _testDirect 'project-clean' "source ${ScriptProject} project-clean"
-        local -x boLogLevel=${boLogLevelDefault}
     }
+    local -x boLogLevel=${boLogLevelDefault}
 
     # Last
     _testDirect 'show-startup' 'show-startup'
@@ -626,7 +636,7 @@ _main() {
     logActivity 'Testing for regressions'
 
     # Construct PATH for testing
-    PATH=${HOME}/.config/briteonyx/bash/bin
+    PATH=${HOME}/.config/briteonyx/bin
     PATH+=:${boFrameworkPath}
     PATH+=:/opt/homebrew/bin:/opt/homebrew/sbin
     PATH+=:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
@@ -653,8 +663,10 @@ _main() {
     Sub+=/${TerminalName}_${TerminalVersion}
     local -r Parent=${HOME}/out/actual/${Sub}
 
-    local ScriptAccount=${HOME}/activate_for_project.bash
-    local ScriptProject=${HOME}/repo/wip/GitHub/BriteOnyx/activate_for_project.bash
+    # local ScriptAccount=${HOME}/activate_for_project
+    # local ScriptProject=${HOME}/repo/wip/GitHub/BriteOnyx/activate_for_project
+    local ScriptAccount=
+    local ScriptProject=
 
     # Test with BriteOnyx
     unset boNO

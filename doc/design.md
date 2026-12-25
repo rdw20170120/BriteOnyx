@@ -13,6 +13,7 @@ We are returning to that practice but we first need
 our macOS environment
 as a stable foundation under those efforts.
 
+TODO: Rewrite
 On macOS,
 we intentionally leave ZSH as our default (login) shell.
 We only stay in ZSH long enough to invoke Bash.

@@ -26,7 +26,7 @@ import() {
     }
 
     define_tracing
-    local -r Prefix=${boFramework}/bash/lib
+    local -r Prefix=${boFramework}/lib
     # Using 'false' just to make '_maybeSource' calls align neatly
     false ||
         _maybeSource "${Prefix}"/"${Name}".bash ||

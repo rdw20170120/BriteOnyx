@@ -3,7 +3,7 @@
 # vim: set ft=bash:
 
 sourced "$0" "${BASH_SOURCE[0]-}"
-sourceOptionalScript "${XDG_CONFIG_HOME}"/briteonyx/bash/customize.bash
+sourceOptionalScript "${XDG_CONFIG_HOME}"/briteonyx/customize.bash
 
 logActivity "Customizing BriteOnyx in project '${boProjectHome}'"
 
@@ -23,6 +23,6 @@ customize TMPDIR
 customize bash
 
 # Miscellaneous customizations not (yet) placed in their own scripts
-alias reactivate='clear ; source ${boProjectHome}/activate_for_project.bash'
+alias reactivate='clear ; ${boProjectHome}/activate_for_project'
 
 logDone "Customized BriteOnyx in project '${boProjectHome}'"

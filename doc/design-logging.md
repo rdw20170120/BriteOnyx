@@ -71,9 +71,9 @@ We are using level 9 as "All" (or full).
 9 = All
 
 Our logging implementation is introduced in
-[`bootstrap.bash`](./briteonyx/bash/bootstrap.bash)
+[`bootstrap.bash`](./briteonyx/bootstrap.bash)
 and finalized in
-[`logging.bash`](./framework/bash/lib/logging.bash)
+[`logging.bash`](./framework/lib/logging.bash)
 .
 
 The "master switch" for logging is the variable `boLogLevel`.
@@ -82,14 +82,14 @@ Set its value to control the severity of what actually gets logged.
 We recommend "Info" as the default
 for production deployments (`boLogLevelDefault`)
 which is assigned as such in
-[`logging.bash`](./framework/bash/lib/logging.bash)
+[`logging.bash`](./framework/lib/logging.bash)
 .
 That numeric value is also assigned in
-[`bootstrap.bash`](./briteonyx/bash/bootstrap.bash)
+[`bootstrap.bash`](./briteonyx/bootstrap.bash)
 though the variable has not yet been defined.
 We recommend "Good" for day-to-day personal use
 such as we have applied in
-[`customize.bash`](./briteonyx/bash/customize.bash)
+[`customize.bash`](./briteonyx/customize.bash)
 .
 
 The logging control variables (prefix `boLogControl`)

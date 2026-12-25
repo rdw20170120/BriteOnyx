@@ -11,7 +11,7 @@ export boFrameworkPath=${boFramework}/bin
 
 [[ -v boProjectHome ]] && export boProjectHome
 
-sourceRequiredScript "${boFramework}"/bash/import.bash
+sourceRequiredScript "${boFramework}"/import.bash
 import logging
 import core
 import configureManpath

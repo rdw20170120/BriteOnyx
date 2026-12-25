@@ -90,21 +90,21 @@ definedStable "${BASH_SOURCE[0]-}" man
 # NO: requirePathname in 'requirePathname.bash'
 #
 # TODO: Test whether this is actually necessary (can they remain unstable?)
-# definedStable "${boHome}"/briteonyx/bash/bootstrap.bash _requireToBeExecuted
-# definedStable "${boHome}"/briteonyx/bash/bootstrap.bash _requireToBeSourced
-# definedStable "${boHome}"/briteonyx/bash/bootstrap.bash abort
-# definedStable "${boHome}"/briteonyx/bash/bootstrap.bash abortOnFail
-# definedStable "${boHome}"/briteonyx/bash/bootstrap.bash define_tracing
-# definedStable "${boHome}"/briteonyx/bash/bootstrap.bash defined
-# definedStable "${boHome}"/briteonyx/bash/bootstrap.bash definedStable
-# definedStable "${boHome}"/briteonyx/bash/bootstrap.bash executed
-# definedStable "${boHome}"/briteonyx/bash/bootstrap.bash functionIsStable
-# definedStable "${boHome}"/briteonyx/bash/bootstrap.bash preprompt
-# definedStable "${boHome}"/briteonyx/bash/bootstrap.bash reportShellOptions
-# definedStable "${boHome}"/briteonyx/bash/bootstrap.bash requireFile
-# definedStable "${boHome}"/briteonyx/bash/bootstrap.bash requireScript
-# definedStable "${boHome}"/briteonyx/bash/bootstrap.bash sourceRequiredScript
-# definedStable "${boHome}"/briteonyx/bash/bootstrap.bash sourced
+# definedStable "${boHome}"/briteonyx/bootstrap.bash _requireToBeExecuted
+# definedStable "${boHome}"/briteonyx/bootstrap.bash _requireToBeSourced
+# definedStable "${boHome}"/briteonyx/bootstrap.bash abort
+# definedStable "${boHome}"/briteonyx/bootstrap.bash abortOnFail
+# definedStable "${boHome}"/briteonyx/bootstrap.bash define_tracing
+# definedStable "${boHome}"/briteonyx/bootstrap.bash defined
+# definedStable "${boHome}"/briteonyx/bootstrap.bash definedStable
+# definedStable "${boHome}"/briteonyx/bootstrap.bash executed
+# definedStable "${boHome}"/briteonyx/bootstrap.bash functionIsStable
+# definedStable "${boHome}"/briteonyx/bootstrap.bash preprompt
+# definedStable "${boHome}"/briteonyx/bootstrap.bash reportShellOptions
+# definedStable "${boHome}"/briteonyx/bootstrap.bash requireFile
+# definedStable "${boHome}"/briteonyx/bootstrap.bash requireScript
+# definedStable "${boHome}"/briteonyx/bootstrap.bash sourceRequiredScript
+# definedStable "${boHome}"/briteonyx/bootstrap.bash sourced
 
 # Dependencies:
 import customize

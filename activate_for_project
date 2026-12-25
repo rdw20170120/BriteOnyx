@@ -17,7 +17,7 @@ fi
 ###################################################################################################
 # Launch a new interactive Bash shell, configured by the project's activation script
 # This gives us a clean new session
-Script="${ cd "${ dirname "${BASH_SOURCE[0]-}";}" && pwd -P;}"/briteonyx/bash/activate.bash
+Script="${ cd "${ dirname "${BASH_SOURCE[0]-}";}" && pwd -P;}"/briteonyx/activate.bash
 if [[ -f "${Script}" ]]; then
     # Order of Bash options matters (long first, short last)
     Cmd='bash'

@@ -72,9 +72,9 @@ customize() {
         return 0
     }
 
-    _maybeCustomize "${Name}" "${XDG_CONFIG_HOME}"/briteonyx/bash/customize/"${Name}"
-    [[ -v boProjectHome ]] &&
-        _maybeCustomize "${Name}" "${boProjectHome}"/briteonyx/bash/customize/"${Name}"
+    local -r Sub=briteonyx/component/"${Name}"
+    _maybeCustomize "${Name}" "${XDG_CONFIG_HOME}"/"${Sub}"
+    [[ -v boProjectHome ]] && _maybeCustomize "${Name}" "${boProjectHome}"/"${Sub}"
 
     # shellcheck disable=SC2086
     export ${Variable}=defined
