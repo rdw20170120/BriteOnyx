@@ -12,7 +12,7 @@ fi
 
 ###################################################################################################
 # Establish reference to project home directory
-boProjectHome="${ cd "${ dirname "${BASH_SOURCE[0]-}";}"/../.. && pwd -P;}"
+boProjectHome="${ cd "${ dirname "${BASH_SOURCE[0]-}";}"/.. && pwd -P;}"
 
 ###################################################################################################
 source "${boProjectHome}"/briteonyx/bootstrap.bash
