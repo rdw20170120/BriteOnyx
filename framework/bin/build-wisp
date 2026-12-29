@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1091,SC2154
+# shellcheck disable=SC1091,SC2034,SC2154
 # vim: set ft=bash:
 set +o history
 set -euo pipefail
@@ -10,6 +10,7 @@ set -euo pipefail
 }
 executed "$0" "${BASH_SOURCE[0]-}"
 # NO: import sourceRequiredScript
+import changeDirectory
 import core
 import functionality
 import logging
@@ -25,18 +26,20 @@ _build() {
 
     local -r Dir=${HOME}/tmp/Wisp
 
-    maybeDeleteDirectoryTree "${Dir}"
-    maybeCreateDirectoryTree "${Dir}"
-    execute cp -R "${boWispHome}"/ "${Dir}"
-    execute chmod -R u+w "${Dir}"
-    # TODO: changeDirectoryIn Dir
-    changeDirectory "${Dir}"
+    # TODO: from Dir maybeRecreateDirectoryTree
+    from Dir maybeDeleteDirectoryTree
+    from Dir maybeCreateDirectoryTree
+    from Dir execute cp -R "${boWispHome}"/
+    from Dir execute chmod -R u+w
+    from Dir changeDirectory
     env -i PATH="${PATH}" sh -c 'pwd -P'
     abortOnFail $? "from: env ..."
 
-    # logInfo "Listing directory"
-    # env -i PATH="${PATH}" sh -c 'ls -l'
-    # abortOnFail $? "from: env ..."
+    false && {
+        logInfo "Listing directory"
+        env -i PATH="${PATH}" sh -c 'ls -l'
+        abortOnFail $? "from: env ..."
+    }
 
     logInfo "Checking for make"
     env -i PATH="${PATH}" sh -c 'which make'
@@ -46,9 +49,12 @@ _build() {
     env -i PATH="${PATH}" sh -c 'make | tee make.log'
     abortOnFail $? "from: env ..."
 
-    # logInfo "Invoking make test"
-    # env -i PATH="${PATH}" sh -c 'make test | tee make-test.log'
-    # abortOnFail $? "from: env ..."
+    false && {
+        # TODO: Dive into this
+        logInfo "Invoking make test"
+        env -i PATH="${PATH}" sh -c 'make test | tee make-test.log'
+        abortOnFail $? "from: env ..."
+    }
 
     logInfo "Invoking wisp"
     ./wisp -c 'ls | wc -l'

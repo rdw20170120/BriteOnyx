@@ -30,8 +30,7 @@ _main() {
     requireVariable boGitFileTemplate
     requireFile "${boGitFileTemplate}"
 
-    # TODO: changeDirectoryIn boProjectHome
-    changeDirectory "${boProjectHome}"
+    from boProjectHome changeDirectory
     execute git commit --template="${File}"
 
     logDone 'Committed staged source file changes'

@@ -142,28 +142,14 @@ around capturing the result of a command substitution.
 We want to refactor
 grabbing values from variables
 out of our various Bash functions.
-We think that we can write a `From` function
-that will take the name of a Bash variable
-and the name of a Bash function,
-then call that Bash function
+We wrote a `from` function
+that takes the name of a Bash variable
+and the name of an invocable (alias, builtin, command, function, etc.),
+then invokes that invocable
 with the value of that variable.
-It would first `requireVariable` and `requireFunction`.
-That should allow us to delete
+It first calls `requireVariable`.
+That allowed us to delete
 the 'In' variants of numerous functions
 and eliminate the need to create any more.
-We likewise think that we can write
-a `FromPair` function
-that will do the same,
-but for a pair of Bash variables
-coupled with
-Bash functions that take two arguments.
-Perhaps `From` and `FromPair` could even encapsulate execution
-of a Bash function
-along with execution
-of a command, builtin, etc.
-We think we could even collapse the functionality
-of `FromPair` into just `From`.
-Indeed,
-it seems that there should really be no difference
-between executing functions, commands, builtins, etc.
-except perhaps for first requiring their existence.
+We will extend the `from` function
+to do the same for a pair of Bash variables.

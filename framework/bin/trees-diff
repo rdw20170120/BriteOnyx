@@ -86,7 +86,7 @@ _parseArguments() {
                 else
                     abort "Extra positional arguments:  $*"
                 fi
-                shift
+                shift 1
                 ;;
             esac
         done

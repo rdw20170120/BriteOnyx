@@ -22,8 +22,7 @@ _main() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0 1
 
-    # TODO: changeDirectoryIn boProjectHome
-    changeDirectory "${boProjectHome}"
+    from boProjectHome changeDirectory
     if (($# == 1)); then
         logArgument "$1" 1 'version number (X.Y.Z) to apply as a Git tag'
         local -r _Tag=$1

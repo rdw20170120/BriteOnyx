@@ -30,18 +30,32 @@ execute() {
     # NO: no_trace
     # Execute command-with-arguments $@, with error handling
     called "${FUNCNAME[0]}" "$@"
-    requireArguments "${FUNCNAME[0]}" $# 0 -1
+    requireArguments "${FUNCNAME[0]}" $# 1 -1
 
     logAction "Executing: $*"
     "$@" || abortOnFail $? "from: $*"
 }
 
+from() {
+    # TODO: Enhance with '--pair'
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 2 -1
+    requireVariable "$1"
+    local -n Ref=$1
+    local -r Invocable=$2
+    shift 2
+
+    # shellcheck disable=SC2086
+    ${Invocable} "$@" "${Ref}"
+}
+
 isolate() {
     # NO: no_trace
-    # Wrap a command to protect its invocation of Bourne shell, with arguments
-    # TODO: Explore whether 'BASH_ENV' could be useful here
+    # Execute command-with-arguments $@, with error handling,
+    # wrapped to protect its invocation of Bourne shell
+    # TODO: Research whether 'BASH_ENV' could be useful here
     called "${FUNCNAME[0]}" "$@"
-    requireArguments "${FUNCNAME[0]}" $# 0 -1
+    requireArguments "${FUNCNAME[0]}" $# 1 -1
 
     logAction "Isolating: $*"
     local Environment=
@@ -71,11 +85,12 @@ isolate() {
 
 man() {
     called "${FUNCNAME[0]}" "$@"
-    requireArguments "${FUNCNAME[0]}" $# 0 -1
+    requireArguments "${FUNCNAME[0]}" $# 1 -1
     isolate command man "$@"
 }
 
 definedStable "${BASH_SOURCE[0]-}" execute
+definedStable "${BASH_SOURCE[0]-}" from
 definedStable "${BASH_SOURCE[0]-}" isolate
 definedStable "${BASH_SOURCE[0]-}" man
 

@@ -29,7 +29,7 @@ if [[ -f "${Script}" ]]; then
         Cmd+="c '$*'"
     fi
     if [[ -v boIsTesting ]]; then
-        # Note that calling 'exec' hangs the test runner in 'test-regression'
+        # TODO: Note that calling 'exec' hangs the test runner in 'test-regression'
         echo "DEBUG: boIsTesting is defined, skipping 'exec'" >&2
         echo "DEBUG: Launching subshell with script '${Script}'" >&2
         echo "TRACE: Executing: ${Cmd}" >&2
@@ -40,7 +40,7 @@ if [[ -f "${Script}" ]]; then
         echo "TRACE: Executing: exec ${Cmd}" >&2
         # shellcheck disable=SC2090
         exec ${Cmd}
-        # NOTE: In typical use, nothing past this line will execute due to 'exec'
+        # Note that nothing past this line will execute due to 'exec'
     fi
 else
     echo "ERROR: Missing script '${Script}'" >&2

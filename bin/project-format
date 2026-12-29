@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC2154
+# shellcheck disable=SC2034,SC2154
 # vim: set ft=bash:
 set +o history
 set -euo pipefail
@@ -22,11 +22,10 @@ _formatBash() {
     # TODO: Test whether '--detect all' is necessary/useful
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 1
-    local -r Directory=$1
+    local -r Dir=$1
 
-    # TODO: requireDirectoryIn Directory
-    requireDirectory "${Directory}"
-    execute shfmt --write "${Directory}"
+    from Dir requireDirectory
+    from Dir execute shfmt --write
 }
 
 _main() {
@@ -35,9 +34,7 @@ _main() {
 
     logActivity 'Formatting project source files'
 
-    # TODO: requireDirectoryIn boProjectHome
-    requireDirectory "${boProjectHome}"
-
+    from boProjectHome requireDirectory
     _formatBash "${boProjectHome}"/bin
     _formatBash "${boProjectHome}"/briteonyx
     _formatBash "${boProjectHome}"/framework

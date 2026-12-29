@@ -26,8 +26,7 @@ _main() {
 
     logActivity 'Pushing committed project file changes to remote repository'
 
-    # TODO: requireDirectoryIn boProjectHome
-    requireDirectory "${boProjectHome}"
+    from boProjectHome requireDirectory
 
     # shellcheck disable=SC2154
     if gitStatusIsClean "${boProjectHome}"; then

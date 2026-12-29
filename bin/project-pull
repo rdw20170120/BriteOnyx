@@ -22,8 +22,7 @@ _main() {
 
     requireCommand git
 
-    # TODO: changeDirectoryIn boProjectHome
-    changeDirectory "${boProjectHome}"
+    from boProjectHome changeDirectory
     execute git pull
 
     logDone 'Pulled project files'

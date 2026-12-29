@@ -18,8 +18,7 @@ gitStatusIsClean() {
     requireCommand git
     requireCommand wc
 
-    # TODO: changeDirectoryIn Dir
-    changeDirectory "${Dir}"
+    from Dir changeDirectory
 
     logDebug "Gathering status of Git repository '${Dir}'"
     # TODO: REFACTOR: to improve error handling
@@ -33,6 +32,7 @@ definedStable "${BASH_SOURCE[0]-}" gitStatusIsClean
 
 # Dependencies:
 import changeDirectory
+import core
 import functionality
 import logging
 import requireCommand

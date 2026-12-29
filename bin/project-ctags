@@ -22,10 +22,8 @@ _main() {
 
     logActivity 'Tagging project source files (using Universal CTags)'
 
-    # TODO: requireDirectoryIn boProjectHome
-    requireDirectory "${boProjectHome}"
-    # TODO: requireDirectoryIn boProjectDirTmp
-    requireDirectory "${boProjectDirTmp}"
+    from boProjectHome requireDirectory
+    from boProjectDirTmp requireDirectory
 
     # TODO: Consider eliminating log file
     # shellcheck disable=SC2154

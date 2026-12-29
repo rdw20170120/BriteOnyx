@@ -61,7 +61,6 @@ _generateFiles() {
     maybeCreateDirectoryTree "${DirTarget}/bash/lib"
     _generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/abortOnFail.bash"
     _generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/changeDirectory.bash"
-    _generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/changeDirectoryIn.bash"
     _generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/execute.bash"
     _generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/forbidPath.bash"
     _generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/forbidVariable.bash"
@@ -75,12 +74,9 @@ _generateFiles() {
     _generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireArguments.bash"
     _generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireCommand.bash"
     _generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireDirectory.bash"
-    _generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireDirectoryIn.bash"
     _generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireFile.bash"
-    _generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireFileIn.bash"
     _generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireScript.bash"
     _generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireValue.bash"
-    _generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireValueIn.bash"
     _generateFile "${DirSource}/library_script.bash" "${DirTarget}/bash/lib/requireVariable.bash"
 
     maybeCreateDirectoryTree "${DirTarget}/bash/startup"
@@ -152,14 +148,14 @@ _main() {
     local -r Exe=/Applications/VisualDiffer.app/Contents/Helpers/visdiff
     requireCommand "${Exe}"
 
-    # TODO: requireDirectoryIn boProjectDirTmp
-    requireDirectory "${boProjectDirTmp}"
+    from boProjectDirTmp requireDirectory
     # shellcheck disable=SC2154
     local -r DirGenerate="${boProjectDirTmp}/generate"
-    maybeDeleteDirectoryTree "${DirGenerate}"
+    from DirGenerate maybeDeleteDirectoryTree
 
     false && _generateFiles
 
+    # TODO: from --pair ...
     # shellcheck disable=SC2154
     false && execute "${Exe}" --focus --no-warning --wait "${boProjectHome}" "${DirGenerate}"
 

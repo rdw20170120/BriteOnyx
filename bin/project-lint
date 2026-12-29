@@ -50,8 +50,7 @@ _main() {
 
     logActivity 'Linting project files'
 
-    # TODO: requireDirectoryIn boProjectHome
-    requireDirectory "${boProjectHome}"
+    from boProjectHome requireDirectory
 
     # TODO: Work towards enforcing a ShellCheck severity of 'style'
     # shellcheck disable=SC2154
