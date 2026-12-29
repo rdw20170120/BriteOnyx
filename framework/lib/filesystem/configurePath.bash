@@ -12,10 +12,9 @@ configurePath() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
-    [[ -z "${boPathInherited:-}" ]] && {
-        export boPathInherited=${PATH:-}
-        logDebug "boPathInherited='${boPathInherited}'"
-    }
+    [[ -z "${boInheritedPath:-}" ]] && export boInheritedPath=${PATH:-}
+    readonly boInheritedPath
+    logDebug "boInheritedPath='${boInheritedPath}'"
 
     # NOTE: The order of these PATH elements matters--a lot, of course
     # The system portion of the PATH is our stable foundation.
@@ -30,7 +29,7 @@ configurePath() {
     # the project is the focus of the user's efforts at the moment and
     # the project needs stability by giving its executables precedence.
     # FIX: Ensure ':' are handled properly, probably using an array
-    boPath=
+    local boPath=
     if [[ -n "${boSystemPath:-}" ]]; then
         # Do not replace PATH at all, IF we do NOT have a system portion
         [[ -n "${boProjectPath:-}" ]] && boPath+=${boProjectPath:-}:

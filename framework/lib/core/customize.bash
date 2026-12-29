@@ -26,11 +26,11 @@ _maybeCustomize() {
         local -r F=${Dir}/ # front
         local -r B=.bash   # back
 
-        local -r A=${boHostArch}     # architecture
-        local -r H=${boHostName}     # host
-        local -r O=${boOsName}       # OS
-        local -r T=${boTerminalName} # terminal
-        local -r U=${boUser}         # user
+        local -r A=${boSystemHostArch}
+        local -r H=${boSystemHostName}
+        local -r O=${boSystemOsName}
+        local -r T=${boTerminalName}
+        local -r U=${boSystemUser}
 
         # This 'Candidate' variable
         # (along with 'Dir')

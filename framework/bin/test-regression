@@ -298,17 +298,14 @@ _recordHostCharacteristics() {
         logInfo "Bash MACHTYPE = ${MACHTYPE}"
         logInfo "Bash OSTYPE = ${OSTYPE}"
 
-        # And these:
         # shellcheck disable=SC2312
         {
+            # And these:
             logInfo "hostname -d = ${ hostname -d;}"
             logInfo "hostname -f = ${ hostname -f;}"
             logInfo "hostname -s = ${ hostname -s;}"
-        }
 
-        # And these:
-        # shellcheck disable=SC2312
-        {
+            # And these:
             logInfo "uname -a = ${ uname -a;}"
             logInfo "uname -m = ${ uname -m;}"
             logInfo "uname -n = ${ uname -n;}"
@@ -327,10 +324,9 @@ _recordTerminalCharacteristics() {
     requireArguments "${FUNCNAME[0]}" $# 0
 
     logInfo "Recording terminal characteristics"
+    # shellcheck disable=SC2030
     {
-        # shellcheck disable=SC2030
         local -rx NO_COLOR=defined
-        # shellcheck disable=SC2030
         local -rx NO_TIME=defined
 
         logInfo "Recording: declare -p | grep TERM ..."

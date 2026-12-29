@@ -11,13 +11,11 @@ configureManpath() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
-    if [[ -z "${boManpathInherited:-}" ]]; then
-        boManpathInherited=${MANPATH:-}
-        export boManpathInherited
-    fi
+    [[ -z "${boInheritedManpath:-}" ]] && export boInheritedManpath=${MANPATH:-}
+    readonly boInheritedManpath
 
     # FIX: Ensure ':' are handled properly, probably using an array
-    boManpath=
+    local boManpath=
     [[ -n "${boProjectManpath:-}" ]] && boManpath+=${boProjectManpath:-}:
     [[ -n "${boAccountManpath:-}" ]] && boManpath+=:${boAccountManpath:-}:
     [[ -n "${boSystemManpath:-}" ]] && boManpath+=:${boSystemManpath:-}

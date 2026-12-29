@@ -7,20 +7,24 @@ sourced "$0" "${BASH_SOURCE[0]-}"
 functionIsStable execute && return 0
 
 # Remember important aspects of our execution context
-boHostArch=${ uname -m;}
-boHostName=${ hostname -s;}
-boOsName=${ uname -s;}
-boOsVersion=${ uname -r;}
-export boHostArch=${boHostArch}
-export boHostName=${boHostName}
-export boHost=${boHostArch}_${boHostName}
-export boOsName=${boOsName}
-export boOsVersion=${boOsVersion}
-export boOs=${boOsName}_${boOsVersion}
+boSystemHostArch=${ uname -m;}
+boSystemHostName=${ hostname -s;}
+boSystemOsName=${ uname -s;}
+boSystemOsVersion=${ uname -r;}
+export boSystemHostArch=${boSystemHostArch}
+export boSystemHostName=${boSystemHostName}
+export boSystemHost=${boSystemHostArch}_${boSystemHostName}
+export boSystemOsName=${boSystemOsName}
+export boSystemOsVersion=${boSystemOsVersion}
+export boSystemOs=${boSystemOsName}_${boSystemOsVersion}
 export boTerminalName=${TERM_PROGRAM:-UNKNOWN}
 export boTerminalVersion=${TERM_PROGRAM_VERSION:-UNKNOWN}
 export boTerminal=${boTerminalName}_${boTerminalVersion}
-export boUser=${USER:-UNKNOWN}
+export boSystemUser=${USER:-UNKNOWN}
+
+# Remember "stamps" that we can use in filenames when we capture useful information
+export boStampLong=${boSystemHost}-${boSystemOs}-${boTerminal}-${boSystemUser}
+export boStampShort=${boSystemHostArch}-${boSystemOsName}
 
 execute() {
     # NO: no_trace

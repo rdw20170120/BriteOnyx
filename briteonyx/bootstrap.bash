@@ -261,19 +261,15 @@ logWarn() { _log 4 "WARN:  $1"; }
 preprompt() {
     # Intended to be called from PROMPT_COMMAND
 
-    # FIX: This does not work, how do I capture last exit status (if possible)?
-    # declare -gi boPromptLastExit=$?
-
-    # Write command history to the file
-    history -w
+    # Add new command history to the file
+    history -a
 
     # TODO: Consider choosing colors based on whether user is effectively root
     local Preprompt
     Preprompt+="${boPromptControlPrefix}"
-    # FIX: Preprompt+="(${boPromptLastExit}) "
-    Preprompt+="${boUser:-UNKNOWN}"
+    Preprompt+="${boSystemUser:-UNKNOWN}"
     Preprompt+='@'
-    Preprompt+="${boHostName:-UNKNOWN}"
+    Preprompt+="${boSystemHostName:-UNKNOWN}"
     Preprompt+=': '
     Preprompt+="${PWD}"
     Preprompt+="${boPromptControlSuffix}"
