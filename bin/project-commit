@@ -9,11 +9,13 @@ set -euo pipefail
     exit 1
 }
 executed "$0" "${BASH_SOURCE[0]-}"
+# NO: import requireFile
 import changeDirectory
 import core
 import functionality
 import logging
 import requireCommand
+import requireVariable
 requireCommand git
 
 _main() {
@@ -25,8 +27,8 @@ _main() {
 
     logActivity 'Committing staged source file changes'
 
-    local -r File="${boProjectHome}"/cfg/git_commit_template.txt
-    requireFile "${File}"
+    requireVariable boGitFileTemplate
+    requireFile "${boGitFileTemplate}"
 
     # TODO: changeDirectoryIn boProjectHome
     changeDirectory "${boProjectHome}"

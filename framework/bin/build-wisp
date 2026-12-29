@@ -9,9 +9,12 @@ set -euo pipefail
     exit 1
 }
 executed "$0" "${BASH_SOURCE[0]-}"
+# NO: import sourceRequiredScript
 import core
 import functionality
 import logging
+import maybeCreateDirectoryTree
+import maybeDeleteDirectoryTree
 
 # shellcheck disable=SC2120
 _build() {
@@ -26,7 +29,8 @@ _build() {
     maybeCreateDirectoryTree "${Dir}"
     execute cp -R "${boWispHome}"/ "${Dir}"
     execute chmod -R u+w "${Dir}"
-    changeDirectoryIn Dir
+    # TODO: changeDirectoryIn Dir
+    changeDirectory "${Dir}"
     env -i PATH="${PATH}" sh -c 'pwd -P'
     abortOnFail $? "from: env ..."
 
@@ -56,15 +60,19 @@ _main() {
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
-    sourceRequiredScript "${XDG_CONFIG_HOME}"/briteonyx/install-source.bash \
-        Wisp v3.0.0 \
+    local -r Tag=v3.0.0
+    logActivity "Building Wisp ${Tag}"
+
+    sourceRequiredScript "${boHome}"/briteonyx/install-source.bash \
+        Wisp ${Tag} \
         https://github.com/Hinikaa/wisp
     # Installation script "returns" installed directory as boInstalledInto
     # shellcheck disable=SC2154
     local -r boWispHome=${boInstalledInto}
     logDebug "boWispHome=${boWispHome}"
-
     _build
+
+    logDone 'Built Wisp'
 }
 
 _main "$@"
