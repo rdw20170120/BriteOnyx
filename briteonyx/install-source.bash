@@ -112,7 +112,6 @@ _main() {
 
     declare -g boInstalledInto
     printf -v boInstalledInto '%s' "${Home}"
-    export boInstalledInto
 }
 
 _main "$@"

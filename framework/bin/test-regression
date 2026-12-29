@@ -220,7 +220,11 @@ _elide() {
     # NO: called "${FUNCNAME[0]}" "$@"
     # NO: requireArguments "${FUNCNAME[0]}" $# 0
 
+    # TODO: Remove since I have abandoned this convention
     # "Private" variables: grep -v '^_[[:alnum:]|_]*='
+    # grep -v '^_[[:alnum:]|_]*=' |
+
+    # TODO: Refactor for consistency, ease, and exhaustiveness
     # Comment lines: grep -Ev '^[:space:]*#'
     # Empty lines: grep -Fvx ''
     # Noisy, nondeterministic ordering: grep -Ev '^.+> grep --fixed-strings --word-regexp off$'
@@ -228,17 +232,24 @@ _elide() {
     # Noisy, nondeterministic ordering: grep -Ev '^.+> set -o$'
     # Noisy, nondeterministic ordering: grep -Ev '^.+> shopt$'
     # Special variable: grep -Fv "'$'="
+    # Special variable: grep -Fv ' BASH_LINENO='
     # Special variable: grep -Fv ' PPID='
     # Special variable: grep -Fv ' RANDOM='
+    # Special variable: grep -Fv ' SECONDS='
+    # Special variable: grep -Fv ' SRANDOM='
     # Special variable: grep -v '^PPID='
     # Special variable: grep -v '^RANDOM='
+    # Special variable: grep -v '^SECONDS='
+    # Special variable: grep -v '^SRANDOM='
     # Transient variable: grep -Fv ' OLDPWD='
     # Transient variable: grep -Fv ' PWD='
+    # Transient variable: grep -Fv ' SHLVL='
     # Transient variable: grep -Fv ' TTY='
     # Transient variable: grep -Fv ' TTYIDLE='
     # Transient variable: grep -v '^BASH_LINENO='
     # Transient variable: grep -v '^OLDPWD='
     # Transient variable: grep -v '^PWD='
+    # Transient variable: grep -v '^SHLVL='
     # Transient variable: grep -v '^TTY='
     # Transient variable: grep -v '^TTYIDLE='
     # Transient variable: grep -v '^declare -a BASH_LINENO='
@@ -248,10 +259,14 @@ _elide() {
         grep -Ev '^.+> set -o$' |
         grep -Ev '^.+> shopt$' |
         grep -Fv "'$'=" |
+        grep -Fv ' BASH_LINENO=' |
         grep -Fv ' OLDPWD=' |
         grep -Fv ' PPID=' |
         grep -Fv ' PWD=' |
         grep -Fv ' RANDOM=' |
+        grep -Fv ' SECONDS=' |
+        grep -Fv ' SHLVL=' |
+        grep -Fv ' SRANDOM=' |
         grep -Fv ' TTY=' |
         grep -Fv ' TTYIDLE=' |
         grep -Fvx '' |
@@ -260,9 +275,11 @@ _elide() {
         grep -v '^PPID=' |
         grep -v '^PWD=' |
         grep -v '^RANDOM=' |
+        grep -v '^SECONDS=' |
+        grep -v '^SHLVL=' |
+        grep -v '^SRANDOM=' |
         grep -v '^TTY=' |
         grep -v '^TTYIDLE=' |
-        grep -v '^_[[:alnum:]|_]*=' |
         grep -v '^declare -a BASH_LINENO='
 }
 
@@ -412,6 +429,7 @@ _testAllWithinSubshell() {
     # Heavier stuff
     _shells _withoutTracing _testOneWithinSubshell 'doctor' 'doctor'
     _shells _withoutTracing _testOneWithinSubshell 'import_logging' "import logging"
+    # TODO: Force 'man' to give clean output
     _shells _withoutTracing _testOneWithinSubshell 'test_sh_import' 'man man'
 
     # Heaviest stuff
@@ -419,7 +437,8 @@ _testAllWithinSubshell() {
     local -x boLogLevel=${boLogLevelAll}
     _shells _withTracing _testOneWithinSubshell 'account_startup' 'echo account startup'
     {
-        # Since activation scripts are designed for interactive use, they will hang without 'exit'
+        # Since activation scripts are designed for interactive use,
+        # they will hang without something that will 'exit'
         [[ -n "${ScriptAccount}" ]] && {
             _shells _withTracing _testOneWithinSubshell 'account_as_executable' "${ScriptAccount} exit"
             _shells _withTracing _testOneWithinSubshell 'account_via_bash' "bash ${ScriptAccount} exit"
@@ -440,7 +459,7 @@ _testAllWithinSubshell() {
 
 _testAllWithinThisShell() {
     # NO: no_trace
-    # Test direct (from the existing shell) execution of commands
+    # Test execution of commands from this existing shell
     called "${FUNCNAME[0]}" "$@"
     requireArguments "${FUNCNAME[0]}" $# 0
 
@@ -458,13 +477,15 @@ _testAllWithinThisShell() {
     # Heavier stuff
     _testOneWithinThisShell 'doctor' 'doctor'
     _testOneWithinThisShell 'import_logging' 'import logging'
+    # TODO: Force 'man' to give clean output
     _testOneWithinThisShell 'test_sh_import' 'man man'
 
     # Heaviest stuff
     # NO: _testOneWithinThisShell 'build-wisp' 'build-wisp'
     local -x boLogLevel=${boLogLevelAll}
     {
-        # Since activation scripts are designed for interactive use, they will hang without 'exit'
+        # Since activation scripts are designed for interactive use,
+        # they will hang without something that will 'exit'
         [[ -n "${ScriptAccount}" ]] && {
             _testOneWithinThisShell 'account_as_executable' "${ScriptAccount} exit"
             _testOneWithinThisShell 'account_via_bash' "bash ${ScriptAccount} exit"
@@ -522,14 +543,15 @@ _testOneWithinSubshell() {
     local Options
     Options=${ _translateOptions "${Interactive}" "${Login}" "${Tracing}";}
 
-    logTrace "Testing command: env -i ... ${Shell} ${Options} '${Command}'"
+    local -r Message="Testing (new shell): env -i ... ${Shell} ${Options} '${Command}'"
+    logTrace "${Message}"
     configureShellOptionsForInteracting
     # shellcheck disable=SC2030,SC2031
     {
         local -rx NO_COLOR=defined
         local -rx NO_TIME=defined
 
-        logInfo "Testing command: env -i ... ${Shell} ${Options} '${Command}'"
+        logInfo "${Message}"
         echo "Environment: ${Environment}" >&2
         # shellcheck disable=SC2086,SC2090
         env -i ${Environment} \
@@ -541,7 +563,7 @@ _testOneWithinSubshell() {
 
 _testOneWithinThisShell() {
     # NO: no_trace
-    # Test direct (from the existing shell) execution of command $2,
+    # Test execution of command $2 from this existing shell
     # recording output within parent directory
     # in a file having $1 in its name
     called "${FUNCNAME[0]}" "$@"
@@ -549,11 +571,12 @@ _testOneWithinThisShell() {
     local -r Name=$1
     local -r Command=$2
 
-    local -r Dir=${Parent}/direct
+    local -r Dir=${Parent}/same_shell
     maybeCreateDirectoryTree "${Dir}"
     local -r File=${Name}.out
 
-    logTrace "Testing direct: '${Command}'"
+    local -r Message="Testing (same shell): '${Command}'"
+    logTrace "'${Message}"
     configureShellOptionsForInteracting
     # shellcheck disable=SC2030,SC2031
     {
@@ -561,7 +584,7 @@ _testOneWithinThisShell() {
         local -rx NO_COLOR=defined
         local -rx NO_TIME=defined
 
-        logInfo "Testing direct: '${Command}'"
+        logInfo "${Message}"
         ${Command}
     } 2>&1 | _elide | _sanitize >"${Dir}"/"${File}"
     _reportTest $? "${Dir}" "${Command}"
