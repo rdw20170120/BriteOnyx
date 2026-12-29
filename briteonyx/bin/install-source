@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
+# shellcheck disable=SC2034
 # vim: set ft=bash:
 set +o history
 set -euo pipefail
 
 echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
-
-# TODO: consider whether this script could be executed instead
 
 # Install source code
 # tagged in a source-control repository
@@ -22,17 +21,6 @@ echo "TRACE: Running ${BASH_SOURCE[0]-}" >&2
 # from any Git repository.
 
 ###################################################################################################
-# MUST be properly 'source'd, NOT executed
-if [[ "${BASH_SOURCE[0]-}" == "$0" ]]; then
-    >&2 echo "ERROR: Aborting, script '$0' MUST be sourced instead of executed"
-    exit 1
-fi
-if [[ -z "${BASH_SOURCE[0]-}" ]]; then
-    >&2 echo "ERROR: Aborting, 'BASH_SOURCE' is empty in script '$0'"
-    exit 1
-fi
-
-###################################################################################################
 # Configure
 if [[ ! -v boInstallerHome ]]; then
     if [[ -v XDG_CACHE_HOME ]]; then
@@ -41,8 +29,7 @@ if [[ ! -v boInstallerHome ]]; then
         boInstallerHome=${HOME}/.cache/boInstaller
     fi
 fi
->&2 echo "DEBUG: Using boInstallerHome = '${boInstallerHome}'"
-# declare -r boInstallerHome
+echo "DEBUG: Using boInstallerHome = '${boInstallerHome}'" >&2
 
 ###################################################################################################
 
@@ -51,12 +38,9 @@ _install() {
     # with version tag $2
     # from repository at URL $3
     # into local directory $1
-    # $1=local installation directory
-    # $2=tag for desired version of source
-    # $3=project repository URL
-    local -r _Dir=$1
-    local -r _Tag=$2
-    local -r _Url=$3
+    local -r Dir=$1
+    local -r Tag=$2
+    local -r Url=$3
 
     # require command git
     # require command mkdir
@@ -65,73 +49,70 @@ _install() {
     # require command tar
 
     # Create target directory
-    [[ -d "${_Dir}" ]] || mkdir -p "${_Dir}"
+    [[ -d "${Dir}" ]] || mkdir -p "${Dir}"
 
     # Create a temporary directory
     # TODO: test this 'mktemp' call on various OSes
-    local _DirTmp
+    local DirTmp
     # shellcheck disable=SC2154
-    _DirTmp=${ mktemp -d "${boInstallerHome}"/.XXXXXX;}
-    local -r _DirTmp
-    mkdir -p "${_DirTmp}"
+    DirTmp=${ mktemp -d "${boInstallerHome}"/.XXXXXX;}
+    local -r DirTmp
+    mkdir -p "${DirTmp}"
 
     # Initialize empty working directory
     git \
         init \
         --quiet \
-        "${_DirTmp}"/repo
+        "${DirTmp}"/repo
 
     # Fetch remote repository into temporary directory
     git \
-        -C "${_DirTmp}"/repo \
+        -C "${DirTmp}"/repo \
         fetch \
         --depth 1 \
         --quiet \
-        "${_Url}" \
-        refs/tags/"${_Tag}"
+        "${Url}" \
+        refs/tags/"${Tag}"
 
     # Extract repository as a simple copy via 'tar'
     git \
-        -C "${_DirTmp}"/repo \
+        -C "${DirTmp}"/repo \
         archive \
         --format=tar \
         FETCH_HEAD |
         tar \
             -x \
             --file - \
-            --directory "${_Dir}"
+            --directory "${Dir}"
 
     # Remove write permissions, thereby making the copy readonly
-    find "${_Dir}" -exec chmod a-w {} \;
+    find "${Dir}" -exec chmod a-w {} \;
 
     # Remove temporary directory
-    rm -fr "${_DirTmp}"
-
-    return 0
+    rm -fr "${DirTmp}"
 }
 
 _main() {
     if (($# != 3)); then
-        >&2 echo 'ERROR: Requires name, tag, and URL arguments'
+        echo 'ERROR: Requires name, tag, and URL arguments' >&2
         return 1
     fi
-    local -r _Name=$1
-    local -r _Tag=$2
-    local -r _Url=$3
+    local -r Name=$1
+    local -r Tag=$2
+    local -r Url=$3
 
-    local -r _Home=${boInstallerHome}/${_Name}/${_Tag}
+    local -r Home=${boInstallerHome}/${Name}/${Tag}
 
-    if [[ -d ${_Home} ]]; then
-        >&2 echo "INFO:  ${_Name} ${_Tag} already installed in directory '${_Home}'"
+    if [[ -d ${Home} ]]; then
+        >&2 echo "INFO:  ${Name} ${Tag} already installed in directory '${Home}'"
     else
-        >&2 echo "INFO:  Installing ${_Name} ${_Tag} into new directory '${_Home}'"
-        _install "${_Home}" "${_Tag}" "${_Url}"
+        >&2 echo "INFO:  Installing ${Name} ${Tag} into new directory '${Home}'"
+        _install "${Home}" "${Tag}" "${Url}"
     fi
 
-    # TODO: Reimplement using a name reference
-    echo "${_Home}"
-    return 0
+    declare -g boInstalledInto
+    printf -v boInstalledInto '%s' "${Home}"
+    export boInstalledInto
 }
 
-# shellcheck disable=SC2034
-boInstalledInto=${ _main "$@";}
+_main "$@"
