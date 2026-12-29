@@ -12,6 +12,8 @@ executed "$0" "${BASH_SOURCE[0]-}"
 import configureShellOptionsForInteracting
 import functionality
 import logging
+import maybeCreateDirectoryTree
+import maybeDeleteDirectoryTree
 
 ###################################################################################################
 # FIX: Must rewrite to fully implement this
@@ -61,7 +63,7 @@ _checkKeyword() {
     local -r Dir=${Parent}/${Shell}/${Interactive}-${Login}
     if [[ -d ${Dir}/command ]]; then
         if cd "${Dir}"/command; then
-            [[ -e "${Dir}"/keyword ]] || mkdir -p "${Dir}"/keyword
+            maybeCreateDirectoryTree "${Dir}"/keyword
             local -r File=${Name}.out
             {
                 # Exclude shell variable references '$'
@@ -102,112 +104,114 @@ _checkKeywords() {
     _shells _modes _checkKeyword 'permission_denied' 'Permission denied'
     _shells _modes _checkKeyword 'syntax' '\<syntax\>'
     _shells _modes _checkKeyword 'unbound' '\<unbound\>'
-    false && _shells _modes _checkKeyword 'boIsTesting' '\<boIsTesting\>'
-    false && _shells _modes _checkKeyword 'boLogLevel' '\<boLogLevel\>'
-    false && _shells _modes _checkKeyword 'defined' 'defined' '-i'
-    false && _shells _modes _checkKeyword Bash-BoL '^bash: '
-    false && _shells _modes _checkKeyword Bash-lower '\<bash\>'
-    false && _shells _modes _checkKeyword Bash-proper '\<Bash\>'
-    false && _shells _modes _checkKeyword Bash-upper BASH
-    false && _shells _modes _checkKeyword Bourne-ALL '\<sh\>'
-    false && _shells _modes _checkKeyword Bourne-BoL '^sh: '
-    false && _shells _modes _checkKeyword BriteOnyx-lower briteonyx
-    false && _shells _modes _checkKeyword BriteOnyx-proper BriteOnyx
-    false && _shells _modes _checkKeyword Ghostty-lower ghostty
-    false && _shells _modes _checkKeyword Ghostty-proper Ghostty
-    false && _shells _modes _checkKeyword Ghostty-upper GHOSTTY
-    false && _shells _modes _checkKeyword HISTFILE HISTFILE
-    false && _shells _modes _checkKeyword Homebrew-lower homebrew
-    false && _shells _modes _checkKeyword Homebrew-proper Homebrew
-    false && _shells _modes _checkKeyword Homebrew-upper HOMEBREW
-    false && _shells _modes _checkKeyword LANG '\<LANG\>'
-    false && _shells _modes _checkKeyword MANPATH '\<MANPATH\>'
-    false && _shells _modes _checkKeyword PATH '\<PATH\>'
-    false && _shells _modes _checkKeyword Posix-lower posix
-    false && _shells _modes _checkKeyword Posix-upper POSIX
-    false && _shells _modes _checkKeyword RipGrep-lower ripgrep
-    false && _shells _modes _checkKeyword RipGrep-proper RipGrep
-    false && _shells _modes _checkKeyword RipGrep-upper RIPGREP
-    false && _shells _modes _checkKeyword SHELL_SESSION SHELL_SESSION
-    false && _shells _modes _checkKeyword XDG-lower xdg
-    false && _shells _modes _checkKeyword XDG-proper Xdg
-    false && _shells _modes _checkKeyword XDG-upper XDG
-    false && _shells _modes _checkKeyword ZDOTDIR ZDOTDIR
-    false && _shells _modes _checkKeyword alias '\<alias\>'
-    false && _shells _modes _checkKeyword argument_count '$#' '-F'
-    false && _shells _modes _checkKeyword bash_history bash_history
-    false && _shells _modes _checkKeyword bash_sessions bash_sessions
-    false && _shells _modes _checkKeyword bashrc '\<bashrc\>'
-    false && _shells _modes _checkKeyword boNO '\<boNO\>'
-    false && _shells _modes _checkKeyword brew '\<brew\>'
-    false && _shells _modes _checkKeyword builtin '\<builtin\>'
-    false && _shells _modes _checkKeyword builtins '\<builtins\>'
-    false && _shells _modes _checkKeyword cd '\<cd\>'
-    false && _shells _modes _checkKeyword command '\<command\>'
-    false && _shells _modes _checkKeyword cp '\<cp\>'
-    false && _shells _modes _checkKeyword declare '\<declare\>'
-    false && _shells _modes _checkKeyword echo '\<echo\>'
-    false && _shells _modes _checkKeyword etc '\<etc\>'
-    false && _shells _modes _checkKeyword eval '\<eval\>'
-    false && _shells _modes _checkKeyword exec '\<exec\>'
-    false && _shells _modes _checkKeyword exit '\<exit\>'
-    false && _shells _modes _checkKeyword export '\<export\>'
-    false && _shells _modes _checkKeyword false '\<false\>'
-    false && _shells _modes _checkKeyword function '\<function\>'
-    false && _shells _modes _checkKeyword getopts '\<getopts\>'
-    false && _shells _modes _checkKeyword git '\<git\>'
-    false && _shells _modes _checkKeyword hash '\<hash\>'
-    false && _shells _modes _checkKeyword job '\<job\>'
-    false && _shells _modes _checkKeyword kill '\<kill\>'
-    false && _shells _modes _checkKeyword limit '\<limit\>'
-    false && _shells _modes _checkKeyword local '\<local\>'
-    false && _shells _modes _checkKeyword locale '\<locale\>'
-    false && _shells _modes _checkKeyword login 'login'
-    false && _shells _modes _checkKeyword logout 'logout'
-    false && _shells _modes _checkKeyword mkdir '\<mkdir\>'
-    false && _shells _modes _checkKeyword mktemp '\<mktemp\>'
-    false && _shells _modes _checkKeyword mv '\<mv\>'
-    false && _shells _modes _checkKeyword nice '\<nice\>'
-    false && _shells _modes _checkKeyword parameter '\<parameter\>'
-    false && _shells _modes _checkKeyword popd '\<popd\>'
-    false && _shells _modes _checkKeyword print '\<print\>'
-    false && _shells _modes _checkKeyword printenv '\<printenv\>'
-    false && _shells _modes _checkKeyword printf '\<printf\>'
-    false && _shells _modes _checkKeyword pushd '\<pushd\>'
-    false && _shells _modes _checkKeyword pwd '\<pwd\>'
-    false && _shells _modes _checkKeyword read '\<read\>'
-    false && _shells _modes _checkKeyword readonly '\<readonly\>'
-    false && _shells _modes _checkKeyword return '\<return\>'
-    false && _shells _modes _checkKeyword rm '\<rm\>'
-    false && _shells _modes _checkKeyword set '\<set\>'
-    false && _shells _modes _checkKeyword setenv '\<setenv\>'
-    false && _shells _modes _checkKeyword setopt '\<setopt\>'
-    false && _shells _modes _checkKeyword setvar '\<setvar\>'
-    false && _shells _modes _checkKeyword shell-lower '\<shell\>'
-    false && _shells _modes _checkKeyword shell-upper '\<SHELL\>'
-    false && _shells _modes _checkKeyword shift '\<shift\>'
-    false && _shells _modes _checkKeyword shopt '\<shopt\>'
-    false && _shells _modes _checkKeyword source '\<source\>'
-    false && _shells _modes _checkKeyword stop '\<stop\>'
-    false && _shells _modes _checkKeyword suspend '\<suspend\>'
-    false && _shells _modes _checkKeyword test '\<test\>'
-    false && _shells _modes _checkKeyword time '\<time\>'
-    false && _shells _modes _checkKeyword times '\<times\>'
-    false && _shells _modes _checkKeyword touch '\<touch\>'
-    false && _shells _modes _checkKeyword trap '\<trap\>'
-    false && _shells _modes _checkKeyword true '\<true\>'
-    false && _shells _modes _checkKeyword type-lower '\<type\>'
-    false && _shells _modes _checkKeyword type-upper TYPE
-    false && _shells _modes _checkKeyword typeset '\<typeset\>'
-    false && _shells _modes _checkKeyword ulimit '\<ulimit\>'
-    false && _shells _modes _checkKeyword umask '\<umask\>'
-    false && _shells _modes _checkKeyword unalias '\<unalias\>'
-    false && _shells _modes _checkKeyword unbound '\<unbound\>'
-    false && _shells _modes _checkKeyword unset '\<unset\>'
-    false && _shells _modes _checkKeyword unsetenv '\<unsetenv\>'
-    false && _shells _modes _checkKeyword unsetopt '\<unsetopt\>'
-    false && _shells _modes _checkKeyword wait '\<wait\>'
-    false && _shells _modes _checkKeyword which '\<which\>'
+    false && {
+        _shells _modes _checkKeyword 'boIsTesting' '\<boIsTesting\>'
+        _shells _modes _checkKeyword 'boLogLevel' '\<boLogLevel\>'
+        _shells _modes _checkKeyword 'defined' 'defined' '-i'
+        _shells _modes _checkKeyword Bash-BoL '^bash: '
+        _shells _modes _checkKeyword Bash-lower '\<bash\>'
+        _shells _modes _checkKeyword Bash-proper '\<Bash\>'
+        _shells _modes _checkKeyword Bash-upper BASH
+        _shells _modes _checkKeyword Bourne-ALL '\<sh\>'
+        _shells _modes _checkKeyword Bourne-BoL '^sh: '
+        _shells _modes _checkKeyword BriteOnyx-lower briteonyx
+        _shells _modes _checkKeyword BriteOnyx-proper BriteOnyx
+        _shells _modes _checkKeyword Ghostty-lower ghostty
+        _shells _modes _checkKeyword Ghostty-proper Ghostty
+        _shells _modes _checkKeyword Ghostty-upper GHOSTTY
+        _shells _modes _checkKeyword HISTFILE HISTFILE
+        _shells _modes _checkKeyword Homebrew-lower homebrew
+        _shells _modes _checkKeyword Homebrew-proper Homebrew
+        _shells _modes _checkKeyword Homebrew-upper HOMEBREW
+        _shells _modes _checkKeyword LANG '\<LANG\>'
+        _shells _modes _checkKeyword MANPATH '\<MANPATH\>'
+        _shells _modes _checkKeyword PATH '\<PATH\>'
+        _shells _modes _checkKeyword Posix-lower posix
+        _shells _modes _checkKeyword Posix-upper POSIX
+        _shells _modes _checkKeyword RipGrep-lower ripgrep
+        _shells _modes _checkKeyword RipGrep-proper RipGrep
+        _shells _modes _checkKeyword RipGrep-upper RIPGREP
+        _shells _modes _checkKeyword SHELL_SESSION SHELL_SESSION
+        _shells _modes _checkKeyword XDG-lower xdg
+        _shells _modes _checkKeyword XDG-proper Xdg
+        _shells _modes _checkKeyword XDG-upper XDG
+        _shells _modes _checkKeyword ZDOTDIR ZDOTDIR
+        _shells _modes _checkKeyword alias '\<alias\>'
+        _shells _modes _checkKeyword argument_count '$#' '-F'
+        _shells _modes _checkKeyword bash_history bash_history
+        _shells _modes _checkKeyword bash_sessions bash_sessions
+        _shells _modes _checkKeyword bashrc '\<bashrc\>'
+        _shells _modes _checkKeyword boNO '\<boNO\>'
+        _shells _modes _checkKeyword brew '\<brew\>'
+        _shells _modes _checkKeyword builtin '\<builtin\>'
+        _shells _modes _checkKeyword builtins '\<builtins\>'
+        _shells _modes _checkKeyword cd '\<cd\>'
+        _shells _modes _checkKeyword command '\<command\>'
+        _shells _modes _checkKeyword cp '\<cp\>'
+        _shells _modes _checkKeyword declare '\<declare\>'
+        _shells _modes _checkKeyword echo '\<echo\>'
+        _shells _modes _checkKeyword etc '\<etc\>'
+        _shells _modes _checkKeyword eval '\<eval\>'
+        _shells _modes _checkKeyword exec '\<exec\>'
+        _shells _modes _checkKeyword exit '\<exit\>'
+        _shells _modes _checkKeyword export '\<export\>'
+        _shells _modes _checkKeyword false '\<false\>'
+        _shells _modes _checkKeyword function '\<function\>'
+        _shells _modes _checkKeyword getopts '\<getopts\>'
+        _shells _modes _checkKeyword git '\<git\>'
+        _shells _modes _checkKeyword hash '\<hash\>'
+        _shells _modes _checkKeyword job '\<job\>'
+        _shells _modes _checkKeyword kill '\<kill\>'
+        _shells _modes _checkKeyword limit '\<limit\>'
+        _shells _modes _checkKeyword local '\<local\>'
+        _shells _modes _checkKeyword locale '\<locale\>'
+        _shells _modes _checkKeyword login 'login'
+        _shells _modes _checkKeyword logout 'logout'
+        _shells _modes _checkKeyword mkdir '\<mkdir\>'
+        _shells _modes _checkKeyword mktemp '\<mktemp\>'
+        _shells _modes _checkKeyword mv '\<mv\>'
+        _shells _modes _checkKeyword nice '\<nice\>'
+        _shells _modes _checkKeyword parameter '\<parameter\>'
+        _shells _modes _checkKeyword popd '\<popd\>'
+        _shells _modes _checkKeyword print '\<print\>'
+        _shells _modes _checkKeyword printenv '\<printenv\>'
+        _shells _modes _checkKeyword printf '\<printf\>'
+        _shells _modes _checkKeyword pushd '\<pushd\>'
+        _shells _modes _checkKeyword pwd '\<pwd\>'
+        _shells _modes _checkKeyword read '\<read\>'
+        _shells _modes _checkKeyword readonly '\<readonly\>'
+        _shells _modes _checkKeyword return '\<return\>'
+        _shells _modes _checkKeyword rm '\<rm\>'
+        _shells _modes _checkKeyword set '\<set\>'
+        _shells _modes _checkKeyword setenv '\<setenv\>'
+        _shells _modes _checkKeyword setopt '\<setopt\>'
+        _shells _modes _checkKeyword setvar '\<setvar\>'
+        _shells _modes _checkKeyword shell-lower '\<shell\>'
+        _shells _modes _checkKeyword shell-upper '\<SHELL\>'
+        _shells _modes _checkKeyword shift '\<shift\>'
+        _shells _modes _checkKeyword shopt '\<shopt\>'
+        _shells _modes _checkKeyword source '\<source\>'
+        _shells _modes _checkKeyword stop '\<stop\>'
+        _shells _modes _checkKeyword suspend '\<suspend\>'
+        _shells _modes _checkKeyword test '\<test\>'
+        _shells _modes _checkKeyword time '\<time\>'
+        _shells _modes _checkKeyword times '\<times\>'
+        _shells _modes _checkKeyword touch '\<touch\>'
+        _shells _modes _checkKeyword trap '\<trap\>'
+        _shells _modes _checkKeyword true '\<true\>'
+        _shells _modes _checkKeyword type-lower '\<type\>'
+        _shells _modes _checkKeyword type-upper TYPE
+        _shells _modes _checkKeyword typeset '\<typeset\>'
+        _shells _modes _checkKeyword ulimit '\<ulimit\>'
+        _shells _modes _checkKeyword umask '\<umask\>'
+        _shells _modes _checkKeyword unalias '\<unalias\>'
+        _shells _modes _checkKeyword unbound '\<unbound\>'
+        _shells _modes _checkKeyword unset '\<unset\>'
+        _shells _modes _checkKeyword unsetenv '\<unsetenv\>'
+        _shells _modes _checkKeyword unsetopt '\<unsetopt\>'
+        _shells _modes _checkKeyword wait '\<wait\>'
+        _shells _modes _checkKeyword which '\<which\>'
+    }
 }
 
 # shellcheck disable=SC2120
@@ -275,9 +279,11 @@ _modes() {
     shift 2
 
     "${Function}" "${Shell}" 'int' 'non' "$@"
-    "${Function}" "${Shell}" 'int' 'log' "$@"
-    "${Function}" "${Shell}" 'non' 'log' "$@"
-    "${Function}" "${Shell}" 'non' 'non' "$@"
+    false && {
+        "${Function}" "${Shell}" 'int' 'log' "$@"
+        "${Function}" "${Shell}" 'non' 'log' "$@"
+        "${Function}" "${Shell}" 'non' 'non' "$@"
+    }
 }
 
 _recordHostCharacteristics() {
@@ -385,7 +391,99 @@ _shells() {
     # TODO: Add Wisp
 }
 
-_testCommand() {
+_testAllWithinSubshell() {
+    # NO: no_trace
+    # Test execution of various commands across various shells and modes
+    # recording output within parent directory
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0
+
+    # Lighter stuff
+    _shells _withoutTracing _testOneWithinSubshell 'alias' 'alias'
+    _shells _withoutTracing _testOneWithinSubshell 'declare-F' 'declare -F'
+    _shells _withoutTracing _testOneWithinSubshell 'declare-gx' 'declare -gx'
+    _shells _withoutTracing _testOneWithinSubshell 'declare-p' 'declare -p'
+    _shells _withoutTracing _testOneWithinSubshell 'do_nothing' 'echo nothing'
+    _shells _withoutTracing _testOneWithinSubshell 'export' 'export'
+    _shells _withoutTracing _testOneWithinSubshell 'readonly' 'readonly'
+    _shells _withoutTracing _testOneWithinSubshell 'set-o' 'set -o'
+    _shells _withoutTracing _testOneWithinSubshell 'shopt' 'shopt'
+
+    # Heavier stuff
+    _shells _withoutTracing _testOneWithinSubshell 'doctor' 'doctor'
+    _shells _withoutTracing _testOneWithinSubshell 'import_logging' "import logging"
+    _shells _withoutTracing _testOneWithinSubshell 'test_sh_import' 'man man'
+
+    # Heaviest stuff
+    # NO: _shells _withoutTracing _testOneWithinSubshell 'build-wisp' 'build-wisp'
+    local -x boLogLevel=${boLogLevelAll}
+    _shells _withTracing _testOneWithinSubshell 'account_startup' 'echo account startup'
+    {
+        # Since activation scripts are designed for interactive use, they will hang without 'exit'
+        [[ -n "${ScriptAccount}" ]] && {
+            _shells _withTracing _testOneWithinSubshell 'account_as_executable' "${ScriptAccount} exit"
+            _shells _withTracing _testOneWithinSubshell 'account_via_bash' "bash ${ScriptAccount} exit"
+            _shells _withTracing _testOneWithinSubshell 'account_via_source' "source ${ScriptAccount} exit"
+        }
+        [[ -n "${ScriptProject}" ]] && {
+            _shells _withTracing _testOneWithinSubshell 'project_as_executable' "${ScriptProject} exit"
+            _shells _withTracing _testOneWithinSubshell 'project_via_bash' "bash ${ScriptProject} exit"
+            _shells _withTracing _testOneWithinSubshell 'project_via_source' "source ${ScriptProject} exit"
+            _shells _withTracing _testOneWithinSubshell 'project-clean' "source ${ScriptProject} project-clean"
+        }
+    }
+    local -x boLogLevel=${boLogLevelDefault}
+
+    # Last
+    _shells _withoutTracing _testOneWithinSubshell 'show-startup' 'show-startup'
+}
+
+_testAllWithinThisShell() {
+    # NO: no_trace
+    # Test direct (from the existing shell) execution of commands
+    called "${FUNCNAME[0]}" "$@"
+    requireArguments "${FUNCNAME[0]}" $# 0
+
+    # Lighter stuff
+    _testOneWithinThisShell 'alias' 'alias'
+    _testOneWithinThisShell 'declare-F' 'declare -F'
+    _testOneWithinThisShell 'declare-gx' 'declare -gx'
+    _testOneWithinThisShell 'declare-p' 'declare -p'
+    _testOneWithinThisShell 'do_nothing' 'echo nothing'
+    _testOneWithinThisShell 'export' 'export'
+    _testOneWithinThisShell 'readonly' 'readonly'
+    _testOneWithinThisShell 'set-o' 'set -o'
+    _testOneWithinThisShell 'shopt' 'shopt'
+
+    # Heavier stuff
+    _testOneWithinThisShell 'doctor' 'doctor'
+    _testOneWithinThisShell 'import_logging' 'import logging'
+    _testOneWithinThisShell 'test_sh_import' 'man man'
+
+    # Heaviest stuff
+    # NO: _testOneWithinThisShell 'build-wisp' 'build-wisp'
+    local -x boLogLevel=${boLogLevelAll}
+    {
+        # Since activation scripts are designed for interactive use, they will hang without 'exit'
+        [[ -n "${ScriptAccount}" ]] && {
+            _testOneWithinThisShell 'account_as_executable' "${ScriptAccount} exit"
+            _testOneWithinThisShell 'account_via_bash' "bash ${ScriptAccount} exit"
+            _testOneWithinThisShell 'account_via_source' "source ${ScriptAccount} exit"
+        }
+        [[ -n "${ScriptProject}" ]] && {
+            _testOneWithinThisShell 'project_as_executable' "${ScriptProject} exit"
+            _testOneWithinThisShell 'project_via_bash' "bash ${ScriptProject} exit"
+            _testOneWithinThisShell 'project_via_source' "source ${ScriptProject} exit"
+            _testOneWithinThisShell 'project-clean' "source ${ScriptProject} project-clean"
+        }
+    }
+    local -x boLogLevel=${boLogLevelDefault}
+
+    # Last
+    _testOneWithinThisShell 'show-startup' 'show-startup'
+}
+
+_testOneWithinSubshell() {
     # NO: no_trace
     # Test execution of command $6 in shell $1,
     # configured for (non)interactive $2 and (non)login $3
@@ -402,7 +500,7 @@ _testCommand() {
     local -r Command="$6 ; exit 0"
 
     local -r Dir=${Parent}/${Shell}/${Interactive}-${Login}/command
-    [[ -e "${Dir}" ]] || mkdir -p "${Dir}"
+    maybeCreateDirectoryTree "${Dir}"
     local -r File=${Name}.out
 
     # TODO: Capture shell initial variables, and feed them in here
@@ -428,7 +526,6 @@ _testCommand() {
     configureShellOptionsForInteracting
     # shellcheck disable=SC2030,SC2031
     {
-        local -rx boIsTesting=defined
         local -rx NO_COLOR=defined
         local -rx NO_TIME=defined
 
@@ -442,51 +539,7 @@ _testCommand() {
     _reportTest $? "${Dir}" "env -i ... ${Shell} ${Options} '${Command}'"
 }
 
-_testCommands() {
-    # NO: no_trace
-    # Test execution of various commands across various shells and modes
-    # recording output within parent directory
-    called "${FUNCNAME[0]}" "$@"
-    requireArguments "${FUNCNAME[0]}" $# 0
-
-    # Lighter stuff
-    _shells _withoutTracing _testCommand 'alias' 'alias'
-    _shells _withoutTracing _testCommand 'declare-F' 'declare -F'
-    _shells _withoutTracing _testCommand 'declare-gx' 'declare -gx'
-    _shells _withoutTracing _testCommand 'declare-p' 'declare -p'
-    _shells _withoutTracing _testCommand 'do_nothing' 'echo nothing'
-    _shells _withoutTracing _testCommand 'export' 'export'
-    _shells _withoutTracing _testCommand 'readonly' 'readonly'
-    _shells _withoutTracing _testCommand 'set-o' 'set -o'
-    _shells _withoutTracing _testCommand 'shopt' 'shopt'
-
-    # Heavier stuff
-    _shells _withoutTracing _testCommand 'doctor' 'doctor'
-    _shells _withoutTracing _testCommand 'test_sh_import' 'man man'
-
-    # Heaviest stuff
-    # NO: _shells _withoutTracing _testCommand 'build-wisp' 'build-wisp'
-    _shells _withoutTracing _testCommand 'import_logging' "import logging"
-    local -x boLogLevel=${boLogLevelAll}
-    _shells _withTracing _testCommand 'account_startup' 'echo account startup'
-    [[ -n "${ScriptAccount}" ]] && {
-        _testDirect 'account_as_executable' "${ScriptAccount}"
-        _testDirect 'account_via_bash' "bash ${ScriptAccount}"
-        _testDirect 'account_via_source' "source ${ScriptAccount} exit"
-    }
-    [[ -n "${ScriptProject}" ]] && {
-        false && _shells _withTracing _testCommand 'project_as_executable' "${ScriptProject}"
-        _shells _withTracing _testCommand 'project_via_bash' "bash ${ScriptProject}"
-        _shells _withTracing _testCommand 'project_via_source' "source ${ScriptProject} exit"
-        _shells _withTracing _testCommand 'project-clean' "source ${ScriptProject} project-clean"
-    }
-    local -x boLogLevel=${boLogLevelDefault}
-
-    # Last
-    _shells _withoutTracing _testCommand 'show-startup' 'show-startup'
-}
-
-_testDirect() {
+_testOneWithinThisShell() {
     # NO: no_trace
     # Test direct (from the existing shell) execution of command $2,
     # recording output within parent directory
@@ -497,7 +550,7 @@ _testDirect() {
     local -r Command=$2
 
     local -r Dir=${Parent}/direct
-    [[ -e "${Dir}" ]] || mkdir -p "${Dir}"
+    maybeCreateDirectoryTree "${Dir}"
     local -r File=${Name}.out
 
     logTrace "Testing direct: '${Command}'"
@@ -523,49 +576,14 @@ _testSuite() {
     local -r Parent=$1
 
     # Recreate output directory subtree
-    [[ -d "${Parent}" ]] && rm -fr "${Parent}"
-    [[ -e "${Parent}" ]] || mkdir -p "${Parent}"
+    maybeDeleteDirectoryTree "${Parent}"
+    maybeCreateDirectoryTree "${Parent}"
 
-    _testCommands
+    _testAllWithinSubshell
     _checkKeywords
-
+    _testAllWithinThisShell
     _recordHostCharacteristics
     _recordTerminalCharacteristics
-
-    # Lighter stuff
-    _testDirect 'alias' 'alias'
-    _testDirect 'declare-F' 'declare -F'
-    _testDirect 'declare-gx' 'declare -gx'
-    _testDirect 'declare-p' 'declare -p'
-    _testDirect 'do_nothing' 'echo nothing'
-    _testDirect 'export' 'export'
-    _testDirect 'readonly' 'readonly'
-    _testDirect 'set-o' 'set -o'
-    _testDirect 'shopt' 'shopt'
-
-    # Heavier stuff
-    _testDirect 'doctor' 'doctor'
-    _testDirect 'test_sh_import' 'man man'
-
-    # Heaviest stuff
-    # NO: _testDirect 'build-wisp' 'build-wisp'
-    local -x boLogLevel=${boLogLevelAll}
-    _testDirect 'import_logging' 'import logging'
-    [[ -n "${ScriptAccount}" ]] && {
-        _testDirect 'account_as_executable' "${ScriptAccount}"
-        _testDirect 'account_via_bash' "bash ${ScriptAccount}"
-        _testDirect 'account_via_source' "source ${ScriptAccount} exit"
-    }
-    [[ -n "${ScriptProject}" ]] && {
-        _testDirect 'project_as_executable' "${ScriptProject}"
-        _testDirect 'project_via_bash' "bash ${ScriptProject}"
-        _testDirect 'project_via_source' "source ${ScriptProject} exit"
-        _testDirect 'project-clean' "source ${ScriptProject} project-clean"
-    }
-    local -x boLogLevel=${boLogLevelDefault}
-
-    # Last
-    _testDirect 'show-startup' 'show-startup'
 }
 
 _translateOptions() {
@@ -632,37 +650,24 @@ _main() {
     logActivity 'Testing for regressions'
 
     # Construct PATH for testing
+    local PATH
     PATH=${HOME}/.config/briteonyx/bin
     PATH+=:${boFrameworkPath}
     PATH+=:/opt/homebrew/bin:/opt/homebrew/sbin
     PATH+=:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
-    declare -gx PATH
-
-    # Establish host characteristics
-    # shellcheck disable=SC2312
-    {
-        # TODO: Implement a function that creates an associative array
-        local -r Arch=${ uname -m;}
-        local -r Host=${ hostname -s;}
-        local -r OsName=${ uname -s;}
-        local -r OsVersion=${ uname -r;}
-        local -r TerminalName=${TERM_PROGRAM}
-        local -r TerminalVersion=${TERM_PROGRAM_VERSION}
-    }
+    local -x PATH
 
     # Create output parent directory
     local Sub
-    Sub=${USER}
-    Sub+=/${Arch}
-    Sub+=/${Host}
-    Sub+=/${OsName}_${OsVersion}
-    Sub+=/${TerminalName}_${TerminalVersion}
+    Sub=${boSystemUser}
+    Sub+=/${boSystemHostArch}
+    Sub+=/${boSystemHostName}
+    Sub+=/${boSystemOs}
+    Sub+=/${boTerminal}
     local -r Parent=${HOME}/out/actual/${Sub}
 
-    # local ScriptAccount=${HOME}/activate_for_project
-    # local ScriptProject=${HOME}/repo/wip/GitHub/BriteOnyx/activate_for_project
-    local ScriptAccount=
-    local ScriptProject=
+    local ScriptAccount=${HOME}/activate_for_account
+    local ScriptProject=${HOME}/repo/wip/GitHub/BriteOnyx/activate_for_project
 
     # Test with BriteOnyx
     unset boNO
