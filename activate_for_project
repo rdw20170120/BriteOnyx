@@ -33,7 +33,6 @@ if [[ -f "${Script}" ]]; then
         echo "DEBUG: boIsTesting is defined, skipping 'exec'" >&2
         echo "DEBUG: Launching subshell with script '${Script}'" >&2
         echo "TRACE: Executing: ${Cmd}" >&2
-        # TODO: Cmd="boIsTesting=${boIsTesting} ${Cmd}"
         # shellcheck disable=SC2090
         ${Cmd}
     else

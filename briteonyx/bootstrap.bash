@@ -29,7 +29,7 @@ umask -S u=rwx,g=,o= >/dev/null
 [[ -e "${HOME}"/initial.env ]] || env | sort >"${HOME}"/initial.env
 
 ###################################################################################################
-# NOTE: The 'bo' prefix means "BriteOnyx",
+# NOTE: The 'bo' prefix means "BriteOnyx"
 # and is intended as a namespace for the framework's variables
 if [[ -v boNO ]]; then
     echo "WARN: Found boNO defined, BriteOnyx is explicitly disabled" >&2
@@ -65,6 +65,7 @@ define_tracing() {
     # alias retrace=''
     # alias untrace=''
 }
+# Call it now, so 'alias'es can expand in this script
 define_tracing
 
 ###################################################################################################
@@ -123,7 +124,6 @@ abort() {
     else
         local -ir Status=1
     fi
-    # TODO: Test for codes too high?
     if ((${Status} == 0)); then
         logError "'abort' should NEVER be called with code '0'"
         exit 1
@@ -261,10 +261,8 @@ logWarn() { _log 4 "WARN:  $1"; }
 preprompt() {
     # Intended to be called from PROMPT_COMMAND
 
-    # Add new command history to the file
     history -a
 
-    # TODO: Consider choosing colors based on whether user is effectively root
     local Preprompt
     Preprompt+="${boPromptControlPrefix}"
     Preprompt+="${boSystemUser:-UNKNOWN}"
@@ -347,7 +345,7 @@ sourced() {
 }
 
 ###################################################################################################
-# Define these functions, but do NOT declare them stable
+# Define these functions, but do NOT declare them stable (yet)
 defined "${BASH_SOURCE[0]-}" _log
 defined "${BASH_SOURCE[0]-}" _requireToBeExecuted
 defined "${BASH_SOURCE[0]-}" _requireToBeSourced
