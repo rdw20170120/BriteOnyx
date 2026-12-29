@@ -19,8 +19,10 @@ logActivity "Customizing BriteOnyx in project '${boProjectHome}'"
 # potential subproject 'bin' directories (relative path)
 export boProjectPath=./bin:${boProjectHome}/bin
 
+boLogLevel=${boLogLevelDebug}
 customize TMPDIR
 customize bash
+boLogLevel=${boLogLevelDefault}
 
 # Miscellaneous customizations not (yet) placed in their own scripts
 alias reactivate='clear ; ${boProjectHome}/activate_for_project'

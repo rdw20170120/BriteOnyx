@@ -16,7 +16,7 @@ called() {
         shift 1
         local -r Count=$#
         logTrace "'${Function}'(${Count}): '$*'"
-        # TODO: Consider logging arguments here
+        # TODO: Consider logArgument calls here
     fi
 }
 
@@ -52,8 +52,8 @@ requireArguments() {
     fi
 
     if ((${Maximum} < 0)); then
-        logTrace "'${Function}' received ${Actual} of at least ${Minimum} argument(s)"
         # A maximum of less than 0 arguments means unlimited
+        logTrace "'${Function}' received ${Actual} of at least ${Minimum} argument(s)"
         if ((${Actual} < ${Minimum})); then
             abort "'${Function}' requires at least ${Minimum} argument(s) instead of ${Actual}"
         fi

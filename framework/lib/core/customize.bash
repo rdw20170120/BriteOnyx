@@ -64,10 +64,7 @@ customize() {
     local -r Prefix=boCustomized_
     local -r Variable=${Prefix}${Name}
 
-    # declare -p | grep ${Prefix}
-
     [[ -v ${Variable} ]] && {
-        # TODO: logTrace "Already customized for '${Name}', skipping"
         logDebug "Already customized for '${Name}', skipping"
         return 0
     }
@@ -77,7 +74,13 @@ customize() {
     [[ -v boProjectHome ]] && _maybeCustomize "${Name}" "${boProjectHome}"/"${Sub}"
 
     # shellcheck disable=SC2086
-    export ${Variable}=defined
+    {
+        # Note that we MUST NOT 'export' this variable,
+        # because 'alias'es are NOT 'export'ed
+        # and so this variable MUST NOT be 'export'ed either
+        declare -g ${Variable}=defined
+        readonly ${Variable}
+    }
     logDebug "Customized for '${Name}'"
 }
 
